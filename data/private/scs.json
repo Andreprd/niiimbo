@@ -1,0 +1,468 @@
+[
+ {
+  "id": "s01",
+  "lv": "scs",
+  "t": 25,
+  "k": "s",
+  "s": "Uma empresa tem 80 contas da AWS em uma organização no AWS Organizations. A equipe de segurança precisa centralizar os logs do AWS CloudTrail, dos VPC Flow Logs e das consultas do Amazon Route 53 Resolver de todas as contas em um formato padronizado. A equipe quer consultar os dados com ferramentas de análise de sua escolha.\n\nQual solução atenderá a esses requisitos com a MENOR sobrecarga operacional?",
+  "o": [
+   "Ative o Amazon Security Lake na organização com uma conta administradora delegada. Configure as fontes de log das contas e Regiões.",
+   "Crie streams do Amazon Data Firehose em cada conta para enviar os logs a um bucket central do S3. Escreva funções do AWS Lambda para normalizar o formato.",
+   "Envie os logs de cada conta para grupos do Amazon CloudWatch Logs na própria conta.",
+   "Ative o AWS Security Hub em todas as contas."
+  ],
+  "c": [
+   0
+  ],
+  "e": "O Security Lake coleta automaticamente logs de serviços da AWS de toda a organização, normaliza os dados no formato OCSF e os armazena em um data lake no S3 que pode ser consultado por várias ferramentas.",
+  "w": [
+   "",
+   "Funciona, mas exige criar e manter pipelines e código de normalização em 80 contas.",
+   "Os logs continuariam espalhados entre as contas, sem formato padronizado.",
+   "O Security Hub agrega achados de segurança, não os logs brutos."
+  ]
+ },
+ {
+  "id": "s02",
+  "lv": "scs",
+  "t": 25,
+  "k": "s",
+  "s": "O Amazon GuardDuty gerou um achado indicando que credenciais de uma função do IAM foram usadas de um endereço IP incomum. Um analista de segurança precisa entender rapidamente quais recursos e chamadas de API estão relacionados ao achado e como a atividade se compara ao comportamento normal da função.\n\nQual serviço o analista deve usar?",
+  "o": [
+   "Use o Amazon Detective para investigar o achado.",
+   "Use o Amazon Inspector para analisar a função do IAM.",
+   "Use o AWS Config para ver o histórico de configuração da função.",
+   "Use o AWS Trusted Advisor para verificar a função."
+  ],
+  "c": [
+   0
+  ],
+  "e": "O Detective organiza automaticamente dados de logs em grafos de comportamento e mostra as entidades e atividades relacionadas a um achado, comparando-as com o comportamento normal.",
+  "w": [
+   "",
+   "O Inspector procura vulnerabilidades de software.",
+   "O Config mostra mudanças de configuração, não o uso das credenciais.",
+   "O Trusted Advisor faz verificações de boas práticas e não investiga incidentes."
+  ]
+ },
+ {
+  "id": "s03",
+  "lv": "scs",
+  "t": 25,
+  "k": "m",
+  "s": "Um desenvolvedor publicou por engano, em um repositório público, a chave de acesso de um usuário do IAM com permissões administrativas. A equipe de segurança precisa conter o incidente e entender o impacto.\n\nQuais ações a equipe deve executar PRIMEIRO? (Escolha DUAS.)",
+  "o": [
+   "Desative a chave de acesso exposta.",
+   "Analise os eventos do AWS CloudTrail feitos com a chave de acesso para identificar as ações executadas.",
+   "Altere a senha do usuário raiz da conta.",
+   "Desative o AWS CloudTrail para evitar que o invasor veja os logs.",
+   "Exclua todos os recursos criados na conta nos últimos 30 dias."
+  ],
+  "c": [
+   0,
+   1
+  ],
+  "e": "Desativar a chave interrompe o uso indevido imediatamente, e o CloudTrail mostra o que foi feito com ela, o que orienta as próximas ações de contenção e erradicação.",
+  "w": [
+   "",
+   "",
+   "A chave exposta pertence a um usuário do IAM, não ao usuário raiz.",
+   "Eliminaria a principal fonte de evidências do incidente.",
+   "É uma ação destrutiva e desproporcional antes de entender o impacto."
+  ]
+ },
+ {
+  "id": "s04",
+  "lv": "scs",
+  "t": 25,
+  "k": "s",
+  "s": "O Amazon GuardDuty indicou que uma instância do Amazon EC2 está se comunicando com um servidor de comando e controle conhecido. A equipe de segurança precisa conter a ameaça e preservar as evidências para análise forense.\n\nQual solução atenderá a esses requisitos?",
+  "o": [
+   "Substitua o grupo de segurança da instância por um grupo de segurança de isolamento sem regras de saída. Crie snapshots dos volumes do EBS. Mantenha a instância em execução para coletar a memória.",
+   "Encerre a instância imediatamente.",
+   "Reinicie a instância para interromper os processos maliciosos.",
+   "Remova a instância do grupo do Auto Scaling e deixe-a sem alterações."
+  ],
+  "c": [
+   0
+  ],
+  "e": "O grupo de segurança de isolamento corta a comunicação da instância, os snapshots preservam os discos, e manter a instância em execução permite coletar a memória volátil.",
+  "w": [
+   "",
+   "Destrói as evidências em disco e em memória.",
+   "Apaga a memória volátil e não interrompe a comunicação após a reinicialização.",
+   "A instância continuaria se comunicando com o servidor malicioso."
+  ]
+ },
+ {
+  "id": "s05",
+  "lv": "scs",
+  "t": 26,
+  "k": "s",
+  "s": "Um site de venda de ingressos usa o Amazon CloudFront na frente de um Application Load Balancer. Durante a abertura de vendas, bots fazem milhares de requisições por segundo e esgotam os ingressos. A empresa quer bloquear bots conhecidos e limitar a taxa de requisições de cada endereço IP.\n\nQual solução atenderá a esses requisitos?",
+  "o": [
+   "Associe ao CloudFront uma web ACL do AWS WAF com o grupo de regras gerenciadas Bot Control e uma regra baseada em taxa.",
+   "Ative o AWS Shield Standard na distribuição do CloudFront.",
+   "Adicione regras de negação nos grupos de segurança do ALB.",
+   "Ative o Amazon GuardDuty na conta."
+  ],
+  "c": [
+   0
+  ],
+  "e": "O Bot Control do WAF identifica e bloqueia bots conhecidos, e a regra baseada em taxa limita a quantidade de requisições de cada IP.",
+  "w": [
+   "",
+   "O Shield Standard protege contra DDoS nas camadas de rede e transporte, não contra bots na camada de aplicação.",
+   "Grupos de segurança não têm regras de negação e não inspecionam requisições HTTP.",
+   "O GuardDuty detecta ameaças em logs, mas não bloqueia requisições web."
+  ]
+ },
+ {
+  "id": "s06",
+  "lv": "scs",
+  "t": 26,
+  "k": "s",
+  "s": "Uma empresa precisa garantir que as instâncias do Amazon EC2 em sub-redes privadas acessem pela internet somente uma lista de domínios aprovados por HTTPS. O controle deve funcionar mesmo que alguém tente acessar um destino pelo endereço IP em vez do nome de domínio.\n\nQual solução atenderá a esses requisitos?",
+  "o": [
+   "Implante o AWS Network Firewall no caminho de saída da VPC. Crie um grupo de regras stateful com uma lista de domínios permitidos baseada no SNI do TLS.",
+   "Configure o Amazon Route 53 Resolver DNS Firewall para permitir somente os domínios aprovados.",
+   "Configure os grupos de segurança para permitir saída somente para os IPs atuais dos domínios.",
+   "Adicione regras na network ACL das sub-redes privadas para cada domínio aprovado."
+  ],
+  "c": [
+   0
+  ],
+  "e": "O Network Firewall inspeciona o tráfego de saída e filtra conexões HTTPS pelo nome do servidor (SNI), bloqueando destinos não aprovados mesmo quando acessados diretamente por IP.",
+  "w": [
+   "",
+   "Bloqueia a resolução de nomes, mas uma conexão direta por IP não passa pelo DNS e não seria bloqueada.",
+   "Os IPs dos domínios mudam com frequência, e grupos de segurança não filtram por nome.",
+   "Network ACLs filtram por IP e porta, não por domínio."
+  ]
+ },
+ {
+  "id": "s07",
+  "lv": "scs",
+  "t": 26,
+  "k": "s",
+  "s": "Uma aplicação usa o Amazon CloudFront com um Application Load Balancer público como origem. Um teste de intrusão mostrou que é possível acessar o ALB diretamente, contornando o CloudFront e as regras do AWS WAF associadas a ele.\n\nQual solução impedirá o acesso direto ao ALB?",
+  "o": [
+   "Permita no grupo de segurança do ALB somente a lista de prefixos gerenciada do CloudFront. Configure o CloudFront para enviar um cabeçalho personalizado secreto e crie uma regra no listener do ALB que rejeite requisições sem esse cabeçalho.",
+   "Ative o AWS Shield Advanced no ALB.",
+   "Mude o listener do ALB de HTTPS para HTTP.",
+   "Ative o log de acesso do ALB."
+  ],
+  "c": [
+   0
+  ],
+  "e": "A lista de prefixos limita as conexões aos IPs do CloudFront, e o cabeçalho secreto garante que somente a sua distribuição, e não qualquer distribuição do CloudFront, consiga chegar ao ALB.",
+  "w": [
+   "",
+   "Protege contra DDoS, mas não impede o acesso direto.",
+   "Remove a criptografia sem impedir o acesso direto.",
+   "Registra os acessos, mas não os bloqueia."
+  ]
+ },
+ {
+  "id": "s08",
+  "lv": "scs",
+  "t": 27,
+  "k": "s",
+  "s": "Uma empresa tem dezenas de projetos, e cada recurso é marcado com a tag Projeto. Os desenvolvedores devem gerenciar somente os recursos do próprio projeto. Novos projetos são criados toda semana, e a equipe de segurança não quer atualizar políticas do IAM a cada novo projeto.\n\nQual solução atenderá a esses requisitos?",
+  "o": [
+   "Implemente controle de acesso baseado em atributos (ABAC). Marque as funções dos desenvolvedores com a tag Projeto e use uma política com uma condição que compare aws:ResourceTag/Projeto com aws:PrincipalTag/Projeto.",
+   "Crie uma política do IAM para cada projeto, listando os ARNs dos recursos do projeto.",
+   "Crie uma conta da AWS separada para cada desenvolvedor.",
+   "Conceda a política PowerUserAccess a todos os desenvolvedores."
+  ],
+  "c": [
+   0
+  ],
+  "e": "Com ABAC, uma única política compara a tag do recurso com a tag da identidade. Novos projetos só precisam das tags, sem alterar políticas.",
+  "w": [
+   "",
+   "Exige criar e atualizar políticas a cada projeto.",
+   "Desproporcional e não resolve o acesso por projeto.",
+   "Daria acesso a recursos de todos os projetos."
+  ]
+ },
+ {
+  "id": "s09",
+  "lv": "scs",
+  "t": 27,
+  "k": "s",
+  "s": "Os desenvolvedores de uma empresa precisam criar funções do IAM para suas funções do AWS Lambda. A equipe de segurança quer garantir que nenhuma função criada pelos desenvolvedores tenha mais permissões do que um conjunto aprovado, mesmo que o desenvolvedor anexe políticas amplas.\n\nQual solução atenderá a esses requisitos?",
+  "o": [
+   "Crie um permissions boundary com as permissões aprovadas. Permita iam:CreateRole somente quando a condição iam:PermissionsBoundary for igual ao ARN desse boundary.",
+   "Revise manualmente cada função criada pelos desenvolvedores.",
+   "Conceda iam:* aos desenvolvedores e monitore com o AWS CloudTrail.",
+   "Crie uma única função compartilhada para todas as funções do Lambda."
+  ],
+  "c": [
+   0
+  ],
+  "e": "O permissions boundary define o máximo de permissões de uma função. Exigir o boundary na criação garante que nenhuma função ultrapasse esse limite, independentemente das políticas anexadas.",
+  "w": [
+   "",
+   "É manual e não impede que funções com permissões excessivas sejam usadas.",
+   "Permitiria criar funções com qualquer permissão, e o CloudTrail só registra depois.",
+   "Viola o privilégio mínimo, porque cada função teria as permissões de todas."
+  ]
+ },
+ {
+  "id": "s10",
+  "lv": "scs",
+  "t": 27,
+  "k": "s",
+  "s": "Uma auditoria encontrou funções do IAM com permissões muito amplas. A equipe de segurança precisa identificar as permissões que não foram usadas nos últimos 90 dias e gerar políticas de privilégio mínimo baseadas na atividade real das funções.\n\nQual solução atenderá a esses requisitos?",
+  "o": [
+   "Use as análises de acesso não utilizado e a geração de políticas do IAM Access Analyzer, com base na atividade registrada no AWS CloudTrail.",
+   "Remova todas as permissões das funções e adicione-as de volta quando houver erros.",
+   "Use o AWS Trusted Advisor para gerar novas políticas.",
+   "Use o Amazon Inspector para analisar as funções."
+  ],
+  "c": [
+   0
+  ],
+  "e": "O IAM Access Analyzer identifica permissões não utilizadas e gera políticas a partir da atividade registrada no CloudTrail, facilitando chegar ao privilégio mínimo.",
+  "w": [
+   "",
+   "Causaria interrupções em produção.",
+   "O Trusted Advisor não gera políticas a partir da atividade.",
+   "O Inspector procura vulnerabilidades de software."
+  ]
+ },
+ {
+  "id": "s11",
+  "lv": "scs",
+  "t": 27,
+  "k": "s",
+  "s": "Uma empresa contratou uma ferramenta SaaS de monitoramento que precisa assumir uma função do IAM na conta da empresa. O fornecedor atende milhares de clientes com a mesma conta da AWS. A equipe de segurança quer evitar que outro cliente do fornecedor consiga fazer a ferramenta acessar a conta da empresa (problema do confused deputy).\n\nQual solução atenderá a esse requisito?",
+  "o": [
+   "Exija na trust policy da função uma condição sts:ExternalId com um valor único fornecido pelo fornecedor para a empresa.",
+   "Crie um usuário do IAM para o fornecedor e compartilhe as chaves de acesso.",
+   "Permita na trust policy qualquer principal da conta do fornecedor sem condições.",
+   "Adicione uma política de bucket do S3 que negue o acesso do fornecedor."
+  ],
+  "c": [
+   0
+  ],
+  "e": "O External ID é um valor único por cliente que o fornecedor precisa informar ao assumir a função, o que impede que ele seja usado em nome de outro cliente.",
+  "w": [
+   "",
+   "Credenciais de longo prazo compartilhadas aumentam o risco.",
+   "É justamente a configuração vulnerável ao confused deputy.",
+   "Não tem relação com a assunção da função."
+  ]
+ },
+ {
+  "id": "s12",
+  "lv": "scs",
+  "t": 28,
+  "k": "s",
+  "s": "Uma empresa armazena documentos financeiros em um bucket do Amazon S3. A política de segurança exige que todos os objetos sejam criptografados com uma chave específica do AWS KMS gerenciada pelo cliente. Uploads que usarem outra chave ou nenhuma criptografia devem ser rejeitados.\n\nQual solução atenderá a esses requisitos?",
+  "o": [
+   "Configure a criptografia padrão do bucket com SSE-KMS usando a chave aprovada. Adicione uma política de bucket que negue s3:PutObject quando a condição s3:x-amz-server-side-encryption-aws-kms-key-id for diferente do ARN da chave aprovada.",
+   "Ative apenas a criptografia padrão SSE-S3 no bucket.",
+   "Ative o versionamento do bucket.",
+   "Ative o S3 Object Lock em modo compliance."
+  ],
+  "c": [
+   0
+  ],
+  "e": "A criptografia padrão usa a chave aprovada quando nenhuma é informada, e a política de bucket rejeita requisições que especificam outra chave.",
+  "w": [
+   "",
+   "Usa chaves gerenciadas pelo S3, não a chave do KMS exigida.",
+   "O versionamento não controla a criptografia.",
+   "Protege contra exclusão, mas não controla a chave usada."
+  ]
+ },
+ {
+  "id": "s13",
+  "lv": "scs",
+  "t": 28,
+  "k": "s",
+  "s": "Um banco precisa que as chaves de criptografia dos volumes do Amazon EBS e dos objetos do Amazon S3 fiquem em HSMs de uso exclusivo do banco. O banco quer continuar usando a integração nativa desses serviços com o AWS KMS.\n\nQual solução atenderá a esses requisitos?",
+  "o": [
+   "Crie um cluster do AWS CloudHSM. Crie um custom key store do AWS KMS baseado nesse cluster e crie as chaves no custom key store.",
+   "Crie chaves do AWS KMS gerenciadas pelo cliente no key store padrão.",
+   "Use o AWS CloudHSM diretamente e criptografe os dados na aplicação antes de gravá-los.",
+   "Use criptografia do lado do servidor com chaves fornecidas pelo cliente (SSE-C)."
+  ],
+  "c": [
+   0
+  ],
+  "e": "O custom key store mantém o material das chaves em um cluster do CloudHSM de uso exclusivo, e os serviços continuam usando o KMS normalmente.",
+  "w": [
+   "",
+   "O key store padrão usa HSMs gerenciados pela AWS compartilhados entre clientes.",
+   "Funciona para a aplicação, mas perde a integração nativa do EBS e do S3.",
+   "O banco teria que gerenciar e enviar as chaves em cada requisição, sem HSM e sem integração com o EBS."
+  ]
+ },
+ {
+  "id": "s14",
+  "lv": "scs",
+  "t": 28,
+  "k": "s",
+  "s": "Uma empresa replica dados criptografados de us-east-1 para eu-west-1 para recuperação de desastres. Hoje, a aplicação precisa descriptografar os dados com a chave da Região de origem e criptografá-los novamente com outra chave na Região de destino. A empresa quer usar o mesmo material de chave nas duas Regiões.\n\nQual solução atenderá a esses requisitos?",
+  "o": [
+   "Crie uma chave multi-Região do AWS KMS em us-east-1. Crie uma réplica da chave em eu-west-1.",
+   "Exporte a chave do KMS de us-east-1 e importe-a em eu-west-1.",
+   "Use a mesma chave de us-east-1 a partir de eu-west-1, chamando o KMS entre Regiões.",
+   "Use criptografia SSE-S3 nas duas Regiões."
+  ],
+  "c": [
+   0
+  ],
+  "e": "As chaves multi-Região compartilham o mesmo ID e material de chave entre Regiões, permitindo descriptografar na Região de destino dados criptografados na origem.",
+  "w": [
+   "",
+   "O material de chaves gerado pelo KMS não pode ser exportado.",
+   "Cria dependência da Região de origem, o que não serve para recuperação de desastres.",
+   "Não atende ao requisito de usar chaves do KMS controladas pela empresa."
+  ]
+ },
+ {
+  "id": "s15",
+  "lv": "scs",
+  "t": 28,
+  "k": "s",
+  "s": "Uma empresa tem dezenas de microsserviços internos que se comunicam dentro de VPCs. A política de segurança exige TLS em toda a comunicação interna, com certificados emitidos por uma autoridade certificadora privada da empresa e renovados automaticamente.\n\nQual solução atenderá a esses requisitos com a MENOR sobrecarga operacional?",
+  "o": [
+   "Crie uma autoridade certificadora no AWS Private Certificate Authority. Emita certificados privados pelo AWS Certificate Manager para os serviços.",
+   "Gere certificados autoassinados com o OpenSSL em cada servidor.",
+   "Use certificados públicos do ACM com os nomes internos dos serviços.",
+   "Desative o TLS dentro da VPC, porque o tráfego já é privado."
+  ],
+  "c": [
+   0
+  ],
+  "e": "O AWS Private CA emite certificados de uma CA privada gerenciada, e o ACM renova automaticamente os certificados privados usados nos serviços integrados.",
+  "w": [
+   "",
+   "Exige gerenciar e renovar certificados manualmente, sem uma CA confiável comum.",
+   "Certificados públicos exigem nomes de domínio públicos validados.",
+   "Viola a política de segurança."
+  ]
+ },
+ {
+  "id": "s16",
+  "lv": "scs",
+  "t": 29,
+  "k": "s",
+  "s": "Uma organização no AWS Organizations usa o Amazon GuardDuty e o AWS Security Hub em todas as contas, administrados por uma conta de segurança. Administradores das contas-membro não podem desativar esses serviços nem alterar suas configurações.\n\nQual solução atenderá a esse requisito?",
+  "o": [
+   "Crie uma política de controle de serviço (SCP) que negue as ações de desativação e alteração do GuardDuty e do Security Hub. Anexe a SCP às OUs das contas-membro.",
+   "Crie uma política do IAM em cada conta que negue essas ações aos administradores.",
+   "Crie uma regra do AWS Config que reative os serviços quando forem desativados.",
+   "Envie um e-mail aos administradores com a política da empresa."
+  ],
+  "c": [
+   0
+  ],
+  "e": "SCPs limitam as permissões máximas de todas as identidades das contas-membro, inclusive administradores, de forma centralizada.",
+  "w": [
+   "",
+   "Os administradores das contas poderiam remover as políticas.",
+   "É uma correção posterior, não uma prevenção.",
+   "Não é um controle técnico."
+  ]
+ },
+ {
+  "id": "s17",
+  "lv": "scs",
+  "t": 29,
+  "k": "s",
+  "s": "Uma empresa que processa pagamentos precisa se preparar para auditorias PCI DSS. A equipe de conformidade quer coletar automaticamente evidências das configurações e atividades dos recursos da AWS e organizá-las de acordo com os controles do padrão.\n\nQual serviço atenderá a esses requisitos?",
+  "o": [
+   "Use o AWS Audit Manager com o framework PCI DSS.",
+   "Use o AWS Artifact para baixar os relatórios de conformidade da AWS.",
+   "Use o Amazon Macie para analisar os buckets.",
+   "Use o AWS Trusted Advisor."
+  ],
+  "c": [
+   0
+  ],
+  "e": "O Audit Manager coleta evidências continuamente e as mapeia para os controles de frameworks como o PCI DSS, simplificando a preparação para auditorias.",
+  "w": [
+   "",
+   "O Artifact fornece os relatórios de conformidade da própria AWS, não as evidências dos recursos da empresa.",
+   "O Macie encontra dados sensíveis, mas não organiza evidências de auditoria.",
+   "O Trusted Advisor faz verificações de boas práticas, sem mapear para controles do PCI DSS."
+  ]
+ },
+ {
+  "id": "s18",
+  "lv": "scs",
+  "t": 29,
+  "k": "s",
+  "s": "Uma organização está estruturando sua arquitetura de segurança com várias contas. A empresa quer gerenciar o Amazon GuardDuty, o AWS Security Hub e o Amazon Macie de todas as contas a partir de um único lugar, sem usar a conta de gerenciamento da organização para as tarefas diárias.\n\nQual solução segue as boas práticas da AWS?",
+  "o": [
+   "Crie uma conta de segurança dedicada. Defina essa conta como administradora delegada dos três serviços no AWS Organizations.",
+   "Use a conta de gerenciamento da organização para administrar os três serviços.",
+   "Ative os três serviços de forma independente em cada conta.",
+   "Crie usuários do IAM da equipe de segurança em todas as contas."
+  ],
+  "c": [
+   0
+  ],
+  "e": "Com o administrador delegado em uma conta de segurança dedicada, a equipe gerencia os serviços de toda a organização sem usar a conta de gerenciamento, que deve ter acesso restrito.",
+  "w": [
+   "",
+   "A boa prática é limitar o uso da conta de gerenciamento.",
+   "Não há visão nem gestão centralizadas.",
+   "Espalha credenciais pelas contas e não centraliza a gestão."
+  ]
+ },
+ {
+  "id": "s19",
+  "lv": "scs",
+  "t": 28,
+  "k": "s",
+  "s": "Uma equipe usa o Amazon Bedrock em uma aplicação que processa documentos confidenciais. A equipe de segurança exige que as chamadas ao Bedrock não passem pela internet e que somente a função do IAM da aplicação possa invocar um modelo específico aprovado.\n\nQual solução atenderá a esses requisitos?",
+  "o": [
+   "Crie um interface VPC endpoint para o bedrock-runtime com uma política de endpoint restritiva. Conceda à função da aplicação permissão bedrock:InvokeModel somente no ARN do modelo aprovado.",
+   "Crie um NAT gateway para as sub-redes da aplicação.",
+   "Conceda a política AmazonBedrockFullAccess à função da aplicação.",
+   "Ative o Amazon Macie para monitorar as chamadas ao Bedrock."
+  ],
+  "c": [
+   0
+  ],
+  "e": "O interface endpoint mantém o tráfego na rede da AWS, e as políticas do endpoint e do IAM restringem quem pode invocar qual modelo.",
+  "w": [
+   "",
+   "O tráfego passaria pela internet.",
+   "Permitiria invocar qualquer modelo e gerenciar o serviço.",
+   "O Macie analisa dados no S3, não chamadas ao Bedrock."
+  ]
+ },
+ {
+  "id": "s20",
+  "lv": "scs",
+  "t": 26,
+  "k": "m",
+  "s": "Um teste de intrusão mostrou que uma aplicação web em instâncias do Amazon EC2 é vulnerável a server-side request forgery (SSRF), o que poderia expor as credenciais da função do IAM pelo serviço de metadados da instância. A aplicação roda em contêineres nas instâncias.\n\nQuais ações reduzirão esse risco? (Escolha DUAS.)",
+  "o": [
+   "Exija o IMDSv2 nas instâncias.",
+   "Configure o limite de saltos (hop limit) da resposta PUT do serviço de metadados como 1.",
+   "Conceda permissões de administrador à função da instância para evitar erros.",
+   "Configure as instâncias para aceitar somente o IMDSv1.",
+   "Remova os grupos de segurança das instâncias."
+  ],
+  "c": [
+   0,
+   1
+  ],
+  "e": "O IMDSv2 exige um token de sessão obtido por uma requisição PUT, o que bloqueia a maioria dos ataques SSRF. O limite de saltos 1 impede que o token chegue a destinos atrás de um salto adicional, como contêineres em rede bridge.",
+  "w": [
+   "",
+   "",
+   "Aumentaria o impacto de um ataque bem-sucedido.",
+   "O IMDSv1 é justamente a versão vulnerável a SSRF.",
+   "Não resolve o SSRF e expõe as instâncias."
+  ]
+ }
+]

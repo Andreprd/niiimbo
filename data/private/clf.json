@@ -1,0 +1,701 @@
+[
+ {
+  "id": "c01",
+  "lv": "clf",
+  "t": 4,
+  "k": "s",
+  "s": "Uma startup executa um processamento de faturas algumas vezes por mês, em horários imprevisíveis, com duração de cerca de duas horas. O processamento não pode ser interrompido no meio e a empresa não quer assumir compromissos de longo prazo.\n\nQual opção de compra do Amazon EC2 atende a esses requisitos de forma MAIS econômica?",
+  "o": [
+   "Instâncias sob demanda (On-Demand)",
+   "Instâncias reservadas padrão com prazo de 1 ano",
+   "Instâncias Spot",
+   "Hosts dedicados (Dedicated Hosts)"
+  ],
+  "c": [
+   0
+  ],
+  "e": "On-Demand cobra só pelo tempo de uso, sem compromisso, e a AWS não interrompe a instância. É a escolha certa para cargas curtas, imprevisíveis e que não toleram interrupção.",
+  "w": [
+   "",
+   "Exige compromisso de 1 ano, e o uso esporádico não justifica a reserva.",
+   "É mais barata, mas a AWS pode interromper a instância com aviso de 2 minutos, o que viola o requisito.",
+   "Serve para requisitos de licenciamento ou conformidade e custa mais."
+  ]
+ },
+ {
+  "id": "c02",
+  "lv": "clf",
+  "t": 1,
+  "k": "s",
+  "s": "Uma empresa migrou seu banco de dados para o Amazon RDS for MySQL e quer entender o que continua sob sua responsabilidade.\n\nDe acordo com o modelo de responsabilidade compartilhada, qual tarefa continua sendo do cliente?",
+  "o": [
+   "Aplicar patches no sistema operacional do servidor do banco",
+   "Controlar quem acessa o banco com grupos de segurança, usuários do banco e políticas do IAM",
+   "Substituir discos com defeito no data center",
+   "Manter a camada de virtualização dos hosts"
+  ],
+  "c": [
+   1
+  ],
+  "e": "Em serviços gerenciados como o RDS, a AWS cuida do sistema operacional, do hardware e da infraestrutura. O cliente continua responsável pelo controle de acesso, pela configuração de rede e pelos dados.",
+  "w": [
+   "No RDS, o patching do sistema operacional é feito pela AWS.",
+   "",
+   "Segurança física e hardware são responsabilidade da AWS.",
+   "A virtualização faz parte da infraestrutura que a AWS gerencia."
+  ]
+ },
+ {
+  "id": "c03",
+  "lv": "clf",
+  "t": 2,
+  "k": "m",
+  "s": "Uma loja on-line roda sua aplicação em uma única instância do Amazon EC2. Durante uma falha em uma zona de disponibilidade, o site ficou fora do ar por horas. A empresa quer evitar que isso se repita.\n\nQuais ações a empresa deve tomar? (Escolha DUAS.)",
+  "o": [
+   "Distribuir as instâncias por várias zonas de disponibilidade",
+   "Usar um grupo do Auto Scaling atrás de um Elastic Load Balancer",
+   "Migrar para um tipo de instância maior na mesma zona",
+   "Guardar os dados da aplicação no instance store",
+   "Desativar o AWS CloudTrail para reduzir a carga da instância"
+  ],
+  "c": [
+   0,
+   1
+  ],
+  "e": "Alta disponibilidade vem de eliminar pontos únicos de falha. Várias AZs isolam falhas físicas, e o Auto Scaling com balanceador substitui instâncias com problema e distribui o tráfego entre as saudáveis.",
+  "w": [
+   "",
+   "",
+   "Uma instância maior continua sendo um ponto único de falha na mesma AZ.",
+   "O instance store é efêmero e perde os dados quando a instância para.",
+   "O CloudTrail só registra chamadas de API e não afeta a disponibilidade."
+  ]
+ },
+ {
+  "id": "c04",
+  "lv": "clf",
+  "t": 4,
+  "k": "s",
+  "s": "O gerente de TI quer uma ferramenta que inspecione a conta AWS e aponte, em um só lugar, recursos ociosos que geram custo, buckets do S3 com acesso público, falta de redundância e serviços perto das cotas.\n\nQual serviço atende a essa necessidade?",
+  "o": [
+   "Amazon Inspector",
+   "AWS Trusted Advisor",
+   "AWS Config",
+   "AWS Cost Explorer"
+  ],
+  "c": [
+   1
+  ],
+  "e": "O Trusted Advisor verifica a conta e traz recomendações de otimização de custos, segurança, tolerância a falhas, desempenho e cotas de serviço.",
+  "w": [
+   "Procura vulnerabilidades de software em EC2, contêineres e Lambda; não avalia custos nem cotas.",
+   "",
+   "Registra e avalia configurações contra regras, mas não traz esse painel de recomendações.",
+   "Analisa gastos, mas não avalia segurança, redundância ou cotas."
+  ]
+ },
+ {
+  "id": "c05",
+  "lv": "clf",
+  "t": 0,
+  "k": "s",
+  "s": "Uma empresa alemã de saúde vai migrar para a AWS. Uma lei local exige que os dados dos pacientes fiquem armazenados fisicamente na Alemanha.\n\nO que a empresa deve fazer para atender a esse requisito?",
+  "o": [
+   "Implantar os recursos em uma Região da AWS localizada na Alemanha",
+   "Usar edge locations do Amazon CloudFront na Alemanha para armazenar os dados",
+   "Distribuir os dados em várias zonas de disponibilidade de uma Região nos EUA",
+   "Ativar o S3 Transfer Acceleration para os usuários alemães"
+  ],
+  "c": [
+   0
+  ],
+  "e": "Os dados ficam na Região que o cliente escolhe, e a AWS não os move para fora dela sem ação do cliente. Escolher a Região de Frankfurt (eu-central-1) atende à residência de dados.",
+  "w": [
+   "",
+   "Edge locations fazem cache de conteúdo para entrega, não são o local de armazenamento primário dos dados.",
+   "As AZs pertencem à Região; dados nos EUA violam a lei.",
+   "Acelera uploads pela rede da AWS, mas não muda onde os dados ficam guardados."
+  ]
+ },
+ {
+  "id": "c06",
+  "lv": "clf",
+  "t": 3,
+  "k": "s",
+  "s": "Um portal de notícias hospeda imagens e vídeos em um bucket do Amazon S3 em São Paulo. Leitores na Europa e na Ásia reclamam que o conteúdo demora a carregar.\n\nQual serviço reduz a latência para esses leitores com o MENOR esforço?",
+  "o": [
+   "Amazon CloudFront",
+   "Amazon Route 53",
+   "AWS Direct Connect",
+   "Elastic Load Balancing"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O CloudFront é uma CDN que armazena o conteúdo em cache em edge locations no mundo todo, entregando-o perto do leitor.",
+  "w": [
+   "",
+   "É um serviço de DNS; sozinho, não aproxima o conteúdo dos usuários.",
+   "É uma conexão dedicada entre o data center do cliente e a AWS, não para leitores na internet.",
+   "Distribui tráfego entre destinos dentro de uma Região; não faz cache global."
+  ]
+ },
+ {
+  "id": "c07",
+  "lv": "clf",
+  "t": 1,
+  "k": "s",
+  "s": "Uma empresa acabou de criar sua conta AWS. Hoje, todos os administradores usam o login do usuário raiz (root) no dia a dia.\n\nQual prática a empresa deve adotar?",
+  "o": [
+   "Compartilhar a senha do root apenas com os gerentes",
+   "Criar chaves de acesso para o root e usá-las em scripts",
+   "Ativar MFA no usuário root e usar identidades do IAM ou do IAM Identity Center nas tarefas diárias",
+   "Excluir o usuário root da conta"
+  ],
+  "c": [
+   2
+  ],
+  "e": "O root tem acesso irrestrito e deve ser protegido com MFA e usado só nas poucas tarefas que exigem root. O trabalho diário deve usar identidades com privilégio mínimo.",
+  "w": [
+   "Compartilhar credenciais do root aumenta o risco e elimina a rastreabilidade.",
+   "Chaves de acesso do root são uma má prática grave; a recomendação é não tê-las.",
+   "",
+   "O usuário root não pode ser excluído; ele deve ser protegido."
+  ]
+ },
+ {
+  "id": "c08",
+  "lv": "clf",
+  "t": 1,
+  "k": "s",
+  "s": "Um estagiário precisa apenas ler os arquivos de um bucket específico do Amazon S3 para gerar relatórios.\n\nQual abordagem segue o princípio do privilégio mínimo?",
+  "o": [
+   "Anexar a política AdministratorAccess ao usuário do estagiário",
+   "Criar uma política do IAM que permita apenas leitura e listagem naquele bucket",
+   "Tornar o bucket público para facilitar o acesso",
+   "Compartilhar as credenciais de um analista que já tem acesso"
+  ],
+  "c": [
+   1
+  ],
+  "e": "Privilégio mínimo é conceder só as permissões necessárias. Uma política com s3:GetObject e s3:ListBucket restrita ao bucket atende exatamente à necessidade.",
+  "w": [
+   "Dá acesso total à conta, muito além do necessário.",
+   "",
+   "Expõe os dados para qualquer pessoa na internet.",
+   "Viola a rastreabilidade e as boas práticas de identidade."
+  ]
+ },
+ {
+  "id": "c09",
+  "lv": "clf",
+  "t": 1,
+  "k": "s",
+  "s": "A equipe de segurança quer um serviço que analise continuamente logs do CloudTrail, do VPC Flow Logs e de DNS para detectar atividades maliciosas, como instâncias se comunicando com servidores de mineração de criptomoedas.\n\nQual serviço atende a essa necessidade?",
+  "o": [
+   "Amazon Inspector",
+   "Amazon GuardDuty",
+   "Amazon Macie",
+   "AWS Shield"
+  ],
+  "c": [
+   1
+  ],
+  "e": "O GuardDuty é um serviço de detecção de ameaças que analisa essas fontes de log com inteligência de ameaças e aprendizado de máquina.",
+  "w": [
+   "Avalia vulnerabilidades de software, não comportamento malicioso em logs.",
+   "",
+   "Descobre dados sensíveis no S3, não ameaças de rede.",
+   "Protege contra DDoS, não analisa esses logs."
+  ]
+ },
+ {
+  "id": "c10",
+  "lv": "clf",
+  "t": 1,
+  "k": "s",
+  "s": "Uma empresa armazena milhões de documentos no Amazon S3 e precisa descobrir quais contêm dados pessoais, como CPF e números de cartão de crédito, para cumprir a LGPD.\n\nQual serviço deve ser usado?",
+  "o": [
+   "Amazon Macie",
+   "AWS Config",
+   "Amazon Detective",
+   "AWS Artifact"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O Macie usa aprendizado de máquina e correspondência de padrões para descobrir e classificar dados sensíveis no S3.",
+  "w": [
+   "",
+   "Avalia configurações dos recursos, não o conteúdo dos objetos.",
+   "Investiga a causa de achados de segurança, não classifica dados.",
+   "Fornece relatórios de conformidade da AWS, não analisa os seus dados."
+  ]
+ },
+ {
+  "id": "c11",
+  "lv": "clf",
+  "t": 1,
+  "k": "s",
+  "s": "Um banco digital já sofreu ataques DDoS. Ele quer proteção avançada para suas aplicações, acesso a uma equipe de resposta da AWS durante ataques e proteção de custo contra picos de uso causados por DDoS.\n\nQual serviço atende a esses requisitos?",
+  "o": [
+   "AWS Shield Standard",
+   "AWS Shield Advanced",
+   "AWS WAF",
+   "Amazon GuardDuty"
+  ],
+  "c": [
+   1
+  ],
+  "e": "O Shield Advanced adiciona detecção e mitigação avançadas, acesso ao Shield Response Team e proteção de custo contra escalonamento causado por DDoS.",
+  "w": [
+   "É gratuito e automático, mas não inclui equipe de resposta nem proteção de custo.",
+   "",
+   "Filtra requisições web por regras, mas não oferece equipe de resposta nem proteção de custo.",
+   "Detecta ameaças em logs, não mitiga DDoS."
+  ]
+ },
+ {
+  "id": "c12",
+  "lv": "clf",
+  "t": 1,
+  "k": "s",
+  "s": "Um auditor pediu os relatórios SOC 2 e a certificação ISO 27001 da infraestrutura da AWS usada pela empresa.\n\nOnde a empresa obtém esses documentos?",
+  "o": [
+   "AWS Artifact",
+   "AWS Security Hub",
+   "AWS Audit Manager",
+   "AWS Trusted Advisor"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O AWS Artifact é o portal de autoatendimento para baixar relatórios de conformidade e acordos da AWS.",
+  "w": [
+   "",
+   "Agrega achados de segurança da sua conta, não relatórios de auditoria da AWS.",
+   "Ajuda a coletar evidências da sua própria conformidade, mas os relatórios da AWS ficam no Artifact.",
+   "Faz recomendações de boas práticas, não fornece certificações."
+  ]
+ },
+ {
+  "id": "c13",
+  "lv": "clf",
+  "t": 6,
+  "k": "s",
+  "s": "Sempre que uma imagem é enviada para um bucket do S3, uma empresa precisa gerar uma miniatura. O processo leva poucos segundos e a empresa não quer gerenciar servidores.\n\nQual serviço é o MAIS adequado?",
+  "o": [
+   "Amazon EC2 com um script agendado",
+   "AWS Lambda acionado por eventos do S3",
+   "Amazon Lightsail",
+   "AWS Elastic Beanstalk"
+  ],
+  "c": [
+   1
+  ],
+  "e": "O Lambda executa código sem servidores, é acionado diretamente por eventos do S3 e cobra apenas pelo tempo de execução.",
+  "w": [
+   "Exige gerenciar servidores e fica ocioso entre os uploads.",
+   "",
+   "Oferece servidores virtuais simplificados, que continuam sendo servidores para gerenciar.",
+   "Simplifica a implantação, mas provisiona instâncias EC2 que ficam rodando."
+  ]
+ },
+ {
+  "id": "c14",
+  "lv": "clf",
+  "t": 0,
+  "k": "s",
+  "s": "Um aplicativo de fotos precisa armazenar bilhões de imagens, com alta durabilidade, acesso pela internet via HTTP e sem precisar provisionar capacidade antes.\n\nQual serviço de armazenamento é o MAIS adequado?",
+  "o": [
+   "Amazon EBS",
+   "Amazon S3",
+   "Amazon EFS",
+   "Instance store do EC2"
+  ],
+  "c": [
+   1
+  ],
+  "e": "O S3 é armazenamento de objetos com capacidade praticamente ilimitada, 11 noves de durabilidade e acesso por API HTTP.",
+  "w": [
+   "É armazenamento em bloco anexado a uma instância, com tamanho provisionado.",
+   "",
+   "É um sistema de arquivos para servidores, não o ideal para bilhões de objetos servidos via HTTP.",
+   "É temporário e perde os dados quando a instância para."
+  ]
+ },
+ {
+  "id": "c15",
+  "lv": "clf",
+  "t": 3,
+  "k": "s",
+  "s": "Um jogo mobile precisa salvar o progresso de milhões de jogadores com latência de milissegundos, em qualquer escala, sem administrar servidores de banco de dados.\n\nQual serviço atende a esses requisitos?",
+  "o": [
+   "Amazon RDS",
+   "Amazon DynamoDB",
+   "Amazon Redshift",
+   "Amazon Neptune"
+  ],
+  "c": [
+   1
+  ],
+  "e": "O DynamoDB é um banco NoSQL serverless de chave-valor com latência de um dígito de milissegundo em qualquer escala.",
+  "w": [
+   "É relacional e exige escolher e dimensionar instâncias.",
+   "",
+   "É um data warehouse para análises, não para gravações transacionais de baixa latência.",
+   "É um banco de grafos, voltado a relacionamentos complexos."
+  ]
+ },
+ {
+  "id": "c16",
+  "lv": "clf",
+  "t": 0,
+  "k": "s",
+  "s": "Uma empresa quer registrar um novo domínio e configurar os registros DNS que apontam para seu site hospedado na AWS.\n\nQual serviço faz as duas coisas?",
+  "o": [
+   "Amazon CloudFront",
+   "Amazon Route 53",
+   "AWS Global Accelerator",
+   "Amazon API Gateway"
+  ],
+  "c": [
+   1
+  ],
+  "e": "O Route 53 registra domínios e oferece DNS gerenciado com hosted zones e registros.",
+  "w": [
+   "É uma CDN, não registra domínios.",
+   "",
+   "Melhora o roteamento de tráfego com IPs estáticos, mas não é um serviço de DNS nem registra domínios.",
+   "Cria e gerencia APIs, não domínios."
+  ]
+ },
+ {
+  "id": "c17",
+  "lv": "clf",
+  "t": 4,
+  "k": "s",
+  "s": "Uma empresa tem uso constante de computação 24 horas por dia nos próximos 3 anos. As cargas vão mudar entre famílias de instância do EC2, AWS Fargate e AWS Lambda ao longo do tempo.\n\nQual opção oferece desconto mantendo essa flexibilidade?",
+  "o": [
+   "Instâncias On-Demand",
+   "Compute Savings Plans",
+   "Instâncias reservadas padrão para uma família específica",
+   "Instâncias Spot"
+  ],
+  "c": [
+   1
+  ],
+  "e": "Compute Savings Plans dão desconto em troca de um compromisso de gasto por hora e valem para qualquer família, Região, Fargate e Lambda.",
+  "w": [
+   "Não têm desconto.",
+   "",
+   "Ficam presas a uma família e não cobrem Fargate nem Lambda.",
+   "Podem ser interrompidas, o que não serve para uso constante e crítico."
+  ]
+ },
+ {
+  "id": "c18",
+  "lv": "clf",
+  "t": 4,
+  "k": "s",
+  "s": "Um laboratório executa simulações em lote que podem ser interrompidas e retomadas a qualquer momento sem prejuízo. O objetivo é o menor custo possível.\n\nQual opção de compra do EC2 é a MAIS adequada?",
+  "o": [
+   "On-Demand",
+   "Instâncias reservadas",
+   "Instâncias Spot",
+   "Dedicated Instances"
+  ],
+  "c": [
+   2
+  ],
+  "e": "Instâncias Spot usam capacidade ociosa com até 90% de desconto. Como as simulações toleram interrupção, são a opção mais barata.",
+  "w": [
+   "Funciona, mas custa bem mais que Spot para cargas tolerantes a falhas.",
+   "Exigem compromisso e só compensam para uso constante.",
+   "",
+   "Custam mais e servem a requisitos de isolamento de hardware."
+  ]
+ },
+ {
+  "id": "c19",
+  "lv": "clf",
+  "t": 4,
+  "k": "s",
+  "s": "O diretor financeiro quer receber um e-mail sempre que o gasto mensal previsto da conta ultrapassar R$ 10.000.\n\nQual serviço deve ser configurado?",
+  "o": [
+   "AWS Budgets",
+   "AWS Cost Explorer",
+   "AWS Pricing Calculator",
+   "AWS Cost and Usage Report"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O AWS Budgets permite definir orçamentos e enviar alertas quando o gasto real ou previsto passa de um limite.",
+  "w": [
+   "",
+   "Serve para visualizar e analisar gastos, não para alertas de limite.",
+   "Estima custos antes de usar a AWS, não monitora a conta.",
+   "Gera dados detalhados de uso, mas não envia alertas."
+  ]
+ },
+ {
+  "id": "c20",
+  "lv": "clf",
+  "t": 4,
+  "k": "s",
+  "s": "Antes de migrar, uma empresa quer estimar quanto vai custar por mês rodar 20 servidores, um banco relacional e 5 TB de armazenamento na AWS.\n\nQual ferramenta deve usar?",
+  "o": [
+   "AWS Cost Explorer",
+   "AWS Pricing Calculator",
+   "AWS Budgets",
+   "AWS Trusted Advisor"
+  ],
+  "c": [
+   1
+  ],
+  "e": "A Pricing Calculator monta estimativas de custo de uma arquitetura antes de qualquer recurso existir.",
+  "w": [
+   "Analisa gastos já realizados, então não ajuda antes da migração.",
+   "",
+   "Acompanha gastos reais contra um limite.",
+   "Recomenda otimizações em recursos já existentes."
+  ]
+ },
+ {
+  "id": "c21",
+  "lv": "clf",
+  "t": 4,
+  "k": "s",
+  "s": "Uma grande empresa roda cargas de trabalho críticas na AWS. Ela precisa de um Technical Account Manager (TAM) designado e de resposta em até 15 minutos para casos críticos de produção. A empresa quer o plano de suporte de MENOR custo que atenda a esses requisitos.\n\nQual plano de suporte da AWS a empresa deve escolher?",
+  "o": [
+   "AWS Enterprise Support",
+   "AWS Business Support+",
+   "AWS Unified Operations",
+   "Basic Support"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O Enterprise Support inclui um TAM designado e resposta em até 15 minutos para casos críticos de produção, com custo menor que o Unified Operations.",
+  "w": [
+   "",
+   "Oferece resposta em até 30 minutos para casos críticos e não inclui TAM designado.",
+   "Atende aos requisitos, com resposta ainda mais rápida, mas é o plano mais caro.",
+   "Cobre apenas conta, faturamento e cotas, sem suporte técnico."
+  ]
+ },
+ {
+  "id": "c22",
+  "lv": "clf",
+  "t": 2,
+  "k": "s",
+  "s": "Ao revisar uma arquitetura, a equipe discute como a aplicação deve se recuperar automaticamente de falhas e escalar para atender à demanda sem interrupções.\n\nQual pilar do AWS Well-Architected Framework trata disso?",
+  "o": [
+   "Eficiência de desempenho",
+   "Confiabilidade",
+   "Excelência operacional",
+   "Sustentabilidade"
+  ],
+  "c": [
+   1
+  ],
+  "e": "O pilar de Confiabilidade cobre a capacidade de se recuperar de falhas, adquirir recursos para atender à demanda e mitigar interrupções.",
+  "w": [
+   "Trata de usar os recursos de forma eficiente e escolher os tipos certos.",
+   "",
+   "Trata de operar e monitorar sistemas e melhorar processos.",
+   "Trata de reduzir o impacto ambiental."
+  ]
+ },
+ {
+  "id": "c23",
+  "lv": "clf",
+  "t": 5,
+  "k": "s",
+  "s": "Uma empresa usa Amazon EBS, Amazon RDS, Amazon DynamoDB e Amazon EFS. Ela quer definir políticas de backup em um só lugar, com agendamento e retenção automáticos.\n\nQual serviço atende a essa necessidade?",
+  "o": [
+   "AWS Backup",
+   "Amazon S3 Glacier",
+   "AWS Storage Gateway",
+   "Amazon Data Lifecycle Manager"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O AWS Backup centraliza e automatiza backups de vários serviços com planos de agendamento e retenção.",
+  "w": [
+   "",
+   "É uma classe de armazenamento, não um orquestrador de backups.",
+   "Conecta ambientes on-premises ao armazenamento da AWS.",
+   "Automatiza snapshots do EBS e AMIs, mas não cobre RDS, DynamoDB e EFS."
+  ]
+ },
+ {
+  "id": "c24",
+  "lv": "clf",
+  "t": 3,
+  "k": "s",
+  "s": "Uma varejista roda sua loja em servidores locais dimensionados para a Black Friday. No resto do ano, mais de 70% da capacidade fica ociosa. A empresa quer pagar só pelos recursos de que precisa em cada período.\n\nQual benefício da nuvem atende MELHOR a esse requisito?",
+  "o": [
+   "Implantação global em minutos",
+   "Elasticidade",
+   "Troca de despesa de capital por despesa variável, eliminando qualquer planejamento de capacidade",
+   "Economias de escala da AWS"
+  ],
+  "c": [
+   1
+  ],
+  "e": "Elasticidade é aumentar e reduzir a capacidade automaticamente conforme a demanda, o que resolve a ociosidade fora do pico.",
+  "w": [
+   "Reduz latência para usuários distantes, mas não resolve a ociosidade.",
+   "",
+   "A troca de CapEx por OpEx é real, mas não elimina todo o planejamento de capacidade, e o requisito específico é ajustar a capacidade à demanda.",
+   "Explica preços menores da AWS, não o ajuste de capacidade."
+  ]
+ },
+ {
+  "id": "c25",
+  "lv": "clf",
+  "t": 1,
+  "k": "s",
+  "s": "Após um incidente, a equipe precisa descobrir qual usuário apagou uma instância do EC2, de qual endereço IP e em que horário.\n\nQual serviço fornece essa informação?",
+  "o": [
+   "Amazon CloudWatch",
+   "AWS CloudTrail",
+   "AWS Config",
+   "AWS X-Ray"
+  ],
+  "c": [
+   1
+  ],
+  "e": "O CloudTrail registra as chamadas de API da conta, incluindo quem fez, de onde e quando.",
+  "w": [
+   "Coleta métricas e logs de aplicações, não o histórico de chamadas de API por usuário.",
+   "",
+   "Registra mudanças de configuração dos recursos, mas o autor da chamada está no CloudTrail.",
+   "Rastreia requisições dentro de aplicações distribuídas."
+  ]
+ },
+ {
+  "id": "c26",
+  "lv": "clf",
+  "t": 6,
+  "k": "s",
+  "s": "Uma equipe quer executar contêineres Docker sem provisionar, aplicar patches ou escalar servidores.\n\nQual serviço atende a esse requisito?",
+  "o": [
+   "Amazon EC2",
+   "AWS Fargate",
+   "Amazon Lightsail",
+   "AWS Outposts"
+  ],
+  "c": [
+   1
+  ],
+  "e": "O Fargate é um mecanismo de computação serverless para contêineres usado com ECS e EKS, sem servidores para gerenciar.",
+  "w": [
+   "Exige gerenciar as instâncias.",
+   "",
+   "Oferece servidores virtuais simplificados que ainda precisam ser gerenciados.",
+   "Leva a infraestrutura da AWS para o data center do cliente."
+  ]
+ },
+ {
+  "id": "c27",
+  "lv": "clf",
+  "t": 0,
+  "k": "s",
+  "s": "Um administrador quer permitir tráfego HTTPS de entrada em uma instância do EC2 específica. As respostas devem sair automaticamente, sem regra extra.\n\nQual recurso deve configurar?",
+  "o": [
+   "Network ACL",
+   "Grupo de segurança (security group)",
+   "AWS WAF",
+   "Tabela de rotas"
+  ],
+  "c": [
+   1
+  ],
+  "e": "Grupos de segurança são firewalls stateful aplicados à instância: o tráfego de retorno é liberado automaticamente.",
+  "w": [
+   "Atua na sub-rede e é stateless, então exige regras para o tráfego de retorno.",
+   "",
+   "Filtra requisições web em CloudFront, ALB ou API Gateway, não em uma instância.",
+   "Direciona o tráfego, mas não filtra portas."
+  ]
+ },
+ {
+  "id": "c28",
+  "lv": "clf",
+  "t": 6,
+  "k": "s",
+  "s": "Uma empresa quer criar ambientes idênticos de desenvolvimento, homologação e produção a partir de modelos versionados em código.\n\nQual serviço atende a esse requisito?",
+  "o": [
+   "AWS CloudFormation",
+   "AWS CodeDeploy",
+   "AWS Systems Manager",
+   "AWS Config"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O CloudFormation provisiona infraestrutura como código a partir de templates, garantindo ambientes repetíveis.",
+  "w": [
+   "",
+   "Implanta versões de aplicação, não cria a infraestrutura.",
+   "Gerencia e opera recursos existentes, não cria ambientes a partir de templates.",
+   "Audita configurações, não provisiona recursos."
+  ]
+ },
+ {
+  "id": "c29",
+  "lv": "clf",
+  "t": 1,
+  "k": "m",
+  "s": "Uma empresa quer melhorar a segurança das identidades na sua conta AWS. Hoje as chaves de acesso ficam no código das aplicações.\n\nQuais práticas recomendadas a empresa deve adotar? (Escolha DUAS.)",
+  "o": [
+   "Ativar MFA para os usuários",
+   "Usar funções do IAM (roles) para aplicações no EC2 em vez de chaves de acesso",
+   "Compartilhar um usuário do IAM entre a equipe",
+   "Guardar as chaves de acesso no repositório Git",
+   "Conceder AdministratorAccess a todos para evitar bloqueios"
+  ],
+  "c": [
+   0,
+   1
+  ],
+  "e": "MFA adiciona um segundo fator ao login, e roles fornecem credenciais temporárias rotacionadas automaticamente, sem chaves no código.",
+  "w": [
+   "",
+   "",
+   "Usuários compartilhados acabam com a rastreabilidade.",
+   "Chaves em repositórios são uma das maiores causas de vazamento.",
+   "Viola o privilégio mínimo."
+  ]
+ },
+ {
+  "id": "c30",
+  "lv": "clf",
+  "t": 5,
+  "k": "m",
+  "s": "Uma empresa precisa conseguir recuperar seus dados se uma Região inteira da AWS ficar indisponível.\n\nQuais ações atendem a esse requisito? (Escolha DUAS.)",
+  "o": [
+   "Copiar os backups para outra Região",
+   "Ativar a replicação entre Regiões (Cross-Region Replication) nos buckets do S3",
+   "Usar Multi-AZ, que já protege contra falha de Região",
+   "Armazenar os dados no instance store",
+   "Usar uma instância do EC2 maior"
+  ],
+  "c": [
+   0,
+   1
+  ],
+  "e": "Para sobreviver à perda de uma Região, é preciso ter cópias dos dados em outra Região, como backups copiados e buckets replicados.",
+  "w": [
+   "",
+   "",
+   "Multi-AZ protege contra falha de uma AZ, mas as AZs estão na mesma Região.",
+   "É efêmero e não sai da instância.",
+   "Não cria cópia dos dados em outra Região."
+  ]
+ }
+]

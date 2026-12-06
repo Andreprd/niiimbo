@@ -1,0 +1,695 @@
+[
+ {
+  "id": "o01",
+  "lv": "cop",
+  "t": 19,
+  "k": "s",
+  "s": "Uma empresa de logística tem 200 instâncias do Amazon EC2 Linux e Windows. A equipe de operações quer alarmes quando o uso de memória ou de disco passar de 85%, mas essas métricas não aparecem no Amazon CloudWatch. A configuração deve ser padronizada e aplicada também às instâncias que forem criadas depois, com o mínimo de trabalho manual.\n\nQual solução atende a esses requisitos?",
+  "o": [
+   "Instalar o CloudWatch agent com o AWS Systems Manager, guardando a configuração do agente no Parameter Store e aplicando-a por uma associação do State Manager",
+   "Ativar o monitoramento detalhado do EC2 em todas as instâncias",
+   "Criar um script cron em cada instância que publique as métricas com a AWS CLI",
+   "Usar o AWS Trusted Advisor para acompanhar o uso de memória"
+  ],
+  "c": [
+   0
+  ],
+  "e": "Memória e disco são métricas do sistema operacional e precisam do CloudWatch agent. Com a configuração no Parameter Store e uma associação do State Manager, o agente é instalado e configurado em todas as instâncias, inclusive nas novas.",
+  "w": [
+   "",
+   "O monitoramento detalhado só aumenta a frequência das métricas padrão para 1 minuto, e memória e disco não fazem parte delas.",
+   "Funciona, mas exige manter scripts em 200 instâncias e não padroniza as novas automaticamente.",
+   "O Trusted Advisor não coleta métricas de memória das instâncias."
+  ]
+ },
+ {
+  "id": "o02",
+  "lv": "cop",
+  "t": 19,
+  "k": "s",
+  "s": "Um sistema legado roda em uma única instância do Amazon EC2 com volume do EBS e não pode ser colocado em um grupo do Auto Scaling. Duas vezes neste ano, um problema no hardware do host fez a verificação de status do sistema falhar e a instância ficou inacessível até alguém agir. A empresa quer recuperação automática, mantendo o mesmo ID de instância, IP privado e volumes.\n\nQual solução atende a esses requisitos?",
+  "o": [
+   "Criar um alarme do CloudWatch na métrica StatusCheckFailed_System com a ação de recuperar a instância (recover)",
+   "Criar um alarme na métrica StatusCheckFailed_Instance com a ação de reiniciar a instância",
+   "Criar uma função do Lambda agendada que recrie a instância a partir de uma AMI a cada hora",
+   "Verificar a instância manualmente pelo AWS Health Dashboard todos os dias"
+  ],
+  "c": [
+   0
+  ],
+  "e": "A ação de recuperação move a instância para um host saudável quando a verificação de status do sistema falha, mantendo ID, IPs privados, volumes do EBS e metadados.",
+  "w": [
+   "",
+   "Falhas de status da instância indicam problemas no sistema operacional, e reiniciar não resolve falha no hardware do host.",
+   "Criaria instâncias novas com outro ID e perderia dados não salvos na AMI.",
+   "É manual e não traz recuperação automática."
+  ]
+ },
+ {
+  "id": "o03",
+  "lv": "cop",
+  "t": 19,
+  "k": "s",
+  "s": "Uma aplicação de pagamentos grava seus logs no Amazon CloudWatch Logs. A equipe de operações quer ser avisada sempre que aparecerem mais de 50 linhas com o texto \"PAYMENT_FAILED\" em um intervalo de 5 minutos, sem alterar o código da aplicação.\n\nQual solução atende a esse requisito?",
+  "o": [
+   "Criar um metric filter no grupo de logs para contar \"PAYMENT_FAILED\" e um alarme do CloudWatch sobre a métrica gerada, notificando um tópico do SNS",
+   "Consultar os logs com o CloudWatch Logs Insights a cada 5 minutos manualmente",
+   "Exportar os logs para o S3 e consultá-los com o Athena a cada hora",
+   "Ativar o AWS X-Ray na aplicação"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O metric filter transforma ocorrências de um padrão nos logs em uma métrica, e um alarme sobre essa métrica notifica quando o limite é ultrapassado.",
+  "w": [
+   "",
+   "É manual e não gera alertas.",
+   "A exportação para o S3 não é em tempo real, e consultar de hora em hora atrasa o aviso.",
+   "Exige instrumentar a aplicação e serve para rastrear requisições, não para contar mensagens de log."
+  ]
+ },
+ {
+  "id": "o04",
+  "lv": "cop",
+  "t": 19,
+  "k": "s",
+  "s": "Uma empresa tem 30 contas na AWS, uma para cada produto. A equipe central de operações precisa ver métricas, logs e traces de todas as contas em uma única conta de monitoramento, criar painéis e alarmes que cruzem contas, sem copiar os dados e sem fazer login em cada conta.\n\nQual solução atende a esses requisitos?",
+  "o": [
+   "Configurar o CloudWatch cross-account observability, definindo a conta de monitoramento e vinculando as 30 contas de origem",
+   "Criar um usuário do IAM em cada conta para a equipe central",
+   "Exportar os logs de todas as contas para um bucket do S3 central diariamente",
+   "Criar um painel do CloudWatch separado em cada conta"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O cross-account observability permite que uma conta de monitoramento visualize e consulte métricas, logs e traces das contas vinculadas, sem copiar dados.",
+  "w": [
+   "",
+   "A equipe continuaria entrando em cada conta, e usuários do IAM espalhados são difíceis de manter.",
+   "Copia os dados, chega com até um dia de atraso e não cobre métricas e traces.",
+   "Continua exigindo acessar cada conta."
+  ]
+ },
+ {
+  "id": "o05",
+  "lv": "cop",
+  "t": 19,
+  "k": "s",
+  "s": "Uma rede de hospitais precisa aplicar atualizações de segurança semanais em 350 instâncias do Amazon EC2 Windows e Linux, sempre no domingo de madrugada, e apresentar à auditoria um relatório de quais instâncias estão em conformidade. A equipe não quer manter scripts próprios.\n\nQual solução atende a esses requisitos?",
+  "o": [
+   "Usar o AWS Systems Manager Patch Manager com patch baselines por sistema operacional, executado em uma maintenance window, e consultar o relatório de conformidade de patches",
+   "Criar AMIs novas toda semana e substituir manualmente as instâncias",
+   "Fazer login nas instâncias pelo RDP e SSH e aplicar as atualizações",
+   "Usar o Amazon Inspector para instalar as atualizações"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O Patch Manager aplica patches segundo baselines, as maintenance windows definem o horário, e o Systems Manager registra a conformidade de cada instância para relatórios.",
+  "w": [
+   "",
+   "Exige muito trabalho manual e interrompe as aplicações sem necessidade.",
+   "Não escala para 350 instâncias e não gera relatório de conformidade.",
+   "O Inspector encontra vulnerabilidades, mas não instala atualizações."
+  ]
+ },
+ {
+  "id": "o06",
+  "lv": "cop",
+  "t": 19,
+  "k": "s",
+  "s": "Um banco de dados roda em uma instância do Amazon EC2 com um volume gp2 de 500 GB. Nos horários de pico, o volume esgota os créditos de burst e a latência dispara. O banco precisa de 6.000 IOPS constantes, e a empresa quer o menor custo, sem parar o banco.\n\nQual solução atende a esses requisitos?",
+  "o": [
+   "Modificar o volume para gp3 com Elastic Volumes e provisionar 6.000 IOPS",
+   "Aumentar o volume gp2 para 2 TB apenas para ganhar mais IOPS base",
+   "Trocar o volume para io2 com 6.000 IOPS",
+   "Trocar o volume para st1"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O gp3 permite provisionar IOPS independentemente do tamanho, com custo menor que o gp2 e o io2, e o Elastic Volumes faz a mudança com o volume em uso.",
+  "w": [
+   "",
+   "Funciona, mas paga por 1,5 TB que não são necessários.",
+   "Atende ao desempenho, mas custa mais que o gp3 para esse nível de IOPS.",
+   "O st1 é HDD voltado a throughput sequencial, não a IOPS de banco de dados."
+  ]
+ },
+ {
+  "id": "o07",
+  "lv": "cop",
+  "t": 19,
+  "k": "s",
+  "s": "O diretor financeiro de uma empresa de software suspeita que muitas das 400 instâncias do Amazon EC2 estão superdimensionadas. A equipe de operações precisa de recomendações de tipo e tamanho de instância baseadas no uso real de CPU, memória e rede, sem montar análises próprias.\n\nQual serviço atende a esse requisito?",
+  "o": [
+   "AWS Compute Optimizer",
+   "AWS Pricing Calculator",
+   "AWS Budgets",
+   "Amazon Inspector"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O Compute Optimizer analisa as métricas de uso e recomenda tipos e tamanhos de instância mais adequados, com estimativa de economia. Com o CloudWatch agent, ele também considera memória.",
+  "w": [
+   "",
+   "Estima custos antes de usar a AWS, sem analisar uso real.",
+   "Acompanha gastos contra um limite, sem recomendar tamanhos.",
+   "Procura vulnerabilidades, não faz rightsizing."
+  ]
+ },
+ {
+  "id": "o08",
+  "lv": "cop",
+  "t": 20,
+  "k": "s",
+  "s": "Uma aplicação Java roda em um grupo do Auto Scaling atrás de um Application Load Balancer, com verificação de integridade do ELB ativada. A aplicação leva cerca de 6 minutos para inicializar. Durante picos, o grupo inicia instâncias novas, mas elas são marcadas como não íntegras e substituídas antes de terminar a inicialização, em um ciclo sem fim.\n\nO que o arquiteto deve fazer?",
+  "o": [
+   "Aumentar o health check grace period do grupo do Auto Scaling para um valor maior que o tempo de inicialização",
+   "Desativar as verificações de integridade do ELB no grupo",
+   "Reduzir o intervalo do health check do target group para 5 segundos",
+   "Trocar o tipo de instância por um com mais rede"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O grace period faz o Auto Scaling esperar antes de considerar as verificações de integridade de uma instância nova, dando tempo para a aplicação ficar pronta.",
+  "w": [
+   "",
+   "O grupo deixaria de substituir instâncias com a aplicação travada.",
+   "Pioraria o problema, marcando as instâncias como não íntegras ainda mais rápido.",
+   "Não muda o tempo de inicialização da aplicação."
+  ]
+ },
+ {
+  "id": "o09",
+  "lv": "cop",
+  "t": 20,
+  "k": "s",
+  "s": "Instâncias de um grupo do Auto Scaling guardam logs de auditoria localmente e os enviam ao S3 uma vez por hora. Quando o grupo reduz a capacidade, as instâncias são terminadas e os logs da última hora se perdem. A auditoria exige que nenhum log seja perdido.\n\nQual solução atende a esse requisito?",
+  "o": [
+   "Adicionar um lifecycle hook de término ao grupo e executar um script que envie os logs ao S3 antes de concluir a ação do hook",
+   "Desativar o scale-in do grupo",
+   "Ativar a proteção contra término (termination protection) nas instâncias",
+   "Aumentar o cooldown do grupo do Auto Scaling"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O lifecycle hook pausa a instância no estado de término, permitindo executar o envio dos logs antes que ela seja encerrada.",
+  "w": [
+   "",
+   "Elimina a economia da elasticidade.",
+   "A proteção contra término do EC2 não impede que o Auto Scaling termine instâncias no scale-in.",
+   "Só espaça as ações, e as instâncias continuariam sendo terminadas sem enviar os logs."
+  ]
+ },
+ {
+  "id": "o10",
+  "lv": "cop",
+  "t": 20,
+  "k": "s",
+  "s": "Às 14h32, um desenvolvedor apagou por engano uma tabela em um banco Amazon RDS for MySQL de produção, que tem backups automáticos com retenção de 7 dias e implantação Multi-AZ. O snapshot manual mais recente é de ontem à noite. A empresa quer recuperar os dados com a menor perda possível.\n\nO que a equipe deve fazer?",
+  "o": [
+   "Restaurar o banco para um ponto no tempo (point-in-time restore) às 14h31 em uma nova instância e recuperar a tabela",
+   "Restaurar o snapshot manual de ontem à noite",
+   "Forçar um failover do Multi-AZ para a instância standby",
+   "Promover uma réplica de leitura do banco"
+  ],
+  "c": [
+   0
+  ],
+  "e": "Com os backups automáticos, o RDS permite restaurar para qualquer segundo dentro do período de retenção, criando uma nova instância de onde a tabela pode ser recuperada.",
+  "w": [
+   "",
+   "Perderia todas as alterações desde ontem à noite.",
+   "A exclusão foi replicada de forma síncrona para o standby.",
+   "A exclusão também foi replicada para a réplica."
+  ]
+ },
+ {
+  "id": "o11",
+  "lv": "cop",
+  "t": 20,
+  "k": "s",
+  "s": "Uma organização com 60 contas no AWS Organizations precisa garantir que todos os bancos RDS e volumes do EBS marcados com a tag backup=prod tenham backup diário, retenção de 30 dias e cópia para outra Região. As regras devem valer automaticamente para contas novas.\n\nQual solução atende a esses requisitos com o MENOR esforço?",
+  "o": [
+   "Criar backup policies do AWS Backup no AWS Organizations, anexadas às OUs, selecionando recursos pela tag",
+   "Criar um plano do AWS Backup manualmente em cada conta",
+   "Criar funções do Lambda em cada conta para tirar snapshots",
+   "Ativar apenas os backups automáticos do RDS"
+  ],
+  "c": [
+   0
+  ],
+  "e": "As backup policies do Organizations aplicam planos do AWS Backup de forma centralizada a todas as contas das OUs, inclusive às novas.",
+  "w": [
+   "",
+   "Funciona, mas exige configurar e manter 60 contas e não cobre contas novas automaticamente.",
+   "Exige código e manutenção em cada conta.",
+   "Não cobre o EBS nem a cópia entre Regiões de forma centralizada."
+  ]
+ },
+ {
+  "id": "o12",
+  "lv": "cop",
+  "t": 20,
+  "k": "s",
+  "s": "Uma aplicação de sessões usa um cluster do Amazon ElastiCache (Redis OSS) com um único nó. Quando o nó falhou, todos os usuários foram desconectados por 20 minutos. A empresa quer que o cache continue disponível se um nó ou uma zona de disponibilidade falhar.\n\nQual solução atende a esses requisitos?",
+  "o": [
+   "Adicionar réplicas em outras zonas de disponibilidade e ativar Multi-AZ com failover automático",
+   "Fazer snapshots do cache a cada hora",
+   "Aumentar o tipo do nó",
+   "Criar um segundo cluster independente e alternar manualmente"
+  ],
+  "c": [
+   0
+  ],
+  "e": "Com réplicas em outras AZs e Multi-AZ com failover automático, uma réplica é promovida automaticamente quando o nó primário falha.",
+  "w": [
+   "",
+   "Snapshots ajudam a restaurar, mas não evitam a indisponibilidade.",
+   "Um nó maior continua sendo um ponto único de falha.",
+   "A troca manual demora e os dados não ficam sincronizados."
+  ]
+ },
+ {
+  "id": "o13",
+  "lv": "cop",
+  "t": 20,
+  "k": "s",
+  "s": "Uma empresa usa o Amazon Route 53 com roteamento por failover para um serviço interno. O registro primário aponta para um Network Load Balancer interno, acessível apenas por IP privado dentro da VPC. O health check do Route 53 sempre indica falha, mesmo com o serviço funcionando.\n\nQual solução corrige o problema?",
+  "o": [
+   "Criar um alarme do CloudWatch sobre a saúde dos alvos do NLB e usar um health check do Route 53 baseado nesse alarme",
+   "Abrir o grupo de segurança do NLB para 0.0.0.0/0",
+   "Trocar o roteamento por failover por roteamento simples",
+   "Aumentar o intervalo do health check para 30 segundos"
+  ],
+  "c": [
+   0
+  ],
+  "e": "Os verificadores do Route 53 ficam na internet e não alcançam endereços privados. Um health check baseado em alarme do CloudWatch avalia a saúde do recurso privado sem precisar acessá-lo.",
+  "w": [
+   "",
+   "O NLB é interno e continuaria inacessível pela internet, além de expor a rede.",
+   "Perderia o failover automático.",
+   "Não resolve o fato de o recurso ser inacessível para os verificadores."
+  ]
+ },
+ {
+  "id": "o14",
+  "lv": "cop",
+  "t": 21,
+  "k": "s",
+  "s": "Uma atualização de uma stack do AWS CloudFormation mudou uma propriedade que exigia substituir uma instância do Amazon RDS, e o banco antigo foi apagado com os dados. A equipe quer evitar que isso aconteça de novo, sem abrir mão de atualizar as stacks pelo CloudFormation.\n\nQual solução atende a esse requisito?",
+  "o": [
+   "Revisar cada atualização com change sets e definir DeletionPolicy e UpdateReplacePolicy como Snapshot no recurso do RDS",
+   "Fazer todas as mudanças no banco pelo console",
+   "Ativar a rotação automática de senhas do RDS",
+   "Aumentar o período de retenção dos backups automáticos"
+  ],
+  "c": [
+   0
+  ],
+  "e": "Os change sets mostram antes da execução quais recursos serão substituídos, e as políticas de Snapshot garantem um snapshot final se o banco for apagado ou substituído.",
+  "w": [
+   "",
+   "Causa drift entre o template e a infraestrutura real.",
+   "Não tem relação com substituição de recursos.",
+   "Os backups automáticos são apagados junto com a instância por padrão, então não protegem contra a substituição."
+  ]
+ },
+ {
+  "id": "o15",
+  "lv": "cop",
+  "t": 21,
+  "k": "s",
+  "s": "Toda a infraestrutura de uma empresa é criada pelo AWS CloudFormation. A auditoria suspeita que alguém alterou manualmente regras de grupos de segurança pelo console, fora do template. A equipe precisa identificar quais recursos estão diferentes do que foi definido nas stacks.\n\nQual recurso deve ser usado?",
+  "o": [
+   "A detecção de drift do CloudFormation nas stacks",
+   "Change sets do CloudFormation",
+   "O AWS Trusted Advisor",
+   "O VPC Flow Logs"
+  ],
+  "c": [
+   0
+  ],
+  "e": "A detecção de drift compara a configuração real dos recursos com a definida no template e mostra exatamente o que foi alterado fora do CloudFormation.",
+  "w": [
+   "",
+   "Mostram mudanças que uma atualização vai fazer, não alterações já feitas fora do template.",
+   "Não compara recursos com templates.",
+   "Mostra tráfego de rede, não mudanças de configuração."
+  ]
+ },
+ {
+  "id": "o16",
+  "lv": "cop",
+  "t": 21,
+  "k": "s",
+  "s": "A equipe de plataforma quer produzir todo mês uma AMI padrão (golden AMI) com o sistema atualizado, agentes de monitoramento e hardening de segurança, testá-la automaticamente e distribuí-la para 10 contas e 3 Regiões, com o mínimo de scripts próprios.\n\nQual serviço atende a esses requisitos?",
+  "o": [
+   "EC2 Image Builder, com uma pipeline agendada, componentes de build e teste e configuração de distribuição",
+   "AWS CodeDeploy",
+   "Snapshots manuais do EBS copiados entre contas",
+   "AWS Elastic Beanstalk"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O Image Builder automatiza a criação, o teste e a distribuição de AMIs entre contas e Regiões por meio de pipelines agendadas.",
+  "w": [
+   "",
+   "Implanta aplicações, não cria AMIs.",
+   "É manual e não testa nem aplica hardening automaticamente.",
+   "Implanta aplicações em ambientes gerenciados, não produz AMIs padronizadas."
+  ]
+ },
+ {
+  "id": "o17",
+  "lv": "cop",
+  "t": 21,
+  "k": "s",
+  "s": "A segurança de uma fintech quer fechar a porta 22 em todas as instâncias e desligar o bastion host. Mesmo assim, os administradores precisam de acesso de terminal às instâncias em sub-redes privadas, e todas as sessões devem ser registradas em um bucket do S3 para auditoria.\n\nQual solução atende a esses requisitos?",
+  "o": [
+   "Usar o AWS Systems Manager Session Manager, com o agente do SSM nas instâncias e o log de sessões enviado ao S3",
+   "Manter o bastion host com chaves SSH rotacionadas mensalmente",
+   "Usar o EC2 Instance Connect pela internet",
+   "Abrir a porta 22 apenas para os IPs do escritório"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O Session Manager dá acesso de terminal sem portas de entrada, sem bastion e sem chaves SSH, controlado pelo IAM, e pode gravar as sessões no S3 ou no CloudWatch Logs.",
+  "w": [
+   "",
+   "Mantém o bastion e a porta 22 que a segurança quer eliminar.",
+   "Usa SSH pela porta 22 e exige que as instâncias sejam alcançáveis.",
+   "Continua com a porta 22 aberta."
+  ]
+ },
+ {
+  "id": "o18",
+  "lv": "cop",
+  "t": 21,
+  "k": "s",
+  "s": "Uma equipe de operações quer definir a infraestrutura de uma nova aplicação usando TypeScript, aproveitando loops, funções e componentes reutilizáveis, mas continuar implantando tudo pelo AWS CloudFormation.\n\nQual ferramenta atende a esses requisitos?",
+  "o": [
+   "AWS Cloud Development Kit (AWS CDK)",
+   "AWS CloudFormation com templates em JSON",
+   "AWS OpsWorks",
+   "AWS Elastic Beanstalk"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O CDK permite escrever a infraestrutura em linguagens como TypeScript e gera templates do CloudFormation, que são implantados normalmente.",
+  "w": [
+   "",
+   "Não permite usar TypeScript nem loops e componentes de linguagem de programação.",
+   "Gerencia configuração de servidores com Chef e Puppet.",
+   "Implanta aplicações, não define infraestrutura em código dessa forma."
+  ]
+ },
+ {
+  "id": "o19",
+  "lv": "cop",
+  "t": 21,
+  "k": "s",
+  "s": "Um serviço do Amazon ECS no Fargate usa deploy rolling. Uma nova versão da imagem tinha um erro de configuração, as tarefas falharam no health check repetidamente e o deploy ficou tentando por horas, até alguém perceber e voltar manualmente para a versão anterior.\n\nQual configuração evita que isso se repita?",
+  "o": [
+   "Ativar o deployment circuit breaker do ECS com rollback automático",
+   "Aumentar o número desejado de tarefas",
+   "Desativar os health checks do target group",
+   "Aumentar a CPU e a memória das tarefas"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O circuit breaker detecta quando as tarefas novas não ficam estáveis, interrompe o deploy e, com o rollback ativado, volta automaticamente para a última versão estável.",
+  "w": [
+   "",
+   "Não detecta nem reverte deploys com falha.",
+   "A versão quebrada receberia tráfego.",
+   "Não corrige um erro de configuração da imagem."
+  ]
+ },
+ {
+  "id": "o20",
+  "lv": "cop",
+  "t": 21,
+  "k": "s",
+  "s": "Uma empresa roda um cluster do Amazon EKS com nós em instâncias do EC2 gerenciados manualmente. Atualizar a AMI dos nós e a versão do Kubernetes exige drenar e substituir nós à mão, o que causa erros. A equipe quer reduzir esse trabalho, mantendo as instâncias do EC2.\n\nQual solução atende a esses requisitos?",
+  "o": [
+   "Migrar para managed node groups do EKS, que atualizam os nós com drenagem automática",
+   "Continuar com os nós autogerenciados e criar scripts para drenar os nós",
+   "Migrar as aplicações para o Elastic Beanstalk",
+   "Desativar as atualizações dos nós"
+  ],
+  "c": [
+   0
+  ],
+  "e": "Os managed node groups provisionam e atualizam os nós do EKS, drenando os pods de forma controlada durante as atualizações.",
+  "w": [
+   "",
+   "Mantém o trabalho manual e os erros.",
+   "Abandona o Kubernetes, o que não foi pedido.",
+   "Deixaria os nós sem correções de segurança."
+  ]
+ },
+ {
+  "id": "o21",
+  "lv": "cop",
+  "t": 22,
+  "k": "s",
+  "s": "A segurança quer descobrir quais buckets do S3, chaves do KMS e funções do IAM de uma conta estão acessíveis por contas externas à organização ou publicamente, e ser alertada quando novas permissões desse tipo forem criadas.\n\nQual serviço atende a esse requisito?",
+  "o": [
+   "IAM Access Analyzer com a organização como zona de confiança",
+   "AWS CloudTrail",
+   "Amazon Inspector",
+   "AWS Trusted Advisor"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O IAM Access Analyzer analisa as políticas de recursos e gera achados para acessos concedidos a entidades fora da zona de confiança, como contas externas ou acesso público.",
+  "w": [
+   "",
+   "Registra chamadas de API, mas não analisa quem tem acesso aos recursos.",
+   "Procura vulnerabilidades de software.",
+   "Faz algumas verificações de buckets públicos, mas não analisa acesso externo a todos esses tipos de recursos."
+  ]
+ },
+ {
+  "id": "o22",
+  "lv": "cop",
+  "t": 22,
+  "k": "s",
+  "s": "Uma auditoria encontrou volumes do Amazon EBS sem criptografia criados por desenvolvedores. A empresa quer garantir que todos os volumes e snapshots novos de uma Região sejam criptografados, sem depender de cada pessoa lembrar de marcar a opção.\n\nQual solução atende a esse requisito com o MENOR esforço?",
+  "o": [
+   "Ativar a criptografia do EBS por padrão (EBS encryption by default) na Região",
+   "Criar uma regra do AWS Config que alerte sobre volumes sem criptografia",
+   "Pedir para os desenvolvedores marcarem a criptografia",
+   "Criptografar os volumes depois com snapshots copiados"
+  ],
+  "c": [
+   0
+  ],
+  "e": "Com a criptografia por padrão, todo volume novo e todo snapshot criado a partir dele são criptografados automaticamente naquela Região.",
+  "w": [
+   "",
+   "É detectivo: o volume seria criado sem criptografia antes do alerta.",
+   "Depende da memória das pessoas, que já falhou.",
+   "Corrige depois, com trabalho manual, sem impedir o problema."
+  ]
+ },
+ {
+  "id": "o23",
+  "lv": "cop",
+  "t": 22,
+  "k": "s",
+  "s": "Durante uma auditoria, a equipe precisa listar todos os usuários do IAM da conta, a data da última rotação de cada chave de acesso, o último uso de cada credencial e se o MFA está ativo, em um único arquivo.\n\nO que a equipe deve usar?",
+  "o": [
+   "O IAM credential report",
+   "O AWS CloudTrail Lake",
+   "O AWS Config",
+   "O AWS Cost Explorer"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O credential report do IAM gera um CSV com todos os usuários e o status das credenciais, incluindo rotação e último uso das chaves e situação do MFA.",
+  "w": [
+   "",
+   "Permite consultar eventos, mas não gera esse inventário de credenciais pronto.",
+   "Registra configurações de recursos, mas não traz esse relatório de credenciais.",
+   "Mostra custos, não credenciais."
+  ]
+ },
+ {
+  "id": "o24",
+  "lv": "cop",
+  "t": 22,
+  "k": "s",
+  "s": "Uma empresa usa certificados TLS de uma autoridade externa, importados no AWS Certificate Manager e usados em Application Load Balancers. No mês passado, um certificado expirou e o site ficou fora do ar. Esses certificados não podem ser trocados por certificados emitidos pelo ACM.\n\nComo a equipe deve ser avisada com antecedência?",
+  "o": [
+   "Criar uma regra do Amazon EventBridge para os eventos de certificado perto do vencimento do ACM e notificar um tópico do SNS",
+   "Ativar a renovação automática nos certificados importados",
+   "Aumentar o tempo de cache do ALB",
+   "Configurar um alarme no tráfego do ALB"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O ACM publica eventos de expiração próxima para certificados importados, e uma regra do EventBridge pode enviá-los ao SNS para que a equipe renove a tempo.",
+  "w": [
+   "",
+   "O ACM só renova automaticamente certificados que ele mesmo emitiu, não os importados.",
+   "Não tem relação com a validade do certificado.",
+   "Só avisaria depois que o site já estivesse fora do ar."
+  ]
+ },
+ {
+  "id": "o25",
+  "lv": "cop",
+  "t": 22,
+  "k": "s",
+  "s": "A equipe de segurança quer varredura contínua de vulnerabilidades de software nas instâncias do Amazon EC2 e nas imagens de contêiner do Amazon ECR, com priorização por gravidade, sem instalar ferramentas de terceiros.\n\nQual serviço atende a esse requisito?",
+  "o": [
+   "Amazon Inspector",
+   "Amazon GuardDuty",
+   "Amazon Macie",
+   "AWS Shield"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O Inspector faz varredura contínua e automática de vulnerabilidades em instâncias do EC2, imagens do ECR e funções do Lambda, com pontuação de risco.",
+  "w": [
+   "",
+   "Detecta ameaças em logs e comportamento, não vulnerabilidades de pacotes.",
+   "Descobre dados sensíveis no S3.",
+   "Protege contra DDoS."
+  ]
+ },
+ {
+  "id": "o26",
+  "lv": "cop",
+  "t": 23,
+  "k": "s",
+  "s": "Uma instância do Amazon EC2 em uma sub-rede pública roda um servidor web na porta 443. O grupo de segurança permite a porta 443 de 0.0.0.0/0. Os usuários não conseguem conectar. Os VPC Flow Logs mostram o tráfego de entrada na porta 443 como ACCEPT, mas o tráfego de resposta, de saída para portas altas do cliente, como REJECT.\n\nQual é a causa mais provável?",
+  "o": [
+   "A network ACL da sub-rede não permite tráfego de saída para as portas efêmeras (1024-65535)",
+   "O grupo de segurança não tem uma regra de saída para a porta 443",
+   "A tabela de rotas não tem rota para o internet gateway",
+   "A instância não tem um IP público"
+  ],
+  "c": [
+   0
+  ],
+  "e": "Network ACLs são stateless, então o tráfego de resposta precisa de uma regra de saída explícita para as portas efêmeras do cliente. O REJECT na saída indica exatamente isso.",
+  "w": [
+   "",
+   "Grupos de segurança são stateful e liberam a resposta automaticamente.",
+   "O tráfego de entrada não teria chegado com ACCEPT, e a resposta não seria rejeitada dessa forma.",
+   "Sem IP público, o tráfego de entrada nem chegaria à instância."
+  ]
+ },
+ {
+  "id": "o27",
+  "lv": "cop",
+  "t": 23,
+  "k": "s",
+  "s": "Um site de notícias usa o Amazon CloudFront na frente de um ALB. A taxa de acertos de cache está em 8%, e a origem está sobrecarregada. A análise mostra que a configuração atual encaminha todos os cookies, cabeçalhos e query strings para a origem, mas o conteúdo das páginas só varia pelo parâmetro ?edicao=.\n\nQual mudança aumenta a taxa de acertos de cache?",
+  "o": [
+   "Criar uma cache policy que inclua na chave de cache apenas a query string edicao, sem cookies e cabeçalhos desnecessários",
+   "Reduzir o TTL padrão para 0",
+   "Desativar a compactação de objetos",
+   "Adicionar mais destinos ao ALB"
+  ],
+  "c": [
+   0
+  ],
+  "e": "Tudo que entra na chave de cache gera variações. Incluir apenas o que realmente muda o conteúdo faz muito mais requisições reaproveitarem os objetos em cache.",
+  "w": [
+   "",
+   "Eliminaria o cache.",
+   "Não afeta a chave de cache e aumenta o tráfego.",
+   "Aumenta a capacidade da origem, mas não melhora o cache."
+  ]
+ },
+ {
+  "id": "o28",
+  "lv": "cop",
+  "t": 23,
+  "k": "s",
+  "s": "Logo após um deploy, os usuários começaram a receber HTTP 503 de um Application Load Balancer. As instâncias do EC2 estão rodando, mas o target group mostra todos os destinos como unhealthy porque o novo build mudou o caminho do health check de /health para /status.\n\nO que explica o erro e como corrigi-lo?",
+  "o": [
+   "O ALB retorna 503 porque não há destinos íntegros; ajustar o caminho do health check do target group para /status",
+   "O certificado TLS do ALB expirou; renovar o certificado",
+   "O AWS WAF está bloqueando as requisições; desativar o WAF",
+   "O grupo de segurança do ALB bloqueia os clientes; abrir a porta 443"
+  ],
+  "c": [
+   0
+  ],
+  "e": "Sem destinos íntegros, o ALB não tem para onde encaminhar e responde 503. Corrigir o caminho do health check faz os destinos voltarem a ficar íntegros.",
+  "w": [
+   "",
+   "Um certificado expirado gera erro de TLS no navegador, não 503.",
+   "Bloqueios do WAF retornam 403.",
+   "Os clientes nem chegariam ao ALB para receber o 503."
+  ]
+ },
+ {
+  "id": "o29",
+  "lv": "cop",
+  "t": 23,
+  "k": "s",
+  "s": "Duas VPCs foram anexadas a um AWS Transit Gateway. Os anexos estão disponíveis e associados à tabela de rotas do Transit Gateway, que tem rotas propagadas para os dois blocos CIDR. Mesmo assim, as instâncias de uma VPC não conseguem alcançar as da outra. Os grupos de segurança e as network ACLs permitem o tráfego.\n\nQual é a causa mais provável?",
+  "o": [
+   "As tabelas de rotas das sub-redes nas VPCs não têm rotas para o CIDR da outra VPC apontando para o Transit Gateway",
+   "O Transit Gateway precisa de um VPC peering adicional",
+   "As VPCs precisam estar na mesma conta",
+   "O Transit Gateway não suporta comunicação entre VPCs"
+  ],
+  "c": [
+   0
+  ],
+  "e": "Além das rotas no Transit Gateway, cada VPC precisa de rotas nas tabelas de rotas das sub-redes mandando o tráfego da outra VPC para o anexo do Transit Gateway.",
+  "w": [
+   "",
+   "O Transit Gateway substitui o peering; não é necessário.",
+   "O Transit Gateway funciona entre contas com o AWS RAM.",
+   "Conectar VPCs é justamente a função principal dele."
+  ]
+ },
+ {
+  "id": "o30",
+  "lv": "cop",
+  "t": 19,
+  "k": "m",
+  "s": "A conta do Amazon CloudWatch Logs de uma empresa dobrou em seis meses. A análise mostra grupos de logs com retenção \"nunca expira\" e vários grupos de logs de auditoria que quase nunca são consultados, mas precisam ser mantidos por um ano.\n\nQuais ações reduzem o custo? (Escolha DUAS.)",
+  "o": [
+   "Definir períodos de retenção adequados em cada grupo de logs",
+   "Usar a classe de log Infrequent Access para os grupos de auditoria raramente consultados",
+   "Aumentar o nível de log das aplicações para DEBUG",
+   "Criar um grupo de logs separado para cada instância",
+   "Remover todos os metric filters"
+  ],
+  "c": [
+   0,
+   1
+  ],
+  "e": "A retenção correta apaga dados que não são mais necessários, e a classe Infrequent Access reduz o custo de ingestão de logs raramente consultados.",
+  "w": [
+   "",
+   "",
+   "Geraria muito mais logs e mais custo.",
+   "Não reduz o volume de dados.",
+   "Metric filters não são o principal custo e são úteis para alertas."
+  ]
+ }
+]

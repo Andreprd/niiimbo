@@ -4,7 +4,6 @@ services/api/dist/
 infra/**/.build/
 
 # Banco completo de questões: fica no S3 privado, nunca no Git
-data/private/
 
 # Terraform: estado, planos e variáveis com dados da conta
 **/.terraform/

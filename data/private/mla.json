@@ -1,0 +1,465 @@
+[
+ {
+  "id": "m01",
+  "lv": "mla",
+  "t": 34,
+  "k": "s",
+  "s": "Uma empresa de comércio eletrônico tem várias equipes de ciência de dados que calculam as mesmas features de clientes, como total gasto nos últimos 30 dias, de formas diferentes. As features precisam estar disponíveis com baixa latência para inferência em tempo real e também para treinamento com dados históricos.\n\nQual solução atenderá a esses requisitos?",
+  "o": [
+   "Use o Amazon SageMaker Feature Store com um online store e um offline store.",
+   "Armazene as features em arquivos CSV em um bucket do Amazon S3 compartilhado.",
+   "Recalcule as features em cada notebook antes do treinamento.",
+   "Armazene as features em uma instância do Amazon RDS consultada pelo endpoint."
+  ],
+  "c": [
+   0
+  ],
+  "e": "O Feature Store centraliza as features. O online store atende inferência de baixa latência, e o offline store guarda o histórico para treinamento, com consistência entre os dois.",
+  "w": [
+   "",
+   "Não oferece leitura de baixa latência para inferência nem gestão centralizada das features.",
+   "Mantém as inconsistências entre as equipes.",
+   "Não oferece o armazenamento histórico para treinamento de forma integrada."
+  ]
+ },
+ {
+  "id": "m02",
+  "lv": "mla",
+  "t": 34,
+  "k": "s",
+  "s": "Uma empresa tem 500.000 imagens de produtos sem rótulos e precisa rotulá-las para treinar um modelo de classificação. A empresa quer combinar rotuladores humanos com rotulagem automática para reduzir custos.\n\nQual solução atenderá a esses requisitos?",
+  "o": [
+   "Use o Amazon SageMaker Ground Truth com rotulagem automatizada de dados.",
+   "Use o Amazon Rekognition para rotular todas as imagens automaticamente.",
+   "Contrate rotuladores e organize o trabalho em planilhas.",
+   "Use o Amazon Comprehend para rotular as imagens."
+  ],
+  "c": [
+   0
+  ],
+  "e": "O Ground Truth gerencia fluxos de rotulagem humana e usa aprendizado ativo para rotular automaticamente parte dos dados, reduzindo custos.",
+  "w": [
+   "",
+   "O Rekognition não conhece as categorias específicas da empresa sem um modelo treinado.",
+   "É manual, lento e não reduz custos com automação.",
+   "O Comprehend analisa texto, não imagens."
+  ]
+ },
+ {
+  "id": "m03",
+  "lv": "mla",
+  "t": 34,
+  "k": "s",
+  "s": "Um engenheiro de ML está treinando um modelo para detectar transações fraudulentas. Apenas 0,3% dos exemplos de treinamento são fraudes. O modelo tem 99,7% de acurácia, mas não detecta quase nenhuma fraude.\n\nQual ação melhorará a capacidade do modelo de detectar fraudes?",
+  "o": [
+   "Aplique técnicas de reamostragem, como oversampling da classe minoritária com SMOTE, ou atribua pesos maiores à classe de fraude.",
+   "Remova as transações fraudulentas do conjunto de treinamento.",
+   "Aumente o número de épocas de treinamento sem alterar os dados.",
+   "Use a acurácia como única métrica de avaliação."
+  ],
+  "c": [
+   0
+  ],
+  "e": "Reamostragem e pesos por classe fazem o modelo dar mais importância à classe minoritária, melhorando o recall das fraudes.",
+  "w": [
+   "",
+   "O modelo não teria exemplos da classe que precisa detectar.",
+   "Não resolve o desbalanceamento e pode causar overfitting.",
+   "A acurácia esconde o problema em dados desbalanceados."
+  ]
+ },
+ {
+  "id": "m04",
+  "lv": "mla",
+  "t": 34,
+  "k": "s",
+  "s": "Uma equipe de ciência de dados precisa importar dados do Amazon S3 e do Amazon Redshift, analisar a qualidade dos dados, aplicar transformações e exportar o fluxo de preparação para um pipeline. A equipe quer usar uma interface visual com transformações prontas.\n\nQual solução atenderá a esses requisitos?",
+  "o": [
+   "Use o Amazon SageMaker Data Wrangler no SageMaker Canvas.",
+   "Escreva scripts Python em uma instância do Amazon EC2.",
+   "Use o Amazon QuickSight para transformar os dados.",
+   "Use o AWS Glue Data Catalog para transformar os dados."
+  ],
+  "c": [
+   0
+  ],
+  "e": "O Data Wrangler oferece importação de várias fontes, relatórios de qualidade e mais de 300 transformações visuais, e permite exportar o fluxo para pipelines.",
+  "w": [
+   "",
+   "Exige código e não oferece a interface visual.",
+   "O QuickSight é uma ferramenta de BI, não de preparação de dados para ML.",
+   "O Data Catalog armazena metadados e não transforma dados."
+  ]
+ },
+ {
+  "id": "m05",
+  "lv": "mla",
+  "t": 34,
+  "k": "s",
+  "s": "Um conjunto de dados para prever o preço de imóveis tem 8% de valores ausentes na coluna de renda familiar. A distribuição da renda é muito assimétrica, com alguns valores extremamente altos.\n\nQual estratégia de imputação é a MAIS adequada para essa coluna?",
+  "o": [
+   "Substitua os valores ausentes pela mediana da coluna.",
+   "Substitua os valores ausentes pela média da coluna.",
+   "Remova a coluna do conjunto de dados.",
+   "Substitua os valores ausentes por zero."
+  ],
+  "c": [
+   0
+  ],
+  "e": "A mediana é robusta a valores extremos e representa melhor o centro de uma distribuição assimétrica do que a média.",
+  "w": [
+   "",
+   "A média é distorcida pelos valores extremamente altos.",
+   "Descartaria uma feature potencialmente importante por causa de apenas 8% de ausências.",
+   "Zero é um valor real de renda e distorceria o modelo."
+  ]
+ },
+ {
+  "id": "m06",
+  "lv": "mla",
+  "t": 35,
+  "k": "s",
+  "s": "Uma empresa quer prever se um cliente vai cancelar a assinatura com base em 40 atributos tabulares, como tempo de contrato, uso mensal e chamados de suporte. A equipe quer usar um algoritmo integrado do Amazon SageMaker com bom desempenho em dados tabulares.\n\nQual algoritmo a equipe deve usar?",
+  "o": [
+   "XGBoost",
+   "K-means",
+   "Object2Vec",
+   "DeepAR"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O XGBoost é um algoritmo de gradient boosting com ótimo desempenho em problemas de classificação com dados tabulares.",
+  "w": [
+   "",
+   "O K-means é um algoritmo de clusterização não supervisionado.",
+   "O Object2Vec gera embeddings de pares de objetos.",
+   "O DeepAR é para previsão de séries temporais."
+  ]
+ },
+ {
+  "id": "m07",
+  "lv": "mla",
+  "t": 35,
+  "k": "s",
+  "s": "Um engenheiro de ML precisa encontrar a melhor combinação de hiperparâmetros para um modelo XGBoost. Cada treinamento leva 40 minutos, e o orçamento permite cerca de 50 treinamentos.\n\nQual solução encontrará uma boa combinação de forma MAIS eficiente?",
+  "o": [
+   "Use o Amazon SageMaker Automatic Model Tuning com a estratégia de otimização bayesiana.",
+   "Teste manualmente uma combinação por vez.",
+   "Use uma busca em grade (grid search) com todas as combinações possíveis.",
+   "Use sempre os valores padrão dos hiperparâmetros."
+  ],
+  "c": [
+   0
+  ],
+  "e": "A otimização bayesiana usa os resultados dos treinamentos anteriores para escolher as próximas combinações, encontrando bons valores com menos treinamentos.",
+  "w": [
+   "",
+   "É lento e depende de tentativa e erro.",
+   "Exigiria muito mais de 50 treinamentos.",
+   "Não otimiza o modelo."
+  ]
+ },
+ {
+  "id": "m08",
+  "lv": "mla",
+  "t": 35,
+  "k": "s",
+  "s": "Um modelo de rede neural tem erro muito baixo nos dados de treinamento, mas o erro nos dados de validação começa a subir depois da época 15, enquanto o treinamento continua até a época 100.\n\nQual ação o engenheiro de ML deve tomar?",
+  "o": [
+   "Use early stopping com base no erro de validação e aplique regularização, como dropout.",
+   "Aumente o número de épocas para 200.",
+   "Remova o conjunto de validação.",
+   "Aumente o número de camadas da rede."
+  ],
+  "c": [
+   0
+  ],
+  "e": "O comportamento indica overfitting. O early stopping interrompe o treinamento quando a validação para de melhorar, e a regularização reduz a memorização dos dados de treino.",
+  "w": [
+   "",
+   "Pioraria o overfitting.",
+   "Eliminaria a forma de detectar o problema.",
+   "Aumenta a capacidade do modelo e tende a piorar o overfitting."
+  ]
+ },
+ {
+  "id": "m09",
+  "lv": "mla",
+  "t": 35,
+  "k": "s",
+  "s": "Uma equipe treina modelos no Amazon SageMaker em jobs que levam até 10 horas. Os jobs podem ser retomados se forem interrompidos. A empresa quer reduzir o custo de treinamento.\n\nQual solução atenderá a esses requisitos?",
+  "o": [
+   "Use o managed spot training do SageMaker com checkpoints salvos no Amazon S3.",
+   "Use instâncias sob demanda maiores.",
+   "Treine os modelos em uma instância do Amazon EC2 reservada por 3 anos.",
+   "Desative os checkpoints para reduzir o uso de armazenamento."
+  ],
+  "c": [
+   0
+  ],
+  "e": "O managed spot training usa capacidade Spot com grande desconto, e os checkpoints permitem retomar o treinamento após interrupções.",
+  "w": [
+   "",
+   "Aumenta o custo por hora.",
+   "Exige compromisso longo e capacidade ociosa entre os treinamentos.",
+   "Sem checkpoints, uma interrupção faria o job recomeçar do zero."
+  ]
+ },
+ {
+  "id": "m10",
+  "lv": "mla",
+  "t": 35,
+  "k": "s",
+  "s": "Uma equipe de ciência de dados executa dezenas de experimentos com diferentes hiperparâmetros, conjuntos de dados e versões de código. A equipe precisa comparar as métricas dos experimentos e reproduzir qualquer resultado depois.\n\nQual solução atenderá a esses requisitos?",
+  "o": [
+   "Registre os experimentos com o MLflow gerenciado no Amazon SageMaker, incluindo parâmetros, métricas e artefatos.",
+   "Anote os resultados em uma planilha compartilhada.",
+   "Salve os modelos no Amazon S3 com o nome do engenheiro.",
+   "Use o AWS CloudTrail para registrar os experimentos."
+  ],
+  "c": [
+   0
+  ],
+  "e": "O rastreamento de experimentos registra parâmetros, métricas, artefatos e versões, o que permite comparar execuções e reproduzir resultados.",
+  "w": [
+   "",
+   "É manual e propenso a erros.",
+   "Não registra parâmetros nem métricas.",
+   "O CloudTrail registra chamadas de API, não experimentos de ML."
+  ]
+ },
+ {
+  "id": "m11",
+  "lv": "mla",
+  "t": 36,
+  "k": "s",
+  "s": "Uma empresa vai implantar um modelo que recebe poucas requisições por dia, em horários imprevisíveis, com longos períodos sem tráfego. Uma latência um pouco maior na primeira requisição após um período ocioso é aceitável. A empresa quer o menor custo.\n\nQual opção de implantação do Amazon SageMaker atenderá a esses requisitos?",
+  "o": [
+   "Serverless Inference",
+   "Um endpoint de inferência em tempo real com instâncias provisionadas",
+   "Batch transform",
+   "Asynchronous Inference com o número mínimo de instâncias igual a 1"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O Serverless Inference escala automaticamente até zero quando não há tráfego e cobra apenas pelo uso, aceitando cold starts.",
+  "w": [
+   "",
+   "Pagaria pelas instâncias mesmo sem tráfego.",
+   "Serve para processamento em lote, não para requisições sob demanda.",
+   "Mantém uma instância ligada o tempo todo."
+  ]
+ },
+ {
+  "id": "m12",
+  "lv": "mla",
+  "t": 36,
+  "k": "s",
+  "s": "Um modelo processa vídeos de até 1 GB enviados por usuários, e cada inferência leva até 10 minutos. Os usuários podem receber o resultado mais tarde. A empresa quer reduzir custos quando não houver requisições.\n\nQual opção de implantação do Amazon SageMaker atenderá a esses requisitos?",
+  "o": [
+   "Asynchronous Inference, com escalonamento automático até zero instâncias.",
+   "Um endpoint de inferência em tempo real.",
+   "Serverless Inference.",
+   "Um endpoint multimodelo."
+  ],
+  "c": [
+   0
+  ],
+  "e": "O Asynchronous Inference aceita cargas grandes e processamento longo, coloca as requisições em fila, grava os resultados no S3 e pode escalar até zero.",
+  "w": [
+   "",
+   "Tem limites de tamanho de carga e de tempo de resposta incompatíveis com o caso.",
+   "Também tem limites de tamanho de carga e de tempo de processamento.",
+   "Serve para hospedar muitos modelos, não para cargas grandes e longas."
+  ]
+ },
+ {
+  "id": "m13",
+  "lv": "mla",
+  "t": 36,
+  "k": "s",
+  "s": "Uma empresa SaaS treinou um modelo de recomendação para cada um de seus 2.000 clientes. Cada modelo recebe pouco tráfego, e todos usam o mesmo framework. Manter um endpoint para cada modelo seria muito caro.\n\nQual solução atenderá a esses requisitos com o MENOR custo?",
+  "o": [
+   "Hospede os modelos em um endpoint multimodelo do Amazon SageMaker.",
+   "Crie um endpoint de inferência em tempo real para cada cliente.",
+   "Junte todos os modelos em um único modelo.",
+   "Execute os modelos em funções do AWS Lambda sem cache."
+  ],
+  "c": [
+   0
+  ],
+  "e": "O endpoint multimodelo carrega os modelos sob demanda a partir do S3 em uma frota compartilhada, reduzindo muito o custo de hospedar muitos modelos com pouco tráfego.",
+  "w": [
+   "",
+   "Teria custo altíssimo com 2.000 endpoints.",
+   "Perderia a personalização por cliente.",
+   "Recarregaria o modelo a cada invocação, com latência alta."
+  ]
+ },
+ {
+  "id": "m14",
+  "lv": "mla",
+  "t": 36,
+  "k": "s",
+  "s": "Uma equipe quer automatizar o processamento de dados, o treinamento e a avaliação dos modelos. Somente modelos que atingirem a métrica mínima devem ser registrados, e um aprovador humano deve liberar cada versão antes do deploy em produção.\n\nQual solução atenderá a esses requisitos?",
+  "o": [
+   "Crie um pipeline do Amazon SageMaker Pipelines com uma etapa de condição. Registre os modelos aprovados no SageMaker Model Registry com o status pendente de aprovação manual.",
+   "Execute os notebooks manualmente em sequência.",
+   "Use um cron em uma instância do Amazon EC2 para treinar e implantar automaticamente.",
+   "Use o AWS Glue para treinar os modelos."
+  ],
+  "c": [
+   0
+  ],
+  "e": "O SageMaker Pipelines automatiza as etapas e permite condições sobre métricas, e o Model Registry controla versões com status de aprovação antes do deploy.",
+  "w": [
+   "",
+   "É manual e não garante o controle de qualidade.",
+   "Não tem controle de aprovação e exige manter a automação.",
+   "O Glue não é uma ferramenta de treinamento de modelos de ML."
+  ]
+ },
+ {
+  "id": "m15",
+  "lv": "mla",
+  "t": 36,
+  "k": "s",
+  "s": "Uma empresa vai atualizar o modelo de um endpoint crítico do Amazon SageMaker. A empresa quer enviar primeiro uma pequena parte do tráfego para o novo modelo e reverter automaticamente se as métricas de erro piorarem.\n\nQual solução atenderá a esses requisitos?",
+  "o": [
+   "Use os deployment guardrails do SageMaker com um deslocamento de tráfego canary e alarmes do Amazon CloudWatch para rollback automático.",
+   "Substitua o modelo do endpoint de uma vez.",
+   "Crie um novo endpoint e altere a aplicação manualmente.",
+   "Desative o monitoramento durante o deploy."
+  ],
+  "c": [
+   0
+  ],
+  "e": "Os deployment guardrails fazem implantações blue/green com deslocamento canary ou linear e revertem automaticamente quando alarmes disparam.",
+  "w": [
+   "",
+   "Expõe todos os usuários ao novo modelo sem proteção.",
+   "É manual e sem reversão automática.",
+   "Impediria detectar problemas."
+  ]
+ },
+ {
+  "id": "m16",
+  "lv": "mla",
+  "t": 37,
+  "k": "s",
+  "s": "Um modelo de previsão de demanda foi treinado com dados de antes de uma grande mudança no comportamento dos clientes. A empresa quer ser avisada automaticamente quando a distribuição dos dados de entrada em produção se afastar dos dados de treinamento.\n\nQual solução atenderá a esse requisito?",
+  "o": [
+   "Configure o Amazon SageMaker Model Monitor com um baseline dos dados de treinamento e um agendamento de monitoramento da qualidade dos dados.",
+   "Treine o modelo novamente todos os dias sem monitoramento.",
+   "Revise as previsões manualmente toda semana.",
+   "Use o AWS CloudTrail para monitorar o endpoint."
+  ],
+  "c": [
+   0
+  ],
+  "e": "O Model Monitor compara os dados capturados do endpoint com um baseline e gera violações e métricas quando há desvio.",
+  "w": [
+   "",
+   "Gera custo sem saber se há desvio e pode treinar com dados problemáticos.",
+   "É manual e lento.",
+   "Registra chamadas de API, não a distribuição dos dados."
+  ]
+ },
+ {
+  "id": "m17",
+  "lv": "mla",
+  "t": 37,
+  "k": "s",
+  "s": "Um endpoint do Amazon SageMaker usa 6 instâncias o tempo todo, mas o tráfego varia muito ao longo do dia. À noite, o uso das instâncias fica abaixo de 10%.\n\nQual solução reduzirá os custos mantendo o desempenho nos picos?",
+  "o": [
+   "Configure o escalonamento automático do endpoint com uma política de target tracking na métrica SageMakerVariantInvocationsPerInstance.",
+   "Reduza o endpoint para 1 instância de forma permanente.",
+   "Troque para instâncias maiores.",
+   "Desligue o endpoint à noite manualmente."
+  ],
+  "c": [
+   0
+  ],
+  "e": "O escalonamento automático ajusta o número de instâncias conforme as invocações por instância, reduzindo a capacidade à noite e aumentando nos picos.",
+  "w": [
+   "",
+   "Não atenderia aos picos.",
+   "Aumentaria o custo.",
+   "É manual e deixaria o serviço indisponível à noite."
+  ]
+ },
+ {
+  "id": "m18",
+  "lv": "mla",
+  "t": 37,
+  "k": "s",
+  "s": "Uma empresa da área de saúde treina modelos no Amazon SageMaker com dados sensíveis. A equipe de segurança exige que os jobs de treinamento não tenham nenhum acesso à internet e acessem os dados no Amazon S3 somente pela rede privada.\n\nQual solução atenderá a esses requisitos?",
+  "o": [
+   "Execute os jobs em sub-redes privadas de uma VPC com isolamento de rede ativado. Crie um gateway VPC endpoint para o S3.",
+   "Execute os jobs com a configuração padrão de rede.",
+   "Coloque os jobs em uma sub-rede pública com um grupo de segurança restritivo.",
+   "Criptografe os dados com SSE-S3."
+  ],
+  "c": [
+   0
+  ],
+  "e": "O isolamento de rede bloqueia chamadas de saída dos contêineres de treinamento, e a VPC com endpoint para o S3 mantém o acesso aos dados pela rede privada.",
+  "w": [
+   "",
+   "Os contêineres teriam acesso à internet.",
+   "Uma sub-rede pública dá caminho para a internet.",
+   "A criptografia não controla o acesso à rede."
+  ]
+ },
+ {
+  "id": "m19",
+  "lv": "mla",
+  "t": 37,
+  "k": "s",
+  "s": "Uma empresa vai implantar um novo modelo e não sabe qual tipo de instância oferece a melhor relação entre latência e custo. A equipe não quer executar testes de carga manuais com vários tipos de instância.\n\nQual solução atenderá a esses requisitos?",
+  "o": [
+   "Use o Amazon SageMaker Inference Recommender.",
+   "Escolha sempre a maior instância com GPU disponível.",
+   "Use o AWS Compute Optimizer.",
+   "Use o AWS Pricing Calculator."
+  ],
+  "c": [
+   0
+  ],
+  "e": "O Inference Recommender executa testes de carga automatizados em vários tipos de instância e recomenda configurações com base em latência, vazão e custo.",
+  "w": [
+   "",
+   "Pode ser muito mais cara do que o necessário.",
+   "O Compute Optimizer recomenda recursos com base no uso existente, não testa endpoints do SageMaker antes do deploy.",
+   "Estima preços, mas não mede o desempenho do modelo."
+  ]
+ },
+ {
+  "id": "m20",
+  "lv": "mla",
+  "t": 35,
+  "k": "m",
+  "s": "Uma equipe executa jobs de ajuste de hiperparâmetros no Amazon SageMaker que geram custos altos. Muitos treinamentos continuam até o fim mesmo quando já está claro que não vão superar os melhores resultados. Os treinamentos podem ser interrompidos e retomados.\n\nQuais ações reduzirão os custos? (Escolha DUAS.)",
+  "o": [
+   "Ative o early stopping no job de ajuste de hiperparâmetros.",
+   "Use o managed spot training com checkpoints.",
+   "Aumente o número de jobs de treinamento simultâneos.",
+   "Use instâncias maiores em todos os treinamentos.",
+   "Desative os checkpoints."
+  ],
+  "c": [
+   0,
+   1
+  ],
+  "e": "O early stopping interrompe treinamentos que não estão promissores, e o managed spot training reduz o custo por hora de cada treinamento.",
+  "w": [
+   "",
+   "",
+   "Não reduz o número total de treinamentos e pode piorar a otimização bayesiana.",
+   "Aumenta o custo por hora.",
+   "Sem checkpoints, interrupções do Spot fariam os treinamentos recomeçarem."
+  ]
+ }
+]

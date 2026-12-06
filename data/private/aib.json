@@ -1,0 +1,465 @@
+[
+ {
+  "id": "b01",
+  "lv": "aib",
+  "t": 39,
+  "k": "s",
+  "s": "Uma rede de varejo listou 15 ideias de uso de IA. O comitê executivo tem orçamento para financiar apenas 3 iniciativas no próximo ano e quer escolher aquelas com mais chance de gerar resultado.\n\nQual abordagem o comitê deve usar para priorizar as ideias?",
+  "o": [
+   "Avalie cada ideia pelo valor de negócio esperado e pela viabilidade, considerando dados disponíveis, complexidade e riscos. Priorize as ideias de alto valor e alta viabilidade.",
+   "Escolha as ideias que usam os modelos de IA mais avançados.",
+   "Escolha as ideias propostas pelas áreas com mais orçamento.",
+   "Financie as 15 ideias com orçamentos menores para ver quais funcionam."
+  ],
+  "c": [
+   0
+  ],
+  "e": "Uma matriz de valor e viabilidade direciona o investimento para iniciativas com impacto mensurável e boa chance de execução.",
+  "w": [
+   "",
+   "A sofisticação da tecnologia não garante valor de negócio.",
+   "O orçamento da área não indica o valor da iniciativa.",
+   "Pulverizar o orçamento reduz a chance de qualquer iniciativa chegar à produção."
+  ]
+ },
+ {
+  "id": "b02",
+  "lv": "aib",
+  "t": 39,
+  "k": "s",
+  "s": "Uma empresa de seguros quer oferecer aos funcionários um assistente que responda perguntas sobre documentos internos. O caso de uso é comum no mercado e não é um diferencial competitivo. A empresa quer resultados em semanas.\n\nQual abordagem a empresa deve escolher?",
+  "o": [
+   "Adote um serviço gerenciado de IA generativa pronto para uso que se conecte às fontes de dados da empresa.",
+   "Treine um modelo de linguagem próprio do zero.",
+   "Contrate uma equipe de pesquisa em IA para desenvolver uma solução proprietária.",
+   "Adie a iniciativa até que surja uma tecnologia mais madura."
+  ],
+  "c": [
+   0
+  ],
+  "e": "Para casos de uso comuns, sem diferenciação, uma solução gerenciada entrega valor mais rápido e com menor custo e risco do que construir do zero.",
+  "w": [
+   "",
+   "Seria caro, demorado e desnecessário para um caso de uso comum.",
+   "Exige meses e alto investimento sem gerar diferencial.",
+   "Adia um valor que já pode ser obtido."
+  ]
+ },
+ {
+  "id": "b03",
+  "lv": "aib",
+  "t": 39,
+  "k": "s",
+  "s": "Uma empresa vai lançar um piloto de IA para reduzir o tempo de atendimento ao cliente. A diretoria quer saber, ao final do piloto, se a iniciativa gerou o valor esperado.\n\nO que a equipe deve fazer ANTES de iniciar o piloto?",
+  "o": [
+   "Defina as métricas de sucesso e meça a linha de base atual, como o tempo médio de atendimento e a satisfação dos clientes.",
+   "Escolha o modelo de IA com a melhor pontuação em benchmarks públicos.",
+   "Divulgue o piloto para todos os clientes.",
+   "Defina o orçamento de marketing do lançamento."
+  ],
+  "c": [
+   0
+  ],
+  "e": "Sem métricas definidas e uma linha de base medida antes, não é possível comprovar o impacto do piloto.",
+  "w": [
+   "",
+   "Benchmarks públicos não medem o valor para o negócio.",
+   "Aumenta o risco e não ajuda a medir o resultado.",
+   "Não define como o sucesso será medido."
+  ]
+ },
+ {
+  "id": "b04",
+  "lv": "aib",
+  "t": 39,
+  "k": "s",
+  "s": "Um gerente está montando o business case de uma solução de IA generativa para a central de atendimento. O primeiro rascunho considera apenas o custo da licença do primeiro ano.\n\nQuais custos o business case também deve incluir para refletir o custo total de propriedade?",
+  "o": [
+   "Os custos contínuos de uso do modelo, preparação e integração de dados, monitoramento, governança e treinamento das equipes.",
+   "Apenas o custo de hardware dos servidores.",
+   "Apenas os custos de marketing do lançamento.",
+   "Nenhum outro custo, porque soluções de IA não têm custos recorrentes."
+  ],
+  "c": [
+   0
+  ],
+  "e": "O custo total de propriedade inclui custos recorrentes de uso, dados, integração, operação, governança e capacitação, que muitas vezes superam o custo inicial.",
+  "w": [
+   "",
+   "Ignora os principais custos recorrentes.",
+   "Ignora os custos de operação.",
+   "Soluções de IA têm custos recorrentes, como o uso do modelo e a manutenção."
+  ]
+ },
+ {
+  "id": "b05",
+  "lv": "aib",
+  "t": 39,
+  "k": "s",
+  "s": "Uma empresa de logística quer usar IA para otimizar rotas de entrega em todo o país. A equipe quer reduzir o risco de um grande investimento que não traga resultados.\n\nQual abordagem é a MAIS adequada?",
+  "o": [
+   "Comece com um piloto em uma região, com critérios de sucesso claros e prazo definido. Expanda somente se os critérios forem atingidos.",
+   "Implante a solução em todo o país de uma vez.",
+   "Desenvolva todas as funcionalidades antes de qualquer teste.",
+   "Espere até que todos os dados da empresa estejam perfeitos."
+  ],
+  "c": [
+   0
+  ],
+  "e": "Um piloto delimitado com critérios claros valida o valor com investimento menor e gera aprendizado antes de escalar.",
+  "w": [
+   "",
+   "Maximiza o risco do investimento.",
+   "Atrasa o aprendizado e aumenta o risco.",
+   "Dados perfeitos raramente existem; o piloto ajuda a descobrir quais dados importam."
+  ]
+ },
+ {
+  "id": "b06",
+  "lv": "aib",
+  "t": 38,
+  "k": "s",
+  "s": "Um assistente de IA generativa de uma empresa às vezes responde com informações que parecem corretas, mas que não existem nos documentos da empresa. Os gestores estão preocupados com respostas erradas aos clientes.\n\nQual abordagem reduz esse risco?",
+  "o": [
+   "Basear as respostas nos documentos da empresa por meio de geração aumentada por recuperação (RAG), mostrar as fontes e manter revisão humana para respostas críticas.",
+   "Pedir ao modelo para ser mais criativo.",
+   "Remover todos os documentos da empresa do assistente.",
+   "Aumentar a quantidade de usuários do assistente."
+  ],
+  "c": [
+   0
+  ],
+  "e": "Respostas fundamentadas em fontes da empresa, com citações e revisão humana nos casos críticos, reduzem as alucinações e seu impacto.",
+  "w": [
+   "",
+   "Aumentaria a chance de respostas inventadas.",
+   "O assistente teria ainda menos base para responder corretamente.",
+   "Não reduz o risco e aumenta a exposição."
+  ]
+ },
+ {
+  "id": "b07",
+  "lv": "aib",
+  "t": 38,
+  "k": "s",
+  "s": "Uma rede de supermercados quer prever a demanda semanal de cada produto em cada loja com base no histórico de vendas, feriados e promoções.\n\nQual tipo de IA é o MAIS adequado para esse caso de uso?",
+  "o": [
+   "Aprendizado de máquina tradicional para previsão de séries temporais.",
+   "Um modelo de IA generativa para gerar textos sobre as vendas.",
+   "Um modelo de geração de imagens.",
+   "Um chatbot de atendimento ao cliente."
+  ],
+  "c": [
+   0
+  ],
+  "e": "Prever valores numéricos a partir de dados históricos é um problema clássico de previsão com ML tradicional, mais preciso e barato que a IA generativa para esse fim.",
+  "w": [
+   "",
+   "Modelos generativos de texto não são a ferramenta adequada para previsões numéricas.",
+   "Não tem relação com previsão de demanda.",
+   "Não prevê demanda."
+  ]
+ },
+ {
+  "id": "b08",
+  "lv": "aib",
+  "t": 38,
+  "k": "s",
+  "s": "Uma empresa quer usar IA para recomendar produtos aos clientes. Uma avaliação inicial mostrou que os dados de clientes estão espalhados em vários sistemas, duplicados e com campos inconsistentes.\n\nQual deve ser o primeiro passo da empresa?",
+  "o": [
+   "Investir na integração, na qualidade e na governança dos dados necessários para o caso de uso.",
+   "Escolher o modelo de IA mais caro do mercado.",
+   "Lançar as recomendações imediatamente com os dados atuais.",
+   "Desistir do uso de IA."
+  ],
+  "c": [
+   0
+  ],
+  "e": "A qualidade e a disponibilidade dos dados são pré-requisitos para resultados confiáveis em IA.",
+  "w": [
+   "",
+   "Um modelo melhor não compensa dados de baixa qualidade.",
+   "Recomendações ruins prejudicariam a experiência do cliente.",
+   "O problema pode ser resolvido melhorando os dados."
+  ]
+ },
+ {
+  "id": "b09",
+  "lv": "aib",
+  "t": 38,
+  "k": "s",
+  "s": "Uma empresa quer adaptar um modelo de IA generativa às suas necessidades. O gerente de produto quer começar pela opção mais rápida e barata e só avançar para opções mais caras se necessário.\n\nQual sequência de opções, da mais simples para a mais complexa, a empresa deve seguir?",
+  "o": [
+   "Engenharia de prompts, depois geração aumentada por recuperação (RAG), depois fine-tuning e, por último, treinamento de um modelo próprio.",
+   "Treinamento de um modelo próprio, depois fine-tuning, depois RAG e, por último, engenharia de prompts.",
+   "Fine-tuning, depois treinamento de um modelo próprio, depois engenharia de prompts.",
+   "Treinamento de um modelo próprio, sem considerar outras opções."
+  ],
+  "c": [
+   0
+  ],
+  "e": "A engenharia de prompts é a mais rápida e barata, o RAG adiciona conhecimento da empresa sem treinar o modelo, o fine-tuning exige dados e treinamento, e criar um modelo próprio é o mais caro.",
+  "w": [
+   "",
+   "Inverte a ordem de custo e complexidade.",
+   "Começa por opções caras sem necessidade.",
+   "É a opção mais cara e raramente necessária."
+  ]
+ },
+ {
+  "id": "b10",
+  "lv": "aib",
+  "t": 40,
+  "k": "s",
+  "s": "Uma empresa quer usar IA para fazer a triagem inicial de currículos. A equipe jurídica está preocupada com a possibilidade de o sistema discriminar candidatos.\n\nQual abordagem trata MELHOR essa preocupação?",
+  "o": [
+   "Avaliar o sistema quanto a vieses antes e durante o uso, manter revisão humana nas decisões e informar os candidatos sobre o uso de IA.",
+   "Usar o sistema sem revisão para acelerar o processo.",
+   "Esconder dos candidatos que a IA é usada.",
+   "Treinar o sistema somente com currículos de funcionários atuais."
+  ],
+  "c": [
+   0
+  ],
+  "e": "Avaliação de vieses, supervisão humana e transparência são práticas centrais de IA responsável em decisões que afetam pessoas.",
+  "w": [
+   "",
+   "Aumenta o risco de decisões discriminatórias sem supervisão.",
+   "Reduz a transparência e a confiança.",
+   "Pode reproduzir vieses do quadro atual de funcionários."
+  ]
+ },
+ {
+  "id": "b11",
+  "lv": "aib",
+  "t": 40,
+  "k": "s",
+  "s": "Funcionários de uma empresa começaram a colar informações de clientes em ferramentas públicas de IA generativa para resumir documentos. A empresa ainda não tem regras para o uso de IA.\n\nQual ação a liderança deve tomar PRIMEIRO?",
+  "o": [
+   "Publicar uma política de uso aceitável de IA que defina quais ferramentas são aprovadas e quais tipos de dados podem ser usados, e treinar os funcionários.",
+   "Bloquear a internet de todos os funcionários.",
+   "Ignorar o problema, porque os funcionários estão sendo mais produtivos.",
+   "Demitir os funcionários que usaram as ferramentas."
+  ],
+  "c": [
+   0
+  ],
+  "e": "Uma política clara de uso aceitável, com ferramentas aprovadas e regras de classificação de dados, aliada a treinamento, reduz o risco sem impedir a produtividade.",
+  "w": [
+   "",
+   "É desproporcional e prejudica o trabalho.",
+   "Mantém o risco de vazamento de dados de clientes.",
+   "Não resolve a falta de regras e prejudica a cultura."
+  ]
+ },
+ {
+  "id": "b12",
+  "lv": "aib",
+  "t": 40,
+  "k": "s",
+  "s": "Um banco quer usar IA para apoiar decisões de concessão de crédito. Os reguladores exigem que o banco consiga explicar aos clientes por que um pedido foi negado.\n\nQual requisito o banco deve incluir na escolha da solução?",
+  "o": [
+   "A solução deve fornecer explicações sobre os fatores que influenciaram cada decisão, e as decisões negativas devem ter revisão humana.",
+   "A solução deve usar o maior modelo disponível.",
+   "A solução deve tomar todas as decisões de forma totalmente automática.",
+   "A solução deve manter as decisões em sigilo."
+  ],
+  "c": [
+   0
+  ],
+  "e": "Em decisões de alto impacto e reguladas, a explicabilidade e a supervisão humana são necessárias para cumprir as exigências e manter a confiança.",
+  "w": [
+   "",
+   "O tamanho do modelo não garante explicabilidade.",
+   "Remove a supervisão exigida em decisões de alto impacto.",
+   "Contraria a exigência de explicar as decisões."
+  ]
+ },
+ {
+  "id": "b13",
+  "lv": "aib",
+  "t": 40,
+  "k": "s",
+  "s": "Uma empresa vai usar IA generativa para analisar contratos confidenciais. O diretor jurídico quer garantir que os dados não sejam usados para treinar modelos de terceiros.\n\nO que a empresa deve verificar antes de escolher o serviço?",
+  "o": [
+   "Os termos de uso e as proteções de dados do serviço, como a garantia de que os dados não são usados para treinar os modelos e os controles de criptografia e de acesso.",
+   "Apenas o preço do serviço.",
+   "Apenas a velocidade de resposta do modelo.",
+   "Apenas a quantidade de idiomas suportados."
+  ],
+  "c": [
+   0
+  ],
+  "e": "Para dados confidenciais, as garantias contratuais e técnicas de privacidade são critérios essenciais na escolha do serviço.",
+  "w": [
+   "",
+   "Ignora o principal risco apontado pelo jurídico.",
+   "Não trata a proteção de dados.",
+   "Não trata a proteção de dados."
+  ]
+ },
+ {
+  "id": "b14",
+  "lv": "aib",
+  "t": 40,
+  "k": "s",
+  "s": "Várias áreas de uma empresa estão lançando iniciativas de IA por conta própria, com critérios diferentes de risco e de aprovação. A diretoria quer padronizar as decisões.\n\nQual estrutura a empresa deve criar?",
+  "o": [
+   "Um comitê de governança de IA com representantes de negócio, tecnologia, jurídico, segurança e riscos, responsável por políticas e aprovações.",
+   "Uma regra que permita IA apenas na área de TI.",
+   "Um processo em que cada área decide sozinha, sem regras comuns.",
+   "Uma proibição total do uso de IA."
+  ],
+  "c": [
+   0
+  ],
+  "e": "Um comitê multidisciplinar define políticas e critérios comuns, equilibrando inovação e controle de riscos.",
+  "w": [
+   "",
+   "Limita o valor da IA ao negócio e não cria governança.",
+   "Mantém a inconsistência atual.",
+   "Elimina os benefícios da IA."
+  ]
+ },
+ {
+  "id": "b15",
+  "lv": "aib",
+  "t": 41,
+  "k": "s",
+  "s": "Uma empresa implantou um assistente de IA na área de atendimento, mas os atendentes não o utilizam porque temem ser substituídos e não confiam nas respostas.\n\nQual ação aumentará a adoção?",
+  "o": [
+   "Envolver os atendentes no aprimoramento da ferramenta, oferecer treinamento e comunicar que o objetivo é apoiar o trabalho deles.",
+   "Tornar o uso obrigatório sem explicações.",
+   "Remover o assistente.",
+   "Medir o desempenho dos atendentes apenas pelo uso da ferramenta."
+  ],
+  "c": [
+   0
+  ],
+  "e": "Gestão de mudanças, com participação dos usuários, capacitação e comunicação clara, é essencial para a adoção.",
+  "w": [
+   "",
+   "Aumenta a resistência e a desconfiança.",
+   "Desperdiça o investimento sem tratar a causa.",
+   "Incentiva o uso superficial e piora a confiança."
+  ]
+ },
+ {
+  "id": "b16",
+  "lv": "aib",
+  "t": 41,
+  "k": "s",
+  "s": "Uma empresa quer ampliar o uso de IA em todas as áreas. Uma pesquisa mostrou que a maioria dos gestores não sabe identificar oportunidades nem riscos de IA.\n\nQual iniciativa a empresa deve priorizar?",
+  "o": [
+   "Um programa de capacitação em IA adaptado aos diferentes papéis, como líderes, analistas e equipes técnicas.",
+   "Contratar apenas cientistas de dados.",
+   "Comprar mais licenças de ferramentas de IA.",
+   "Esperar que os gestores aprendam sozinhos."
+  ],
+  "c": [
+   0
+  ],
+  "e": "A capacitação por papéis desenvolve a habilidade dos gestores de identificar oportunidades e riscos, o que é base para escalar a IA.",
+  "w": [
+   "",
+   "Não resolve a falta de conhecimento dos gestores.",
+   "Ferramentas sem conhecimento não geram valor.",
+   "Torna a adoção lenta e desigual."
+  ]
+ },
+ {
+  "id": "b17",
+  "lv": "aib",
+  "t": 41,
+  "k": "s",
+  "s": "Uma empresa tem iniciativas de IA espalhadas pelas áreas, com ferramentas duplicadas e boas práticas que não são compartilhadas.\n\nQual modelo operacional ajudará a empresa a escalar a IA com eficiência?",
+  "o": [
+   "Criar um centro de excelência em IA que defina padrões, compartilhe componentes reutilizáveis e apoie as áreas de negócio.",
+   "Deixar cada área contratar suas próprias ferramentas sem coordenação.",
+   "Centralizar todas as decisões de negócio na área de TI.",
+   "Encerrar todas as iniciativas atuais."
+  ],
+  "c": [
+   0
+  ],
+  "e": "Um centro de excelência reduz a duplicação, dissemina boas práticas e acelera as áreas de negócio, que continuam responsáveis pelos casos de uso.",
+  "w": [
+   "",
+   "Mantém a duplicação e a falta de padrões.",
+   "Afasta as áreas de negócio, que conhecem os problemas.",
+   "Desperdiça o aprendizado acumulado."
+  ]
+ },
+ {
+  "id": "b18",
+  "lv": "aib",
+  "t": 41,
+  "k": "s",
+  "s": "Um piloto de IA generativa para resumir chamados funcionou bem em uma equipe. A empresa quer expandi-lo para outras 20 equipes com rapidez e consistência.\n\nQual abordagem é a MAIS adequada?",
+  "o": [
+   "Transformar a solução em uma plataforma reutilizável, com padrões de segurança, governança e monitoramento, e expandir em etapas medindo os resultados.",
+   "Pedir para cada equipe recriar a solução do zero.",
+   "Expandir para todas as equipes no mesmo dia, sem acompanhamento.",
+   "Manter a solução apenas na equipe original."
+  ],
+  "c": [
+   0
+  ],
+  "e": "Uma plataforma reutilizável com padrões comuns e expansão em etapas permite escalar com consistência e controle.",
+  "w": [
+   "",
+   "Gera retrabalho e inconsistência.",
+   "Aumenta os riscos e impede corrigir problemas a tempo.",
+   "Perde a oportunidade de gerar valor em escala."
+  ]
+ },
+ {
+  "id": "b19",
+  "lv": "aib",
+  "t": 39,
+  "k": "s",
+  "s": "Uma empresa usa um serviço de IA generativa cobrado por uso. Depois do lançamento para todos os funcionários, os custos mensais foram três vezes maiores do que o previsto.\n\nQual ação ajudará a controlar os custos sem interromper o serviço?",
+  "o": [
+   "Monitorar o uso por área e por caso de uso, definir orçamentos e alertas e otimizar os casos de maior consumo.",
+   "Desativar o serviço imediatamente.",
+   "Ignorar os custos, porque a IA sempre gera retorno.",
+   "Mudar de fornecedor sem analisar o uso."
+  ],
+  "c": [
+   0
+  ],
+  "e": "Visibilidade dos custos, orçamentos e otimização dos maiores consumidores controlam os gastos mantendo o valor da solução.",
+  "w": [
+   "",
+   "Interrompe o valor gerado.",
+   "Não controla os custos.",
+   "Não resolve a causa do consumo alto."
+  ]
+ },
+ {
+  "id": "b20",
+  "lv": "aib",
+  "t": 41,
+  "k": "m",
+  "s": "Uma empresa fez vários pilotos de IA com bons resultados técnicos, mas nenhum chegou à produção. Uma análise mostrou que os pilotos não estavam ligados aos processos de trabalho e não tinham um responsável de negócio.\n\nQuais ações ajudarão a levar as próximas iniciativas à produção? (Escolha DUAS.)",
+  "o": [
+   "Integrar as soluções aos fluxos de trabalho e sistemas usados no dia a dia.",
+   "Definir um responsável de negócio e métricas de sucesso para cada iniciativa.",
+   "Aumentar o número de pilotos simultâneos sem critérios de avaliação.",
+   "Escolher sempre o maior modelo de IA disponível.",
+   "Remover a governança para acelerar as entregas."
+  ],
+  "c": [
+   0,
+   1
+  ],
+  "e": "Soluções integradas aos processos e iniciativas com dono de negócio e métricas claras têm muito mais chance de chegar à produção e gerar valor.",
+  "w": [
+   "",
+   "",
+   "Repete o problema em maior escala.",
+   "O tamanho do modelo não resolve a falta de integração e de responsável.",
+   "Aumenta os riscos sem resolver as causas."
+  ]
+ }
+]

@@ -1,0 +1,462 @@
+[
+ {
+  "id": "n01",
+  "lv": "ans",
+  "t": 30,
+  "k": "s",
+  "s": "Uma empresa conecta seu data center à AWS para cargas de trabalho críticas que exigem a máxima resiliência. A empresa precisa que a conectividade continue funcionando se um dispositivo, uma conexão ou um local inteiro do AWS Direct Connect falhar.\n\nQual solução atenderá a esses requisitos?",
+  "o": [
+   "Crie conexões do Direct Connect em dois locais diferentes, com duas conexões em dispositivos separados em cada local.",
+   "Crie duas conexões do Direct Connect no mesmo local, no mesmo dispositivo.",
+   "Crie uma conexão do Direct Connect e uma VPN Site-to-Site de backup.",
+   "Crie uma única conexão do Direct Connect com uma interface virtual pública."
+  ],
+  "c": [
+   0
+  ],
+  "e": "O modelo de máxima resiliência da AWS usa conexões em dispositivos separados em pelo menos dois locais do Direct Connect, protegendo contra falhas de dispositivo, conexão e local.",
+  "w": [
+   "",
+   "Uma falha no dispositivo ou no local derrubaria as duas conexões.",
+   "Oferece resiliência com menor custo, mas com banda e desempenho reduzidos em caso de falha, o que não é a máxima resiliência.",
+   "Não tem redundância."
+  ]
+ },
+ {
+  "id": "n02",
+  "lv": "ans",
+  "t": 30,
+  "k": "s",
+  "s": "Uma empresa adquiriu outra empresa. As VPCs das duas empresas usam blocos CIDR que se sobrepõem. Aplicativos da empresa adquirida precisam acessar somente dois serviços HTTP da empresa compradora. Renumerar as redes não é possível no curto prazo.\n\nQual solução atenderá a esses requisitos?",
+  "o": [
+   "Exponha os dois serviços como endpoint services do AWS PrivateLink atrás de um Network Load Balancer. Crie interface endpoints nas VPCs da empresa adquirida.",
+   "Crie um VPC peering entre as VPCs das duas empresas.",
+   "Anexe as VPCs das duas empresas a um AWS Transit Gateway com uma única tabela de rotas.",
+   "Crie uma VPN Site-to-Site entre as VPCs."
+  ],
+  "c": [
+   0
+  ],
+  "e": "O PrivateLink expõe serviços por interface endpoints na VPC consumidora, sem roteamento entre as redes, então a sobreposição de CIDR não é um problema.",
+  "w": [
+   "",
+   "O VPC peering não funciona com CIDRs sobrepostos.",
+   "O roteamento entre redes com CIDRs sobrepostos não funcionaria.",
+   "Também depende de roteamento entre redes sobrepostas."
+  ]
+ },
+ {
+  "id": "n03",
+  "lv": "ans",
+  "t": 30,
+  "k": "s",
+  "s": "Uma empresa está adotando IPv6 em uma VPC. As instâncias em sub-redes privadas precisam iniciar conexões IPv6 com a internet para baixar atualizações. Conexões IPv6 iniciadas da internet não devem chegar às instâncias.\n\nQual solução atenderá a esses requisitos?",
+  "o": [
+   "Crie um egress-only internet gateway. Adicione uma rota ::/0 para ele nas tabelas de rotas das sub-redes privadas.",
+   "Crie um NAT gateway e adicione uma rota ::/0 para ele.",
+   "Adicione uma rota ::/0 para o internet gateway nas tabelas de rotas privadas.",
+   "Crie um VPC endpoint para a internet."
+  ],
+  "c": [
+   0
+  ],
+  "e": "O egress-only internet gateway permite conexões IPv6 de saída e bloqueia conexões iniciadas de fora, o mesmo papel do NAT no IPv4.",
+  "w": [
+   "",
+   "O NAT gateway trata IPv4 e, para IPv6, só faz NAT64 para destinos IPv4, sem resolver o requisito.",
+   "Permitiria conexões IPv6 de entrada, já que os endereços IPv6 são públicos.",
+   "Não existe VPC endpoint para a internet."
+  ]
+ },
+ {
+  "id": "n04",
+  "lv": "ans",
+  "t": 30,
+  "k": "s",
+  "s": "Uma empresa tem 40 VPCs anexadas a um AWS Transit Gateway. Todo o tráfego entre as VPCs e o tráfego de saída para a internet deve ser inspecionado por firewalls em uma VPC de inspeção centralizada que usa várias zonas de disponibilidade. Algumas conexões estão falhando porque as respostas voltam por um firewall diferente.\n\nQual solução corrigirá o problema?",
+  "o": [
+   "Ative o appliance mode no anexo do Transit Gateway da VPC de inspeção.",
+   "Desative a propagação de rotas no Transit Gateway.",
+   "Use um único firewall em uma zona de disponibilidade.",
+   "Crie VPC peering entre todas as VPCs."
+  ],
+  "c": [
+   0
+  ],
+  "e": "O appliance mode faz o Transit Gateway manter os dois sentidos de um fluxo no mesmo anexo e na mesma zona de disponibilidade, garantindo roteamento simétrico pelo mesmo firewall.",
+  "w": [
+   "",
+   "Não resolve a assimetria e pode quebrar o roteamento.",
+   "Cria um ponto único de falha.",
+   "Tiraria o tráfego do caminho de inspeção."
+  ]
+ },
+ {
+  "id": "n05",
+  "lv": "ans",
+  "t": 31,
+  "k": "s",
+  "s": "Uma empresa tem AWS Transit Gateways em us-east-1 e eu-central-1. O data center precisa alcançar as VPCs das duas Regiões por uma única conexão do AWS Direct Connect localizada nos EUA.\n\nQual solução atenderá a esses requisitos?",
+  "o": [
+   "Crie uma transit virtual interface (VIF) para um Direct Connect gateway. Associe os dois Transit Gateways ao Direct Connect gateway.",
+   "Crie uma private VIF para cada VPC das duas Regiões.",
+   "Crie uma public VIF e acesse as VPCs pelos IPs públicos.",
+   "Crie uma VPN Site-to-Site para cada VPC."
+  ],
+  "c": [
+   0
+  ],
+  "e": "O Direct Connect gateway é global e pode ser associado a Transit Gateways em várias Regiões por uma transit VIF.",
+  "w": [
+   "",
+   "Não escala e tem limites de VIFs por conexão.",
+   "A public VIF dá acesso a serviços públicos da AWS, não a IPs privados das VPCs.",
+   "Ignora o Direct Connect e não escala."
+  ]
+ },
+ {
+  "id": "n06",
+  "lv": "ans",
+  "t": 31,
+  "k": "s",
+  "s": "Uma empresa tem duas conexões do AWS Direct Connect, uma principal e uma secundária, com private VIFs para a mesma VPC. O data center anuncia os mesmos prefixos pelas duas conexões. A empresa quer que o tráfego da AWS para o data center use a conexão principal e só use a secundária em caso de falha.\n\nQual solução atenderá a esses requisitos?",
+  "o": [
+   "Marque os prefixos anunciados na conexão principal com a BGP community de preferência local alta (7224:7300) e os da secundária com uma preferência menor.",
+   "Configure o mesmo AS_PATH nas duas conexões.",
+   "Desative o BGP na conexão secundária.",
+   "Aumente a largura de banda da conexão principal."
+  ],
+  "c": [
+   0
+  ],
+  "e": "A AWS respeita BGP communities de preferência local para escolher o caminho de saída da AWS em direção ao data center.",
+  "w": [
+   "",
+   "Com atributos iguais, o tráfego seria distribuído entre as conexões.",
+   "Eliminaria o failover automático.",
+   "A largura de banda não muda a seleção de rotas do BGP."
+  ]
+ },
+ {
+  "id": "n07",
+  "lv": "ans",
+  "t": 31,
+  "k": "s",
+  "s": "Uma empresa usa uma VPN Site-to-Site para um AWS Transit Gateway, mas precisa de mais vazão do que um único túnel oferece. A empresa ainda não pode contratar o AWS Direct Connect.\n\nQual solução aumentará a vazão agregada?",
+  "o": [
+   "Crie várias conexões VPN para o Transit Gateway com BGP e ative o ECMP no Transit Gateway.",
+   "Crie a VPN para um virtual private gateway com ECMP.",
+   "Aumente o tamanho das instâncias do Amazon EC2 na VPC.",
+   "Altere o MTU dos túneis para 9001."
+  ],
+  "c": [
+   0
+  ],
+  "e": "O Transit Gateway suporta equal-cost multi-path (ECMP) entre várias conexões VPN com BGP, somando a vazão dos túneis.",
+  "w": [
+   "",
+   "O virtual private gateway não suporta ECMP entre conexões VPN.",
+   "A limitação está nos túneis VPN, não nas instâncias.",
+   "Os túneis VPN não suportam jumbo frames."
+  ]
+ },
+ {
+  "id": "n08",
+  "lv": "ans",
+  "t": 31,
+  "k": "s",
+  "s": "Instâncias em várias VPCs precisam resolver nomes do domínio corp.exemplo.com, hospedado em servidores DNS on-premises. A conectividade híbrida já existe. A empresa não quer gerenciar servidores DNS na AWS.\n\nQual solução atenderá a esses requisitos?",
+  "o": [
+   "Crie um outbound endpoint do Amazon Route 53 Resolver. Crie uma regra de encaminhamento para corp.exemplo.com apontando para os servidores DNS on-premises. Compartilhe a regra com as outras contas pelo AWS RAM e associe-a às VPCs.",
+   "Implante servidores DNS no Amazon EC2 em cada VPC.",
+   "Crie uma hosted zone pública para corp.exemplo.com.",
+   "Altere o DHCP options set das VPCs para usar apenas os servidores DNS on-premises."
+  ],
+  "c": [
+   0
+  ],
+  "e": "O outbound endpoint encaminha as consultas do domínio para o DNS on-premises, e as regras podem ser compartilhadas e associadas a várias VPCs, sem servidores para gerenciar.",
+  "w": [
+   "",
+   "Exige gerenciar servidores DNS.",
+   "Exporia nomes internos na internet.",
+   "As VPCs perderiam a resolução de nomes da AWS e das private hosted zones."
+  ]
+ },
+ {
+  "id": "n09",
+  "lv": "ans",
+  "t": 31,
+  "k": "s",
+  "s": "Uma empresa precisa inspecionar todo o tráfego de entrada da internet com appliances de firewall de terceiros. Os appliances devem escalar horizontalmente e ser inseridos de forma transparente no caminho do tráfego, sem alterar a configuração das aplicações.\n\nQual solução atenderá a esses requisitos?",
+  "o": [
+   "Implante os appliances atrás de um Gateway Load Balancer. Use Gateway Load Balancer endpoints nas tabelas de rotas para direcionar o tráfego pelos appliances.",
+   "Implante os appliances atrás de um Application Load Balancer.",
+   "Configure os appliances como NAT instances.",
+   "Use o AWS WAF com regras personalizadas."
+  ],
+  "c": [
+   0
+  ],
+  "e": "O Gateway Load Balancer distribui o tráfego entre appliances de forma transparente, preservando os pacotes originais, e os endpoints permitem inserir os appliances no caminho por meio das rotas.",
+  "w": [
+   "",
+   "O ALB termina conexões HTTP e não é transparente para appliances de rede.",
+   "Não escala nem distribui o tráfego entre os appliances.",
+   "O WAF não executa appliances de terceiros."
+  ]
+ },
+ {
+  "id": "n10",
+  "lv": "ans",
+  "t": 31,
+  "k": "s",
+  "s": "Uma empresa tem centenas de microsserviços em várias contas e VPCs, alguns em instâncias do Amazon EC2, outros no Amazon ECS e no AWS Lambda. A empresa quer conectar os serviços entre si com autenticação e autorização por serviço, sem gerenciar rotas, peering ou load balancers entre as VPCs.\n\nQual solução atenderá a esses requisitos?",
+  "o": [
+   "Use o Amazon VPC Lattice com uma service network compartilhada entre as contas e auth policies baseadas no IAM.",
+   "Crie VPC peering em malha completa entre todas as VPCs.",
+   "Crie um Network Load Balancer para cada serviço e compartilhe os endpoints.",
+   "Use um AWS Transit Gateway com uma única tabela de rotas."
+  ],
+  "c": [
+   0
+  ],
+  "e": "O VPC Lattice conecta serviços entre VPCs e contas na camada de aplicação, com descoberta de serviços e políticas de autorização, sem gerenciar a conectividade de rede subjacente.",
+  "w": [
+   "",
+   "Exige centenas de conexões e não oferece autorização por serviço.",
+   "Exige gerenciar muitos load balancers e endpoints.",
+   "Conecta as redes, mas não oferece autenticação e autorização por serviço."
+  ]
+ },
+ {
+  "id": "n11",
+  "lv": "ans",
+  "t": 32,
+  "k": "s",
+  "s": "Uma instância do Amazon EC2 não consegue se conectar a um banco de dados em outra VPC conectada por um AWS Transit Gateway. Um engenheiro de rede precisa identificar qual componente está bloqueando a conexão, sem enviar tráfego de teste.\n\nQual solução atenderá a esse requisito?",
+  "o": [
+   "Use o VPC Reachability Analyzer para analisar o caminho entre a instância e o banco de dados.",
+   "Ative os VPC Flow Logs e aguarde novas tentativas de conexão.",
+   "Use o VPC Traffic Mirroring para capturar os pacotes.",
+   "Execute um traceroute a partir da instância."
+  ],
+  "c": [
+   0
+  ],
+  "e": "O Reachability Analyzer analisa a configuração de rotas, grupos de segurança, network ACLs e gateways e mostra o componente que bloqueia o caminho, sem enviar pacotes.",
+  "w": [
+   "",
+   "Exige gerar tráfego e mostra apenas se o tráfego foi aceito ou rejeitado, não o motivo.",
+   "Exige gerar tráfego e analisar pacotes.",
+   "Exige enviar tráfego de teste e não identifica a configuração que bloqueia."
+  ]
+ },
+ {
+  "id": "n12",
+  "lv": "ans",
+  "t": 33,
+  "k": "s",
+  "s": "A equipe de segurança precisa verificar continuamente se existe algum caminho de rede da internet até instâncias que processam dados de cartões de pagamento, em todas as VPCs da conta.\n\nQual solução atenderá a esse requisito?",
+  "o": [
+   "Use o Amazon VPC Network Access Analyzer com um escopo de acesso que defina os caminhos não permitidos.",
+   "Use o VPC Reachability Analyzer para cada par de origem e destino.",
+   "Revise os grupos de segurança manualmente todo mês.",
+   "Ative o AWS Shield Advanced."
+  ],
+  "c": [
+   0
+  ],
+  "e": "O Network Access Analyzer avalia a configuração de toda a rede contra escopos que descrevem os acessos não permitidos e aponta os caminhos encontrados.",
+  "w": [
+   "",
+   "Analisa caminhos pontuais entre dois recursos, não a rede inteira contra uma política.",
+   "É manual e sujeito a erros.",
+   "Protege contra DDoS, não verifica caminhos de rede."
+  ]
+ },
+ {
+  "id": "n13",
+  "lv": "ans",
+  "t": 32,
+  "k": "s",
+  "s": "Uma empresa quer descobrir quais instâncias geram mais tráfego entre zonas de disponibilidade para reduzir custos de transferência de dados. A análise deve abranger 30 dias de tráfego.\n\nQual solução atenderá a esse requisito?",
+  "o": [
+   "Publique os VPC Flow Logs no Amazon S3 em formato Parquet. Consulte os logs com o Amazon Athena.",
+   "Ative o monitoramento detalhado do Amazon EC2.",
+   "Use o AWS CloudTrail para encontrar as chamadas de rede.",
+   "Use o VPC Reachability Analyzer."
+  ],
+  "c": [
+   0
+  ],
+  "e": "Os Flow Logs registram origem, destino e bytes de cada fluxo, e o Athena permite agregar 30 dias de dados por instância e por zona de disponibilidade.",
+  "w": [
+   "",
+   "As métricas de rede do EC2 não mostram os destinos nem as zonas envolvidas.",
+   "O CloudTrail registra chamadas de API, não o tráfego de rede.",
+   "Analisa a configuração, não o volume de tráfego."
+  ]
+ },
+ {
+  "id": "n14",
+  "lv": "ans",
+  "t": 32,
+  "k": "s",
+  "s": "Uma equipe de segurança precisa enviar uma cópia de todos os pacotes de rede de instâncias específicas para um sistema de detecção de intrusão (IDS) que faz inspeção profunda de pacotes.\n\nQual solução atenderá a esse requisito?",
+  "o": [
+   "Configure o VPC Traffic Mirroring nas interfaces de rede das instâncias, com o IDS como destino.",
+   "Ative os VPC Flow Logs com todos os campos.",
+   "Ative os logs de acesso de um Application Load Balancer.",
+   "Use o Amazon GuardDuty."
+  ],
+  "c": [
+   0
+  ],
+  "e": "O Traffic Mirroring copia os pacotes completos das interfaces de rede selecionadas e os envia para um destino de análise, como um IDS.",
+  "w": [
+   "",
+   "Os Flow Logs registram metadados dos fluxos, não o conteúdo dos pacotes.",
+   "Registram requisições HTTP, não pacotes completos.",
+   "O GuardDuty analisa logs e não entrega pacotes a um IDS."
+  ]
+ },
+ {
+  "id": "n15",
+  "lv": "ans",
+  "t": 32,
+  "k": "s",
+  "s": "Instâncias em uma VPC usam MTU de 9001 bytes. Conexões com servidores on-premises por uma VPN Site-to-Site são estabelecidas, mas transferências grandes travam. Transferências pequenas funcionam normalmente.\n\nQual solução resolverá o problema?",
+  "o": [
+   "Permita as mensagens ICMP de destino inacessível com fragmentação necessária nos grupos de segurança e nas network ACLs, para que o Path MTU Discovery funcione.",
+   "Aumente o MTU dos túneis VPN para 9001.",
+   "Substitua a VPN por VPC peering.",
+   "Aumente o tamanho das instâncias."
+  ],
+  "c": [
+   0
+  ],
+  "e": "A VPN suporta um MTU menor que o das instâncias. Sem as mensagens ICMP de fragmentação necessária, o Path MTU Discovery falha e os pacotes grandes são descartados.",
+  "w": [
+   "",
+   "Os túneis VPN não suportam jumbo frames.",
+   "O VPC peering não conecta redes on-premises.",
+   "O tamanho da instância não afeta o MTU da VPN."
+  ]
+ },
+ {
+  "id": "n16",
+  "lv": "ans",
+  "t": 33,
+  "k": "s",
+  "s": "Uma instituição financeira usa conexões dedicadas de 100 Gbps do AWS Direct Connect. A política de segurança exige criptografia de todo o tráfego entre o data center e a AWS na camada 2, sem reduzir a vazão.\n\nQual solução atenderá a esses requisitos?",
+  "o": [
+   "Ative o MACsec nas conexões dedicadas do Direct Connect.",
+   "Configure uma VPN IPsec sobre uma public VIF.",
+   "Use TLS somente nas aplicações.",
+   "Use uma conexão hospedada de 1 Gbps com criptografia."
+  ],
+  "c": [
+   0
+  ],
+  "e": "O MACsec criptografa o tráfego na camada 2 em conexões dedicadas compatíveis, com desempenho em velocidade de linha.",
+  "w": [
+   "",
+   "Criptografa na camada 3 e reduz a vazão disponível.",
+   "Não criptografa todo o tráfego na camada 2.",
+   "Reduziria drasticamente a vazão."
+  ]
+ },
+ {
+  "id": "n17",
+  "lv": "ans",
+  "t": 33,
+  "k": "s",
+  "s": "Uma organização com 150 contas precisa aplicar regras de grupo de segurança obrigatórias, políticas do AWS Network Firewall e regras do AWS WAF em todas as contas, incluindo as contas novas, e corrigir automaticamente recursos fora do padrão.\n\nQual solução atenderá a esses requisitos?",
+  "o": [
+   "Use o AWS Firewall Manager com uma conta administradora no AWS Organizations.",
+   "Use templates do AWS CloudFormation aplicados manualmente em cada conta.",
+   "Crie regras do AWS Config sem remediação em cada conta.",
+   "Use o AWS Trusted Advisor."
+  ],
+  "c": [
+   0
+  ],
+  "e": "O Firewall Manager aplica e mantém políticas de grupos de segurança, Network Firewall e WAF em toda a organização, inclusive em contas e recursos novos.",
+  "w": [
+   "",
+   "É manual e não cobre contas novas automaticamente.",
+   "Detecta os problemas, mas não aplica as políticas.",
+   "Não aplica políticas de firewall."
+  ]
+ },
+ {
+  "id": "n18",
+  "lv": "ans",
+  "t": 33,
+  "k": "s",
+  "s": "A equipe de segurança suspeita que um malware está usando consultas DNS para exfiltrar dados e se comunicar com domínios maliciosos. A empresa quer bloquear consultas DNS feitas a partir das VPCs para domínios maliciosos conhecidos.\n\nQual solução atenderá a esse requisito?",
+  "o": [
+   "Configure o Amazon Route 53 Resolver DNS Firewall com listas de domínios gerenciadas pela AWS e associe as regras às VPCs.",
+   "Bloqueie a porta 53 nos grupos de segurança das instâncias.",
+   "Use o AWS WAF nas instâncias.",
+   "Ative os VPC Flow Logs."
+  ],
+  "c": [
+   0
+  ],
+  "e": "O DNS Firewall filtra as consultas DNS feitas pelo Route 53 Resolver nas VPCs e pode bloquear domínios de listas gerenciadas de ameaças.",
+  "w": [
+   "",
+   "Bloquearia toda a resolução de nomes, inclusive a legítima.",
+   "O WAF não se aplica a instâncias nem filtra DNS.",
+   "Registra o tráfego, mas não bloqueia consultas."
+  ]
+ },
+ {
+  "id": "n19",
+  "lv": "ans",
+  "t": 30,
+  "k": "s",
+  "s": "Uma empresa tem 60 VPCs em várias contas. Todas as VPCs precisam usar as mesmas private hosted zones, regras do Route 53 Resolver e configurações de DNS Firewall. Hoje cada associação é feita manualmente em cada VPC.\n\nQual solução reduzirá MAIS o esforço de gerenciamento?",
+  "o": [
+   "Crie um Amazon Route 53 Profile com as hosted zones, as regras e as configurações de DNS Firewall. Compartilhe o Profile pelo AWS RAM e associe-o às VPCs.",
+   "Crie scripts que associem cada recurso a cada VPC.",
+   "Crie uma hosted zone pública para os nomes internos.",
+   "Crie servidores DNS no Amazon EC2 em uma VPC central."
+  ],
+  "c": [
+   0
+  ],
+  "e": "O Route 53 Profiles agrupa configurações de DNS em um único recurso que pode ser compartilhado entre contas e associado às VPCs de uma vez.",
+  "w": [
+   "",
+   "Continua exigindo associações individuais e manutenção de scripts.",
+   "Exporia nomes internos na internet.",
+   "Exige gerenciar servidores DNS."
+  ]
+ },
+ {
+  "id": "n20",
+  "lv": "ans",
+  "t": 30,
+  "k": "s",
+  "s": "Uma empresa vai criar mais de 200 VPCs em várias contas e Regiões nos próximos anos. Já aconteceram conflitos de CIDR entre equipes. A equipe de rede quer planejar, alocar e acompanhar os endereços IP de forma centralizada e evitar sobreposições.\n\nQual solução atenderá a esses requisitos?",
+  "o": [
+   "Use o Amazon VPC IP Address Manager (IPAM) com pools hierárquicos por Região e ambiente, compartilhados com as contas pelo AWS RAM.",
+   "Mantenha uma planilha compartilhada com os CIDRs alocados.",
+   "Use o mesmo CIDR em todas as VPCs.",
+   "Crie todas as VPCs na conta de rede e compartilhe-as."
+  ],
+  "c": [
+   0
+  ],
+  "e": "O VPC IPAM organiza o espaço de endereços em pools, aloca CIDRs sem sobreposição e monitora o uso em toda a organização.",
+  "w": [
+   "",
+   "É manual e foi justamente o que causou os conflitos.",
+   "Impediria a conectividade entre as VPCs.",
+   "Não resolve o planejamento de endereços e concentra todos os recursos em uma conta."
+  ]
+ }
+]

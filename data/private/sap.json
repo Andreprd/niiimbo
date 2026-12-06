@@ -1,0 +1,698 @@
+[
+ {
+  "id": "p01",
+  "lv": "sap",
+  "t": 1,
+  "k": "s",
+  "s": "Uma empresa usa o AWS Organizations com mais de 200 contas em várias OUs. Uma trilha organizacional do CloudTrail grava em uma conta central de log. A auditoria descobriu que administradores das contas-membro conseguiriam parar a trilha ou tirar sua conta da organização. A segurança precisa impedir essas ações em todas as contas-membro, inclusive para administradores, com o mínimo de esforço contínuo.\n\nQual solução atende a esses requisitos?",
+  "o": [
+   "Criar uma SCP que negue cloudtrail:StopLogging, cloudtrail:DeleteTrail, cloudtrail:UpdateTrail e organizations:LeaveOrganization e anexá-la à raiz da organização",
+   "Criar uma política do IAM com as mesmas negações e anexá-la a todos os administradores em cada conta",
+   "Implantar uma regra do AWS Config com remediação que reative a trilha quando ela for parada",
+   "Aplicar um permissions boundary nas funções do IAM das contas-membro"
+  ],
+  "c": [
+   0
+  ],
+  "e": "SCPs limitam as permissões máximas de todas as identidades das contas-membro, inclusive administradores e o root delas. Anexada à raiz, a SCP cobre todas as OUs e as contas futuras.",
+  "w": [
+   "",
+   "Administradores da própria conta poderiam remover essas políticas, e manter isso em 200 contas dá muito trabalho.",
+   "É detectivo: a trilha ficaria parada até a remediação e não impede sair da organização.",
+   "Boundaries são definidos em cada conta e não se aplicam ao root da conta-membro."
+  ]
+ },
+ {
+  "id": "p02",
+  "lv": "sap",
+  "t": 0,
+  "k": "s",
+  "s": "Uma empresa de mídia vai migrar 60 TB de um servidor NFS on-premises para o S3. O link de 1 Gbps com a AWS tem 80% da banda ocupada pela produção, que não pode ser afetada. A carga inicial precisa terminar em duas semanas, e as alterações nos arquivos devem ser sincronizadas até a data de corte.\n\nQual estratégia atende a esses requisitos?",
+  "o": [
+   "Usar AWS Snowball Edge Storage Optimized para a carga inicial e o AWS DataSync com limite de banda para sincronizar as alterações até o corte",
+   "Usar só o AWS DataSync pelo link existente com limite de 200 Mbps",
+   "Ativar o S3 Transfer Acceleration e copiar com a AWS CLI em várias threads",
+   "Implantar um Storage Gateway Volume Gateway em modo cached e copiar para o volume"
+  ],
+  "c": [
+   0
+  ],
+  "e": "Com cerca de 200 Mbps livres, 60 TB levariam mais de três semanas. O Snowball Edge faz a carga inicial offline no prazo, e o DataSync envia só as mudanças sem afetar a produção.",
+  "w": [
+   "",
+   "A 200 Mbps, 60 TB levam mais de 25 dias, estourando o prazo.",
+   "Usa o mesmo link congestionado e não tem sincronização incremental gerenciada.",
+   "Expõe volumes iSCSI com snapshots do EBS, não objetos no S3, e depende do link."
+  ]
+ },
+ {
+  "id": "p03",
+  "lv": "sap",
+  "t": 2,
+  "k": "s",
+  "s": "Uma empresa de jogos vai lançar um serviço global de perfis com usuários na América do Norte, Europa e Ásia. Cada jogador deve ler e gravar seu perfil com latência de um dígito de milissegundos na Região mais próxima. Se uma Região cair, as outras devem continuar aceitando gravações. A equipe não quer construir replicação própria.\n\nQual solução atende a esses requisitos?",
+  "o": [
+   "Tabelas globais do DynamoDB com réplicas nas três Regiões e roteamento por latência no Route 53",
+   "Uma tabela do DynamoDB em uma Região com clusters do DAX nas outras duas",
+   "DynamoDB Streams com Lambda replicando as gravações para tabelas nas outras Regiões",
+   "Aurora Global Database com o primário na América do Norte"
+  ],
+  "c": [
+   0
+  ],
+  "e": "Tabelas globais oferecem replicação multi-Região ativa-ativa gerenciada: cada réplica aceita leituras e gravações locais e as outras seguem funcionando se uma Região falhar.",
+  "w": [
+   "",
+   "O DAX é um cache da própria Região e não replica gravações.",
+   "Funciona, mas é a replicação própria que a equipe quer evitar.",
+   "As gravações são processadas somente na Região primária (mesmo com write forwarding, elas são encaminhadas para lá), então não há gravações locais de baixa latência, e a recuperação exige promover um secundário."
+  ]
+ },
+ {
+  "id": "p04",
+  "lv": "sap",
+  "t": 3,
+  "k": "s",
+  "s": "Uma API sensível a latência usa API Gateway e Lambda. Em dias úteis, das 8h às 10h, o tráfego dispara e os usuários sofrem com cold starts. Fora desse horário o tráfego é baixo e irregular. A empresa quer eliminar o problema mantendo o custo baixo.\n\nQual solução é a MAIS econômica?",
+  "o": [
+   "Provisioned concurrency em um alias da função, com ações agendadas do Application Auto Scaling para aumentar antes das 8h e reduzir após as 10h",
+   "Reserved concurrency igual ao pico de requisições",
+   "Aumentar a memória da função para o máximo",
+   "Migrar a API para EC2 com capacidade mínima igual ao pico"
+  ],
+  "c": [
+   0
+  ],
+  "e": "Provisioned concurrency mantém ambientes já inicializados, eliminando cold starts, e o agendamento faz a empresa pagar só no horário de pico.",
+  "w": [
+   "",
+   "Reserved concurrency só garante e limita capacidade; não pré-inicializa ambientes.",
+   "Reduz um pouco a inicialização, mas não elimina cold starts e encarece todas as invocações.",
+   "Manter capacidade de pico o dia todo é caro e aumenta a operação."
+  ]
+ },
+ {
+  "id": "p05",
+  "lv": "sap",
+  "t": 0,
+  "k": "s",
+  "s": "Uma empresa tem 60 VPCs em 15 contas e duas Regiões. Todas precisam se comunicar entre si e com o data center, que está ligado à AWS por AWS Direct Connect. A equipe de rede quer gerenciamento centralizado e roteamento segmentado entre produção e desenvolvimento.\n\nQual arquitetura atende a esses requisitos?",
+  "o": [
+   "AWS Transit Gateway compartilhado via AWS RAM, com tabelas de rotas separadas por ambiente, peering entre os Transit Gateways das Regiões e Direct Connect gateway associado por transit VIF",
+   "VPC peering em malha completa entre as 60 VPCs",
+   "Uma VPN Site-to-Site do data center para cada VPC",
+   "AWS PrivateLink entre todas as VPCs"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O Transit Gateway centraliza a conectividade hub-and-spoke, suas tabelas de rotas permitem segmentar ambientes, e o Direct Connect gateway com transit VIF leva o data center a todas as VPCs.",
+  "w": [
+   "",
+   "Exigiria milhares de conexões e não é transitivo, o que inviabiliza o acesso ao data center.",
+   "Mais de 60 túneis, sem centralização e com banda limitada.",
+   "Expõe serviços específicos, não dá conectividade de rede completa entre VPCs."
+  ]
+ },
+ {
+  "id": "p06",
+  "lv": "sap",
+  "t": 0,
+  "k": "s",
+  "s": "Uma empresa SaaS precisa expor uma API interna para centenas de clientes, cada um com sua própria VPC. Muitos clientes usam os mesmos blocos CIDR que a empresa, e o tráfego não pode passar pela internet.\n\nQual solução atende a esses requisitos?",
+  "o": [
+   "Publicar a API como um endpoint service do AWS PrivateLink atrás de um Network Load Balancer; cada cliente cria um interface endpoint",
+   "VPC peering com cada cliente",
+   "Anexar as VPCs dos clientes a um Transit Gateway compartilhado",
+   "Expor a API publicamente com AWS WAF"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O PrivateLink expõe um serviço por interface endpoints na VPC do consumidor, sem roteamento entre redes, então CIDRs sobrepostos não importam.",
+  "w": [
+   "",
+   "Não funciona com CIDRs sobrepostos e não escala para centenas de clientes.",
+   "Roteamento com CIDRs sobrepostos é problemático e conecta redes inteiras.",
+   "O tráfego passaria pela internet."
+  ]
+ },
+ {
+  "id": "p07",
+  "lv": "sap",
+  "t": 0,
+  "k": "s",
+  "s": "Servidores on-premises precisam resolver nomes de uma private hosted zone do Route 53 associada a várias VPCs. Instâncias nessas VPCs precisam resolver o domínio interno corp.local, hospedado em servidores DNS on-premises. Há conectividade via Direct Connect.\n\nQual solução atende a esses requisitos com o MENOR esforço operacional?",
+  "o": [
+   "Criar endpoints de entrada e de saída do Route 53 Resolver, com regras de encaminhamento para corp.local compartilhadas via AWS RAM",
+   "Implantar servidores DNS próprios no EC2 em cada VPC",
+   "Converter a private hosted zone em uma zona pública",
+   "Alterar o DHCP options set das VPCs para usar só o DNS on-premises"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O endpoint de entrada recebe consultas do on-premises para as zonas privadas, e o de saída encaminha corp.local para o DNS local por meio de regras compartilháveis entre contas.",
+  "w": [
+   "",
+   "Funciona, mas exige gerenciar, escalar e corrigir servidores DNS.",
+   "Exporia registros internos na internet.",
+   "As VPCs perderiam a resolução das private hosted zones e dos nomes da AWS."
+  ]
+ },
+ {
+  "id": "p08",
+  "lv": "sap",
+  "t": 1,
+  "k": "s",
+  "s": "Uma empresa com 120 contas na AWS quer que os funcionários entrem com as credenciais do Active Directory corporativo e recebam acesso a contas específicas conforme o grupo do AD. Os acessos devem ser gerenciados centralmente.\n\nQual solução atende a esses requisitos?",
+  "o": [
+   "AWS IAM Identity Center conectado ao AD (via AD Connector ou AWS Managed Microsoft AD), com permission sets atribuídos a grupos",
+   "Usuários do IAM em cada conta, sincronizados com o AD por script",
+   "Funções entre contas criadas manualmente em cada conta",
+   "Amazon Cognito user pools federados com o AD"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O IAM Identity Center integra com o AD e permite atribuir permission sets a grupos em várias contas a partir de um ponto central.",
+  "w": [
+   "",
+   "Cria credenciais de longo prazo em 120 contas, com muita manutenção.",
+   "Não é centralizado e não integra o login do AD.",
+   "O Cognito é para usuários de aplicações, não para acesso de funcionários a contas da AWS."
+  ]
+ },
+ {
+  "id": "p09",
+  "lv": "sap",
+  "t": 1,
+  "k": "s",
+  "s": "Uma empresa cria dezenas de contas por mês para novos projetos. Cada conta nova precisa já nascer com CloudTrail, AWS Config, guardrails preventivos e detectivos e acesso por SSO, sem trabalho manual.\n\nQual solução atende a esses requisitos?",
+  "o": [
+   "AWS Control Tower com o Account Factory",
+   "Templates do CloudFormation aplicados manualmente após criar cada conta",
+   "Criar contas pelo Organizations e configurar cada uma com scripts",
+   "AWS Service Catalog sem integração com o Organizations"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O Control Tower monta uma landing zone com guardrails, logging e SSO, e o Account Factory provisiona contas novas já em conformidade.",
+  "w": [
+   "",
+   "É manual e sujeito a erros.",
+   "Exige criar e manter scripts próprios.",
+   "Sozinho, não aplica guardrails nem configura contas."
+  ]
+ },
+ {
+  "id": "p10",
+  "lv": "sap",
+  "t": 1,
+  "k": "s",
+  "s": "Uma organização com 80 contas usa GuardDuty, Inspector e Macie. A equipe de segurança quer ver e priorizar todos os achados em um só painel e verificar a conformidade com o CIS AWS Foundations Benchmark em todas as contas.\n\nQual solução atende a esses requisitos com o MENOR esforço?",
+  "o": [
+   "Ativar o AWS Security Hub com uma conta administradora delegada na organização e os padrões de segurança ativados",
+   "Exportar os achados de cada serviço para um bucket do S3 e consultar com o Athena",
+   "Ativar o Amazon Detective em cada conta",
+   "Criar dashboards do CloudWatch em cada conta"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O Security Hub agrega achados dos serviços de segurança de toda a organização e avalia padrões como o CIS automaticamente.",
+  "w": [
+   "",
+   "Exige construir e manter um pipeline e não avalia o CIS.",
+   "Ajuda a investigar achados, mas não agrega nem avalia conformidade.",
+   "Não agrega achados de segurança entre contas."
+  ]
+ },
+ {
+  "id": "p11",
+  "lv": "sap",
+  "t": 1,
+  "k": "s",
+  "s": "Um bucket do S3 na conta A é criptografado com SSE-KMS usando uma chave gerenciada pelo cliente. Uma função do IAM na conta B precisa ler os objetos. Hoje as leituras falham com AccessDenied.\n\nQual combinação de configurações permite o acesso?",
+  "o": [
+   "Política de bucket na conta A permitindo a função da conta B, key policy da chave KMS permitindo kms:Decrypt para a conta B e política do IAM na conta B permitindo s3:GetObject e kms:Decrypt",
+   "Apenas uma política de bucket na conta A permitindo a conta B",
+   "Apenas uma política do IAM na conta B permitindo s3:GetObject",
+   "Trocar a criptografia para SSE-S3 e tornar o bucket público"
+  ],
+  "c": [
+   0
+  ],
+  "e": "No acesso entre contas, o recurso e a identidade precisam permitir a ação, e o uso da chave KMS também exige permissão na key policy e no IAM.",
+  "w": [
+   "",
+   "Sem permissão na chave KMS, a descriptografia falha.",
+   "A conta A também precisa permitir o acesso ao bucket e à chave.",
+   "Expõe os dados e quebra o requisito de criptografia controlada."
+  ]
+ },
+ {
+  "id": "p12",
+  "lv": "sap",
+  "t": 4,
+  "k": "s",
+  "s": "O FinOps exige que todo recurso criado em qualquer conta da organização tenha a tag CostCenter. Recursos sem a tag não podem nem ser criados.\n\nQual solução IMPEDE a criação de recursos sem a tag?",
+  "o": [
+   "Uma SCP que nega as ações de criação quando a condição aws:RequestTag/CostCenter é nula",
+   "Apenas tag policies do Organizations",
+   "Uma regra required-tags do AWS Config",
+   "Alertas do AWS Budgets por tag"
+  ],
+  "c": [
+   0
+  ],
+  "e": "A SCP avalia a requisição antes de criar o recurso e nega se a tag não vier junto, impedindo a criação.",
+  "w": [
+   "",
+   "Tag policies padronizam as tags e ajudam a encontrar recursos fora do padrão, mas não impedem de forma geral a criação de recursos sem a tag.",
+   "É detectiva: aponta o problema depois que o recurso já existe.",
+   "Monitora gastos, não impede a criação."
+  ]
+ },
+ {
+  "id": "p13",
+  "lv": "sap",
+  "t": 5,
+  "k": "s",
+  "s": "Uma aplicação crítica usa EC2 em Auto Scaling e Aurora MySQL em us-east-1. A diretoria exige RPO de 1 minuto e RTO de 15 minutos em caso de perda total da Região, com custo menor do que um ativo-ativo.\n\nQual solução atende a esses requisitos?",
+  "o": [
+   "Aurora Global Database com secundário em us-west-2, um Auto Scaling group reduzido rodando na Região secundária (warm standby) e failover do Route 53 com health checks",
+   "Cópia de snapshots do Aurora entre Regiões a cada hora e AMIs prontas na Região secundária",
+   "Pilot light com AMIs e restauração do banco a partir do último backup",
+   "Aurora Multi-AZ e Auto Scaling em três AZs de us-east-1"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O Aurora Global Database replica com atraso típico abaixo de um segundo e promove o secundário em minutos. O warm standby e o failover do Route 53 garantem o RTO de 15 minutos.",
+  "w": [
+   "",
+   "Snapshots de hora em hora dão RPO de até uma hora.",
+   "Restaurar de backup não atende ao RPO de 1 minuto e dificilmente ao RTO.",
+   "Multi-AZ não protege contra perda da Região."
+  ]
+ },
+ {
+  "id": "p14",
+  "lv": "sap",
+  "t": 5,
+  "k": "s",
+  "s": "Uma empresa tem 150 servidores físicos e VMware on-premises com aplicações críticas. Ela quer usar a AWS como site de DR com RPO de segundos e RTO de minutos, pagando pouco enquanto não houver desastre.\n\nQual solução atende a esses requisitos?",
+  "o": [
+   "AWS Elastic Disaster Recovery, com replicação contínua em nível de bloco para uma área de staging de baixo custo",
+   "Exportar AMIs semanalmente com o VM Import/Export",
+   "Fazer backups diários para o S3 com o AWS Backup",
+   "Enviar cópias mensais com o AWS Snowball"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O Elastic Disaster Recovery replica continuamente para recursos de staging baratos e sobe as instâncias completas em minutos durante o failover.",
+  "w": [
+   "",
+   "Imagens semanais dão RPO de dias.",
+   "Backups diários dão RPO de até 24 horas.",
+   "Totalmente incompatível com o RPO."
+  ]
+ },
+ {
+  "id": "p15",
+  "lv": "sap",
+  "t": 0,
+  "k": "s",
+  "s": "Uma empresa precisa migrar 300 servidores Windows e Linux de um data center que será fechado em 4 meses. As aplicações devem ir sem mudanças de código (rehost), com testes antes do corte e janelas de corte curtas.\n\nQual serviço é o MAIS adequado?",
+  "o": [
+   "AWS Application Migration Service (MGN)",
+   "AWS Database Migration Service",
+   "Refatorar as aplicações para AWS Lambda",
+   "AWS DataSync"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O MGN replica servidores continuamente, permite lançar instâncias de teste e faz o corte com pouco tempo de parada, sem mudar a aplicação.",
+  "w": [
+   "",
+   "Migra bancos de dados, não servidores inteiros.",
+   "Exigiria reescrever as aplicações, incompatível com o prazo e com o rehost.",
+   "Transfere arquivos, não servidores."
+  ]
+ },
+ {
+  "id": "p16",
+  "lv": "sap",
+  "t": 0,
+  "k": "s",
+  "s": "Uma empresa quer migrar um banco Oracle on-premises de 8 TB para o Aurora PostgreSQL. O sistema só pode ficar fora do ar por 30 minutos no corte, e o esquema tem stored procedures em PL/SQL.\n\nQual abordagem atende a esses requisitos?",
+  "o": [
+   "Usar o AWS Schema Conversion Tool para converter esquema e código e o AWS DMS com carga completa e replicação contínua (CDC) até o corte",
+   "Exportar um dump, enviar pelo Snowball e importar no Aurora",
+   "Usar o AWS DataSync para copiar os arquivos de dados do Oracle",
+   "Usar o DMS apenas com carga completa em uma janela de fim de semana"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O SCT converte esquema e procedimentos entre motores, e o DMS com CDC mantém o destino sincronizado até o corte, reduzindo a parada a minutos.",
+  "w": [
+   "",
+   "Os dados mudariam durante o transporte, e o tempo de parada seria de dias.",
+   "Copiar arquivos do Oracle não serve para um banco PostgreSQL.",
+   "A carga completa de 8 TB exigiria muito mais de 30 minutos de parada."
+  ]
+ },
+ {
+  "id": "p17",
+  "lv": "sap",
+  "t": 4,
+  "k": "s",
+  "s": "Uma organização com 40 contas tem gasto constante de computação que muda entre famílias de instâncias, Regiões, Fargate e Lambda. O FinOps quer maximizar o desconto em toda a organização com o mínimo de gestão.\n\nQual estratégia atende a esses requisitos?",
+  "o": [
+   "Comprar Compute Savings Plans na conta de gerenciamento com o compartilhamento de descontos ativado",
+   "Comprar instâncias reservadas padrão em cada conta para cada família",
+   "Migrar todas as cargas para Spot",
+   "Comprar EC2 Instance Savings Plans por família em cada conta"
+  ],
+  "c": [
+   0
+  ],
+  "e": "Compute Savings Plans cobrem qualquer família, Região, Fargate e Lambda, e o compartilhamento faz o desconto valer para todas as contas.",
+  "w": [
+   "",
+   "Ficam presas a família e Região e exigem muita gestão.",
+   "Cargas constantes e críticas não toleram interrupções.",
+   "Não cobrem Fargate nem Lambda e ficam presas a uma família."
+  ]
+ },
+ {
+  "id": "p18",
+  "lv": "sap",
+  "t": 4,
+  "k": "s",
+  "s": "Uma equipe de analytics consulta com o Amazon Athena 50 TB de logs em CSV não compactados no S3. As consultas quase sempre filtram por data e leem poucas colunas. O custo do Athena está muito alto.\n\nQual mudança reduz MAIS o custo?",
+  "o": [
+   "Converter os dados para Parquet compactado e particionar por data",
+   "Mover os dados para o S3 Standard-IA",
+   "Migrar as consultas para um cluster do EMR sempre ligado",
+   "Ativar o versionamento do S3"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O Athena cobra por dados lidos. Parquet é colunar e compactado, e o particionamento por data faz cada consulta ler só as partições e colunas necessárias.",
+  "w": [
+   "",
+   "Muda o custo de armazenamento, não o volume lido pelo Athena.",
+   "Um cluster sempre ligado costuma ficar mais caro e aumenta a operação.",
+   "Não tem relação com o custo das consultas."
+  ]
+ },
+ {
+  "id": "p19",
+  "lv": "sap",
+  "t": 3,
+  "k": "s",
+  "s": "Um jogo multiplayer usa servidores UDP em duas Regiões. Os jogadores precisam de IPs fixos para liberar no firewall, roteamento pela rede da AWS para reduzir o jitter e failover entre Regiões em segundos.\n\nQual serviço atende a esses requisitos?",
+  "o": [
+   "AWS Global Accelerator",
+   "Amazon CloudFront",
+   "Route 53 com roteamento por latência",
+   "Application Load Balancer em cada Região"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O Global Accelerator oferece dois IPs anycast estáticos, suporta TCP e UDP, leva o tráfego pela rede da AWS e troca de endpoint em segundos.",
+  "w": [
+   "",
+   "Trabalha com HTTP e HTTPS e não atende tráfego UDP de jogos.",
+   "O failover depende do cache de DNS, e não há IPs fixos.",
+   "É regional e só HTTP/HTTPS, sem IPs fixos."
+  ]
+ },
+ {
+  "id": "p20",
+  "lv": "sap",
+  "t": 3,
+  "k": "s",
+  "s": "Uma tabela do DynamoDB recebe eventos de sensores com a data do dia como chave de partição. Todas as gravações do dia caem na mesma partição e sofrem throttling, mesmo com capacidade sobrando na tabela.\n\nQual solução resolve o problema?",
+  "o": [
+   "Distribuir as gravações adicionando um sufixo aleatório ou calculado à chave de partição (write sharding)",
+   "Aumentar a capacidade de gravação provisionada",
+   "Criar um índice secundário global",
+   "Colocar o DAX na frente da tabela"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O throttling vem de uma partição quente. Com o sharding, as gravações se espalham por várias partições e usam a capacidade da tabela inteira.",
+  "w": [
+   "",
+   "A capacidade sobrando não chega a uma única partição quente.",
+   "Índices não distribuem as gravações da tabela base.",
+   "O DAX acelera leituras, não gravações."
+  ]
+ },
+ {
+  "id": "p21",
+  "lv": "sap",
+  "t": 6,
+  "k": "s",
+  "s": "Um fluxo de aprovação de crédito tem várias etapas com novas tentativas automáticas, chamadas a sistemas externos e uma etapa que espera a aprovação de um analista por até 7 dias.\n\nQual solução atende a esses requisitos com o MENOR código de orquestração?",
+  "o": [
+   "Um workflow Standard do AWS Step Functions com uma tarefa de callback usando task token para a aprovação",
+   "Um workflow Express do Step Functions",
+   "Funções do Lambda encadeadas chamando umas às outras",
+   "Um cron em uma instância do EC2 consultando um banco"
+  ],
+  "c": [
+   0
+  ],
+  "e": "Workflows Standard duram até um ano, têm tentativas declarativas, e o task token pausa a execução até o analista responder.",
+  "w": [
+   "",
+   "Workflows Express duram no máximo 5 minutos.",
+   "Exige escrever controle de estado e espera, e o Lambda tem limite de 15 minutos.",
+   "Exige muito código e operação."
+  ]
+ },
+ {
+  "id": "p22",
+  "lv": "sap",
+  "t": 6,
+  "k": "s",
+  "s": "Uma empresa quer reagir a eventos de um parceiro SaaS (como Zendesk) e de serviços da AWS em várias contas, roteando cada tipo de evento para destinos diferentes por regras de conteúdo, sem servidores.\n\nQual serviço atende a esses requisitos?",
+  "o": [
+   "Amazon EventBridge, com event bus de parceiro e regras entre contas",
+   "Amazon SQS com polling em cada conta",
+   "Amazon Kinesis Data Streams",
+   "Amazon SNS sem filtros"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O EventBridge recebe eventos de parceiros SaaS e da AWS, filtra por conteúdo com regras e envia para destinos em outras contas.",
+  "w": [
+   "",
+   "Não integra parceiros SaaS nem roteia por regras de conteúdo.",
+   "É para streaming de dados em alto volume, não para roteamento de eventos.",
+   "Sem filtros, todos recebem tudo, e não há integração nativa com parceiros."
+  ]
+ },
+ {
+  "id": "p23",
+  "lv": "sap",
+  "t": 6,
+  "k": "s",
+  "s": "A equipe de plataforma precisa implantar e manter os mesmos recursos de linha de base (roles do IAM, regras do Config, alarmes) em 150 contas e 4 Regiões, incluindo automaticamente contas novas da organização.\n\nQual solução atende a esses requisitos?",
+  "o": [
+   "AWS CloudFormation StackSets com permissões gerenciadas pelo serviço e implantação automática para as OUs",
+   "Executar o mesmo template manualmente em cada conta e Região",
+   "Usar o AWS CodeDeploy em cada conta",
+   "Usar o Systems Manager Run Command"
+  ],
+  "c": [
+   0
+  ],
+  "e": "StackSets com permissões gerenciadas pelo serviço implantam em contas e Regiões a partir de uma conta central e cobrem contas novas que entram nas OUs alvo.",
+  "w": [
+   "",
+   "São 600 implantações manuais.",
+   "Implanta aplicações, não infraestrutura de linha de base.",
+   "Executa comandos em instâncias, não provisiona recursos de conta."
+  ]
+ },
+ {
+  "id": "p24",
+  "lv": "sap",
+  "t": 2,
+  "k": "s",
+  "s": "Uma aplicação monolítica no EC2 usa sticky sessions no ALB, e as sessões ficam na memória das instâncias. Quando o Auto Scaling remove instâncias, usuários perdem o carrinho, e a carga fica mal distribuída.\n\nQual mudança resolve os dois problemas?",
+  "o": [
+   "Guardar as sessões no Amazon ElastiCache for Redis ou no DynamoDB e desativar as sticky sessions",
+   "Aumentar a duração do cookie das sticky sessions",
+   "Desativar o scale-in do Auto Scaling",
+   "Usar instâncias maiores e menos numerosas"
+  ],
+  "c": [
+   0
+  ],
+  "e": "Com as sessões fora das instâncias, a aplicação fica stateless: qualquer instância atende qualquer usuário, e remover instâncias não perde dados.",
+  "w": [
+   "",
+   "Mantém as sessões presas a instâncias que podem ser removidas.",
+   "Elimina a economia da elasticidade e não resolve a distribuição.",
+   "Cada instância removida ainda perderia mais sessões."
+  ]
+ },
+ {
+  "id": "p25",
+  "lv": "sap",
+  "t": 2,
+  "k": "s",
+  "s": "Um site global entrega imagens a partir de um bucket do S3 em us-east-1 via CloudFront. A empresa quer que o conteúdo continue sendo entregue automaticamente mesmo se o S3 de us-east-1 ficar indisponível.\n\nQual solução atende a esse requisito?",
+  "o": [
+   "Replicar o bucket para outra Região com o S3 Cross-Region Replication e configurar um origin group no CloudFront com failover entre os dois buckets",
+   "Aumentar o TTL do cache do CloudFront",
+   "Roteamento ponderado no Route 53 entre os endpoints de site dos dois buckets",
+   "Ativar o S3 Transfer Acceleration"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O CRR mantém uma cópia em outra Região, e o origin group faz o CloudFront usar a origem secundária automaticamente quando a primária retorna erro.",
+  "w": [
+   "",
+   "Só ajuda com objetos já em cache; o restante falharia.",
+   "Endpoints de site não têm HTTPS, e o roteamento ponderado não faz failover por saúde.",
+   "Não cria redundância."
+  ]
+ },
+ {
+  "id": "p26",
+  "lv": "sap",
+  "t": 3,
+  "k": "s",
+  "s": "Uma API com Lambda acessa um RDS for MySQL. Em picos, milhares de execuções simultâneas abrem conexões e esgotam o limite do banco, causando erros.\n\nQual solução resolve o problema com a MENOR mudança no código?",
+  "o": [
+   "Colocar o Amazon RDS Proxy entre o Lambda e o banco",
+   "Aumentar max_connections e a classe da instância",
+   "Limitar a reserved concurrency da função a 1",
+   "Colocar o DAX na frente do RDS"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O RDS Proxy mantém um pool de conexões compartilhado, multiplexando milhares de execuções do Lambda em poucas conexões no banco.",
+  "w": [
+   "",
+   "Adia o problema e aumenta o custo; picos maiores voltam a esgotar o limite.",
+   "Eliminaria a escalabilidade da API.",
+   "O DAX é exclusivo do DynamoDB."
+  ]
+ },
+ {
+  "id": "p27",
+  "lv": "sap",
+  "t": 1,
+  "k": "s",
+  "s": "A segurança exige que nenhum grupo de segurança, em nenhuma conta da organização, permita SSH (porta 22) de 0.0.0.0/0. Violações devem ser detectadas e corrigidas automaticamente.\n\nQual solução atende a esses requisitos?",
+  "o": [
+   "Uma regra gerenciada do AWS Config implantada na organização (por conformance pack) com remediação automática por documento do Systems Manager Automation",
+   "Ativar o GuardDuty em todas as contas",
+   "Executar o Amazon Inspector semanalmente",
+   "Revisar o Trusted Advisor manualmente todo mês"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O Config avalia continuamente os grupos de segurança, e a remediação automática com SSM Automation remove a regra violadora em todas as contas.",
+  "w": [
+   "",
+   "Detecta ameaças, mas não avalia nem corrige configurações de grupos de segurança.",
+   "Busca vulnerabilidades de software, não corrige regras de rede.",
+   "É manual e não corrige automaticamente."
+  ]
+ },
+ {
+  "id": "p28",
+  "lv": "sap",
+  "t": 0,
+  "k": "m",
+  "s": "Uma empresa depende de uma conexão AWS Direct Connect de 10 Gbps para sistemas críticos. Ela quer manter a conectividade se a conexão falhar e aceita banda reduzida durante a falha para conter custos.\n\nQuais ações atendem a esses requisitos? (Escolha DUAS.)",
+  "o": [
+   "Manter o Direct Connect como caminho principal",
+   "Configurar uma VPN Site-to-Site como caminho de backup no mesmo gateway",
+   "Adicionar uma segunda conexão Direct Connect no mesmo dispositivo e local",
+   "Usar VPC peering com o data center",
+   "Usar apenas uma public VIF"
+  ],
+  "c": [
+   0,
+   1
+  ],
+  "e": "Uma VPN Site-to-Site como backup do Direct Connect é a forma econômica de resiliência: o BGP prefere o Direct Connect e passa para a VPN se ele cair.",
+  "w": [
+   "",
+   "",
+   "Compartilha o mesmo dispositivo e local, então uma falha neles derruba as duas.",
+   "VPC peering conecta VPCs, não redes on-premises.",
+   "Dá acesso a serviços públicos da AWS, não resolve a redundância."
+  ]
+ },
+ {
+  "id": "p29",
+  "lv": "sap",
+  "t": 5,
+  "k": "m",
+  "s": "Após um ataque de ransomware em um concorrente, a empresa quer garantir que os backups do AWS Backup não possam ser apagados nem por um invasor com credenciais de administrador da conta de produção.\n\nQuais ações atendem a esse requisito? (Escolha DUAS.)",
+  "o": [
+   "Ativar o AWS Backup Vault Lock em modo compliance",
+   "Copiar os backups para um cofre em uma conta isolada da organização",
+   "Guardar os backups na mesma conta com políticas do IAM restritivas",
+   "Desativar a criptografia dos backups",
+   "Dar acesso total aos backups para mais administradores"
+  ],
+  "c": [
+   0,
+   1
+  ],
+  "e": "O Vault Lock em modo compliance impede excluir backups ou reduzir a retenção, e uma cópia em uma conta isolada protege mesmo se a conta de produção for comprometida.",
+  "w": [
+   "",
+   "",
+   "Um administrador comprometido pode alterar as políticas.",
+   "Piora a segurança sem proteger contra exclusão.",
+   "Aumenta a superfície de ataque."
+  ]
+ },
+ {
+  "id": "p30",
+  "lv": "sap",
+  "t": 4,
+  "k": "s",
+  "s": "Todas as noites, uma empresa processa milhares de jobs em lote que levam até 4 horas cada, podem ser reiniciados se interrompidos e precisam terminar até as 6h. A meta é o menor custo com o mínimo de operação.\n\nQual solução atende a esses requisitos?",
+  "o": [
+   "AWS Batch com ambiente de computação em Spot e um ambiente On-Demand de reserva",
+   "Instâncias On-Demand reservadas por 3 anos rodando 24x7",
+   "AWS Lambda processando cada job",
+   "Dedicated Hosts para os jobs"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O AWS Batch gerencia filas e escalonamento, e o Spot reduz muito o custo de jobs que toleram interrupção, com On-Demand como reserva para cumprir o prazo.",
+  "w": [
+   "",
+   "Pagaria pela capacidade o dia todo.",
+   "O Lambda tem limite de 15 minutos por execução.",
+   "É a opção mais cara e serve a requisitos de licença."
+  ]
+ }
+]

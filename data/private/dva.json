@@ -1,0 +1,695 @@
+[
+ {
+  "id": "v01",
+  "lv": "dva",
+  "t": 14,
+  "k": "s",
+  "s": "Dois processos de uma aplicação às vezes atualizam o mesmo item do DynamoDB ao mesmo tempo, e uma atualização sobrescreve a outra. O desenvolvedor quer que a segunda gravação falhe se o item tiver mudado desde a leitura.\n\nQual solução atende a esse requisito?",
+  "o": [
+   "Usar optimistic locking com um atributo de versão e uma condition expression no UpdateItem",
+   "Usar leituras fortemente consistentes",
+   "Aumentar a capacidade de gravação da tabela",
+   "Ativar o DynamoDB Streams"
+  ],
+  "c": [
+   0
+  ],
+  "e": "Com uma condition expression que verifica a versão lida, a gravação só acontece se ninguém alterou o item antes. Caso contrário, ela falha com ConditionalCheckFailedException.",
+  "w": [
+   "",
+   "Garantem ler o dado mais recente, mas não impedem que uma gravação sobrescreva outra.",
+   "Não tem relação com concorrência entre gravações.",
+   "Registra as mudanças, mas não as impede."
+  ]
+ },
+ {
+  "id": "v02",
+  "lv": "dva",
+  "t": 14,
+  "k": "s",
+  "s": "Uma API precisa buscar o perfil de um usuário no DynamoDB pelo userId, que é a chave de partição da tabela, com a menor latência e o menor custo.\n\nQual operação o desenvolvedor deve usar?",
+  "o": [
+   "GetItem",
+   "Scan com filtro por userId",
+   "Query em um índice secundário global",
+   "BatchWriteItem"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O GetItem lê um único item diretamente pela chave primária, a operação mais eficiente para esse caso.",
+  "w": [
+   "",
+   "Lê a tabela inteira e consome muita capacidade.",
+   "Desnecessário, porque a tabela já tem userId como chave.",
+   "É uma operação de gravação."
+  ]
+ },
+ {
+  "id": "v03",
+  "lv": "dva",
+  "t": 14,
+  "k": "s",
+  "s": "Uma função do Lambda processa lotes de 10 mensagens de uma fila do SQS. Quando uma mensagem falha, o lote inteiro volta para a fila e as 9 que deram certo são processadas de novo.\n\nComo o desenvolvedor evita o reprocessamento das mensagens bem-sucedidas?",
+  "o": [
+   "Ativar o ReportBatchItemFailures no mapeamento de origem de eventos e retornar só os IDs das mensagens que falharam",
+   "Reduzir o tamanho do lote para 1 em todos os casos",
+   "Aumentar o timeout da função",
+   "Apagar a fila e recriá-la"
+  ],
+  "c": [
+   0
+  ],
+  "e": "Com o relatório de falhas parciais, o Lambda devolve à fila apenas as mensagens indicadas como falhas, e as demais são removidas.",
+  "w": [
+   "",
+   "Funciona, mas reduz muito a eficiência e aumenta o custo.",
+   "Não muda o comportamento de reprocessar o lote todo.",
+   "Não resolve e ainda perde mensagens."
+  ]
+ },
+ {
+  "id": "v04",
+  "lv": "dva",
+  "t": 14,
+  "k": "s",
+  "s": "Um consumidor leva cerca de 90 segundos para processar cada mensagem do SQS. A equipe percebe que algumas mensagens são processadas duas vezes por consumidores diferentes. O visibility timeout está no padrão de 30 segundos.\n\nO que o desenvolvedor deve fazer?",
+  "o": [
+   "Aumentar o visibility timeout para mais do que o tempo de processamento",
+   "Reduzir o visibility timeout para 5 segundos",
+   "Ativar o long polling",
+   "Aumentar o período de retenção das mensagens"
+  ],
+  "c": [
+   0
+  ],
+  "e": "Se o processamento passa do visibility timeout, a mensagem volta a ficar visível e outro consumidor a pega. O timeout deve ser maior que o tempo de processamento.",
+  "w": [
+   "",
+   "Pioraria o problema.",
+   "Reduz consultas vazias, mas não evita o reprocessamento.",
+   "Muda por quanto tempo a mensagem fica na fila, não a visibilidade."
+  ]
+ },
+ {
+  "id": "v05",
+  "lv": "dva",
+  "t": 14,
+  "k": "s",
+  "s": "Algumas mensagens de uma fila do SQS têm dados inválidos e falham sempre, voltando para a fila sem parar e atrapalhando o processamento das outras.\n\nQual solução isola essas mensagens para análise?",
+  "o": [
+   "Configurar uma dead-letter queue com redrive policy e um maxReceiveCount",
+   "Aumentar o visibility timeout",
+   "Converter a fila para FIFO",
+   "Ativar a criptografia da fila"
+  ],
+  "c": [
+   0
+  ],
+  "e": "Depois de serem recebidas o número máximo de vezes, as mensagens vão para a dead-letter queue, onde podem ser analisadas sem atrapalhar a fila principal.",
+  "w": [
+   "",
+   "Só atrasa as novas tentativas; a mensagem continua falhando.",
+   "Garante ordem, mas não isola mensagens com erro.",
+   "Protege os dados, mas não trata falhas."
+  ]
+ },
+ {
+  "id": "v06",
+  "lv": "dva",
+  "t": 14,
+  "k": "s",
+  "s": "Uma função do Lambda é invocada de forma assíncrona por eventos do S3. Quando a função falha depois de todas as tentativas, a equipe quer receber os detalhes do evento e do erro em outra função para tratamento.\n\nQual solução atende a esse requisito com o MENOR código?",
+  "o": [
+   "Configurar um destino de falha (on-failure destination) para a invocação assíncrona",
+   "Envolver todo o código em try/catch e chamar a outra função manualmente",
+   "Aumentar a memória da função",
+   "Ativar o X-Ray"
+  ],
+  "c": [
+   0
+  ],
+  "e": "Os destinos de invocação assíncrona enviam automaticamente o evento e os detalhes do erro para SQS, SNS, EventBridge ou outra função do Lambda.",
+  "w": [
+   "",
+   "Exige código e não cobre falhas como timeout.",
+   "Não trata falhas.",
+   "Ajuda a investigar, mas não encaminha eventos que falharam."
+  ]
+ },
+ {
+  "id": "v07",
+  "lv": "dva",
+  "t": 14,
+  "k": "s",
+  "s": "Um app web permite que usuários enviem vídeos de até 2 GB. Hoje os arquivos passam pelo backend antes de chegar ao S3, o que sobrecarrega os servidores.\n\nQual solução permite enviar os arquivos direto do navegador para o S3 com segurança?",
+  "o": [
+   "O backend gera URLs pré-assinadas (presigned URLs) com tempo de expiração curto, e o navegador envia o arquivo direto para o S3",
+   "Tornar o bucket público para gravação",
+   "Colocar as chaves de acesso da AWS no JavaScript do site",
+   "Aumentar o tamanho das instâncias do backend"
+  ],
+  "c": [
+   0
+  ],
+  "e": "A URL pré-assinada dá permissão temporária para uma operação específica em um objeto, sem expor credenciais e sem passar o arquivo pelo backend.",
+  "w": [
+   "",
+   "Qualquer pessoa poderia gravar no bucket.",
+   "Expõe credenciais a qualquer visitante.",
+   "Não resolve o problema de passar os arquivos pelo backend."
+  ]
+ },
+ {
+  "id": "v08",
+  "lv": "dva",
+  "t": 16,
+  "k": "s",
+  "s": "Uma função do Lambda cria um cliente do SDK e abre uma conexão com o banco dentro do handler, em toda invocação. A latência média está alta.\n\nQual mudança melhora o desempenho?",
+  "o": [
+   "Inicializar o cliente do SDK e a conexão fora do handler, para reaproveitá-los entre invocações no mesmo ambiente de execução",
+   "Aumentar o timeout da função",
+   "Criar uma função nova para cada requisição",
+   "Desativar o reaproveitamento de ambientes"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O código fora do handler roda uma vez por ambiente de execução, e invocações seguintes reaproveitam o cliente e a conexão.",
+  "w": [
+   "",
+   "Não reduz o tempo gasto na inicialização.",
+   "Não faz sentido e aumentaria a latência.",
+   "Não é algo que o desenvolvedor configura, e pioraria o desempenho."
+  ]
+ },
+ {
+  "id": "v09",
+  "lv": "dva",
+  "t": 16,
+  "k": "s",
+  "s": "Uma API REST do API Gateway com Lambda retorna o catálogo de produtos, que muda poucas vezes por dia. Milhares de requisições GET idênticas geram custo alto no Lambda.\n\nQual solução reduz o custo com o MENOR esforço?",
+  "o": [
+   "Ativar o cache do estágio no API Gateway com um TTL adequado",
+   "Aumentar a memória do Lambda",
+   "Migrar a API para EC2",
+   "Usar reserved concurrency"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O cache do API Gateway responde requisições repetidas sem invocar o Lambda durante o TTL.",
+  "w": [
+   "",
+   "Aumenta o custo por invocação.",
+   "Exige muito mais esforço e operação.",
+   "Limita ou reserva capacidade, mas não reduz invocações."
+  ]
+ },
+ {
+  "id": "v10",
+  "lv": "dva",
+  "t": 16,
+  "k": "s",
+  "s": "Uma aplicação recebe erros de throttling ao chamar uma API da AWS em momentos de pico.\n\nQual prática o desenvolvedor deve implementar?",
+  "o": [
+   "Novas tentativas com backoff exponencial e jitter",
+   "Repetir a chamada imediatamente em um loop sem espera",
+   "Ignorar os erros",
+   "Desativar as novas tentativas do SDK"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O backoff exponencial com jitter espaça as novas tentativas e evita que todos os clientes tentem ao mesmo tempo, aliviando o serviço.",
+  "w": [
+   "",
+   "Aumentaria o throttling.",
+   "Perderia operações.",
+   "Removeria a resiliência já embutida no SDK."
+  ]
+ },
+ {
+  "id": "v11",
+  "lv": "dva",
+  "t": 1,
+  "k": "s",
+  "s": "Uma aplicação precisa ler parâmetros de configuração não sensíveis, como URLs de serviços e feature flags, organizados por ambiente (/dev, /prod), com o menor custo.\n\nOnde o desenvolvedor deve guardar esses valores?",
+  "o": [
+   "AWS Systems Manager Parameter Store (parâmetros padrão) com hierarquia por caminho",
+   "AWS Secrets Manager",
+   "Fixos no código-fonte",
+   "Em uma tabela do RDS"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O Parameter Store organiza parâmetros em hierarquias, e o nível padrão não tem custo de armazenamento.",
+  "w": [
+   "",
+   "É indicado para segredos com rotação e cobra por segredo, o que não é necessário aqui.",
+   "Exige novo deploy a cada mudança.",
+   "Acrescenta custo e complexidade."
+  ]
+ },
+ {
+  "id": "v12",
+  "lv": "dva",
+  "t": 1,
+  "k": "s",
+  "s": "Uma função do Lambda precisa ler e gravar itens em uma única tabela do DynamoDB.\n\nQual é a forma correta de conceder esse acesso?",
+  "o": [
+   "Uma execution role com uma política que permite apenas as ações necessárias no ARN daquela tabela",
+   "Chaves de acesso de um usuário do IAM em variáveis de ambiente",
+   "A política AdministratorAccess na execution role",
+   "Credenciais do root no código"
+  ],
+  "c": [
+   0
+  ],
+  "e": "A execution role fornece credenciais temporárias à função, e restringir ações e recurso segue o privilégio mínimo.",
+  "w": [
+   "",
+   "Credenciais de longo prazo podem vazar e não são necessárias.",
+   "Viola o privilégio mínimo.",
+   "Prática gravíssima de segurança."
+  ]
+ },
+ {
+  "id": "v13",
+  "lv": "dva",
+  "t": 1,
+  "k": "s",
+  "s": "Uma aplicação precisa criptografar arquivos de 50 MB com uma chave do AWS KMS antes de gravá-los, mas a chamada Encrypt falha por causa do tamanho.\n\nQual abordagem o desenvolvedor deve usar?",
+  "o": [
+   "Envelope encryption: chamar GenerateDataKey, criptografar o arquivo localmente com a chave de dados e guardar a chave de dados criptografada junto",
+   "Dividir o arquivo em partes de 4 KB e chamar Encrypt para cada uma",
+   "Usar a chave do KMS exportada para a aplicação",
+   "Desativar a criptografia"
+  ],
+  "c": [
+   0
+  ],
+  "e": "A API Encrypt do KMS aceita até 4 KB. Para dados maiores, usa-se envelope encryption, em que a chave do KMS protege uma chave de dados usada localmente.",
+  "w": [
+   "",
+   "Seria lento, caro e consumiria a cota de requisições do KMS.",
+   "Chaves do KMS não podem ser exportadas.",
+   "Viola o requisito."
+  ]
+ },
+ {
+  "id": "v14",
+  "lv": "dva",
+  "t": 1,
+  "k": "s",
+  "s": "Uma API REST do API Gateway deve aceitar apenas requisições de usuários logados no aplicativo, que usa um Amazon Cognito user pool.\n\nQual solução tem o MENOR código?",
+  "o": [
+   "Configurar um authorizer do Cognito user pool no API Gateway",
+   "Validar os tokens manualmente dentro de cada função do Lambda",
+   "Usar chaves de API para cada usuário",
+   "Restringir por IP com uma resource policy"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O authorizer do Cognito valida o token JWT do user pool automaticamente antes de a requisição chegar ao backend.",
+  "w": [
+   "",
+   "Funciona, mas repete código de segurança em cada função.",
+   "Chaves de API servem para planos de uso, não para autenticação de usuários.",
+   "Usuários móveis não têm IPs fixos."
+  ]
+ },
+ {
+  "id": "v15",
+  "lv": "dva",
+  "t": 1,
+  "k": "s",
+  "s": "Um app mobile precisa que cada usuário logado envie fotos para o S3, apenas na pasta do próprio usuário, usando credenciais temporárias da AWS.\n\nQual solução atende a esses requisitos?",
+  "o": [
+   "Um Amazon Cognito identity pool que troca o token do usuário por credenciais temporárias, com política do IAM usando variáveis por usuário",
+   "Usuários do IAM criados para cada pessoa do app",
+   "Chaves de acesso fixas embutidas no app",
+   "Bucket público com prefixos por usuário"
+  ],
+  "c": [
+   0
+  ],
+  "e": "Identity pools fornecem credenciais temporárias da AWS, e variáveis de política restringem cada usuário ao seu próprio prefixo no S3.",
+  "w": [
+   "",
+   "Não escala para usuários de um app e cria credenciais de longo prazo.",
+   "Qualquer pessoa poderia extrair as chaves do app.",
+   "Expõe os arquivos de todos."
+  ]
+ },
+ {
+  "id": "v16",
+  "lv": "dva",
+  "t": 1,
+  "k": "s",
+  "s": "Uma aplicação chama um modelo do Amazon Bedrock com textos enviados pelos usuários. A segurança exige bloquear tentativas de prompt injection e impedir que dados pessoais apareçam nas respostas.\n\nQual solução atende a esses requisitos com o MENOR código?",
+  "o": [
+   "Aplicar um guardrail do Amazon Bedrock Guardrails com filtro de ataques de prompt e filtros de informações sensíveis",
+   "Escrever expressões regulares próprias para cada tipo de ataque",
+   "Colocar o AWS WAF na frente do Bedrock",
+   "Aumentar a temperature do modelo"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O Guardrails detecta ataques de prompt e mascara ou bloqueia dados pessoais nas entradas e saídas do modelo de forma gerenciada.",
+  "w": [
+   "",
+   "É frágil e exige muita manutenção.",
+   "Filtra tráfego HTTP da sua aplicação, não o conteúdo gerado pelo modelo.",
+   "Não tem relação com segurança."
+  ]
+ },
+ {
+  "id": "v17",
+  "lv": "dva",
+  "t": 1,
+  "k": "s",
+  "s": "Um agente de IA de atendimento pode usar ferramentas para consultar pedidos e emitir cupons. A segurança quer garantir que, mesmo se o agente for manipulado, ele não consiga fazer nada além dessas duas ações.\n\nQual prática atende a esse requisito?",
+  "o": [
+   "Dar às ferramentas do agente uma role do IAM com permissão apenas para as duas ações nos recursos específicos",
+   "Dar ao agente uma role com AdministratorAccess e confiar nas instruções do prompt",
+   "Guardar as credenciais do banco no prompt do sistema",
+   "Desativar os logs para evitar vazamentos"
+  ],
+  "c": [
+   0
+  ],
+  "e": "Aplicar privilégio mínimo às ferramentas limita o estrago de um agente manipulado, porque as instruções do prompt sozinhas não são um controle de segurança.",
+  "w": [
+   "",
+   "Um ataque de prompt poderia levar o agente a usar todas essas permissões.",
+   "Expõe credenciais ao modelo e a possíveis vazamentos.",
+   "Remove a capacidade de auditoria; o certo é manter dados sensíveis fora dos logs."
+  ]
+ },
+ {
+  "id": "v18",
+  "lv": "dva",
+  "t": 15,
+  "k": "s",
+  "s": "Uma equipe quer implantar novas versões de uma função do Lambda enviando primeiro 10% do tráfego por 5 minutos e o restante depois, com rollback automático se um alarme de erros disparar.\n\nQual solução atende a esses requisitos?",
+  "o": [
+   "AWS CodeDeploy com a configuração Canary10Percent5Minutes e alarmes do CloudWatch na implantação",
+   "Atualizar o $LATEST diretamente",
+   "Criar uma função nova e trocar a URL nos clientes",
+   "Implantar com o AWS CloudFormation sem política de implantação"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O CodeDeploy desloca o tráfego do alias do Lambda em etapas, monitora alarmes e reverte automaticamente se algo der errado.",
+  "w": [
+   "",
+   "Manda 100% do tráfego de uma vez, sem rollback.",
+   "É manual e sem desvio gradual de tráfego.",
+   "Sem política de implantação, a troca é imediata."
+  ]
+ },
+ {
+  "id": "v19",
+  "lv": "dva",
+  "t": 15,
+  "k": "s",
+  "s": "Um desenvolvedor publicou a versão 8 de uma função do Lambda. Os clientes chamam o alias prod, que aponta para a versão 7. Ele quer enviar 20% das chamadas para a versão 8 sem mudar os clientes.\n\nO que ele deve fazer?",
+  "o": [
+   "Configurar o alias prod com roteamento ponderado: 80% para a versão 7 e 20% para a versão 8",
+   "Apontar os clientes para o $LATEST",
+   "Criar um novo alias e mudar todos os clientes",
+   "Excluir a versão 7"
+  ],
+  "c": [
+   0
+  ],
+  "e": "Aliases do Lambda aceitam roteamento ponderado entre duas versões, e os clientes continuam chamando o mesmo alias.",
+  "w": [
+   "",
+   "Mandaria tudo para a versão não publicada.",
+   "Exige mudar os clientes, o que ele quer evitar.",
+   "Quebraria o alias e impediria o rollback."
+  ]
+ },
+ {
+  "id": "v20",
+  "lv": "dva",
+  "t": 15,
+  "k": "s",
+  "s": "Uma equipe quer definir uma aplicação serverless com funções do Lambda, uma API e uma tabela do DynamoDB em um template curto, e testar as funções localmente antes do deploy.\n\nQual ferramenta atende a esses requisitos?",
+  "o": [
+   "AWS Serverless Application Model (SAM) com a SAM CLI",
+   "AWS Elastic Beanstalk",
+   "AWS OpsWorks",
+   "Scripts com a AWS CLI"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O SAM simplifica templates de recursos serverless, e a SAM CLI permite invocar funções e rodar a API localmente.",
+  "w": [
+   "",
+   "É para aplicações em servidores gerenciados, não para templates serverless.",
+   "Gerencia configuração de servidores com Chef e Puppet.",
+   "Não é infraestrutura como código nem oferece testes locais."
+  ]
+ },
+ {
+  "id": "v21",
+  "lv": "dva",
+  "t": 15,
+  "k": "s",
+  "s": "Uma aplicação no AWS Elastic Beanstalk precisa manter a capacidade total durante os deploys e, se a nova versão falhar, voltar à anterior o mais rápido possível, sem afetar as instâncias que estão rodando.\n\nQual política de implantação atende a esses requisitos?",
+  "o": [
+   "Immutable",
+   "All at once",
+   "Rolling",
+   "Rolling with additional batch"
+  ],
+  "c": [
+   0
+  ],
+  "e": "No modo immutable, a nova versão sobe em instâncias novas; se falhar, basta descartá-las, e as instâncias antigas nunca foram alteradas.",
+  "w": [
+   "",
+   "Atualiza todas as instâncias de uma vez e causa indisponibilidade.",
+   "Reduz a capacidade durante o deploy.",
+   "Mantém a capacidade, mas atualiza as instâncias existentes, e o rollback exige outro deploy."
+  ]
+ },
+ {
+  "id": "v22",
+  "lv": "dva",
+  "t": 15,
+  "k": "s",
+  "s": "Um pipeline do AWS CodePipeline compila, testa e implanta uma aplicação. A empresa exige que um líder técnico aprove cada versão antes de ela ir para produção.\n\nComo o desenvolvedor deve implementar isso?",
+  "o": [
+   "Adicionar uma ação de aprovação manual antes do estágio de produção, com notificação pelo SNS",
+   "Desligar o pipeline e implantar manualmente",
+   "Adicionar um teste unitário que sempre falha",
+   "Criar um segundo pipeline idêntico"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O CodePipeline tem ações de aprovação manual que pausam a execução até alguém aprovar ou rejeitar.",
+  "w": [
+   "",
+   "Perde a automação.",
+   "Bloquearia todos os deploys.",
+   "Não adiciona aprovação."
+  ]
+ },
+ {
+  "id": "v23",
+  "lv": "dva",
+  "t": 15,
+  "k": "s",
+  "s": "Uma equipe vai rodar microsserviços em contêineres no ECS com Fargate e precisa de um repositório privado para as imagens, com verificação de vulnerabilidades a cada envio.\n\nQual solução atende a esses requisitos?",
+  "o": [
+   "Amazon ECR com scan on push ativado",
+   "Um bucket do S3 com as imagens compactadas",
+   "Um registro público na internet",
+   "Amazon EFS montado nas tarefas"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O ECR é o registro privado gerenciado de imagens de contêiner, integrado ao ECS, com varredura de vulnerabilidades no envio.",
+  "w": [
+   "",
+   "O ECS não executa imagens a partir do S3.",
+   "Não é privado.",
+   "É um sistema de arquivos, não um registro de imagens."
+  ]
+ },
+ {
+  "id": "v24",
+  "lv": "dva",
+  "t": 15,
+  "k": "s",
+  "s": "Antes de cada deploy, um desenvolvedor quer executar sua função do Lambda na própria máquina, com um evento de exemplo do S3, para depurar o código.\n\nQual comando atende a esse requisito?",
+  "o": [
+   "sam local invoke com um arquivo de evento gerado por sam local generate-event",
+   "aws lambda update-function-code",
+   "aws s3 cp",
+   "cdk destroy"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O sam local invoke executa a função em um contêiner local que simula o ambiente do Lambda, usando um evento de exemplo.",
+  "w": [
+   "",
+   "Atualiza o código na AWS, não executa localmente.",
+   "Só copia arquivos.",
+   "Remove a infraestrutura implantada."
+  ]
+ },
+ {
+  "id": "v25",
+  "lv": "dva",
+  "t": 16,
+  "k": "s",
+  "s": "Uma requisição passa pelo API Gateway, por três funções do Lambda e pelo DynamoDB, e está lenta. O desenvolvedor precisa descobrir em qual etapa está a latência.\n\nQual serviço é o MAIS adequado?",
+  "o": [
+   "AWS X-Ray com rastreamento ativo",
+   "AWS CloudTrail",
+   "AWS Config",
+   "Amazon Inspector"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O X-Ray rastreia a requisição de ponta a ponta e mostra o tempo gasto em cada serviço e chamada.",
+  "w": [
+   "",
+   "Registra chamadas de API de gerenciamento, não a latência das requisições.",
+   "Avalia configurações.",
+   "Procura vulnerabilidades."
+  ]
+ },
+ {
+  "id": "v26",
+  "lv": "dva",
+  "t": 16,
+  "k": "s",
+  "s": "Uma função do Lambda precisa publicar métricas de negócio, como pedidos por minuto, no CloudWatch, sem adicionar latência com chamadas síncronas à API PutMetricData.\n\nQual solução atende a esse requisito?",
+  "o": [
+   "Gravar logs no CloudWatch Embedded Metric Format (EMF)",
+   "Chamar PutMetricData para cada pedido",
+   "Gravar as métricas em uma tabela do DynamoDB",
+   "Enviar as métricas por e-mail com o SES"
+  ],
+  "c": [
+   0
+  ],
+  "e": "Com o EMF, a função escreve um log em formato estruturado, e o CloudWatch extrai as métricas de forma assíncrona.",
+  "w": [
+   "",
+   "Adiciona latência e pode sofrer throttling.",
+   "Não gera métricas no CloudWatch.",
+   "Não é um mecanismo de métricas."
+  ]
+ },
+ {
+  "id": "v27",
+  "lv": "dva",
+  "t": 16,
+  "k": "s",
+  "s": "Uma função do Lambda que redimensiona imagens usa muita CPU e está lenta. Ela está configurada com 256 MB de memória, mas usa só 120 MB.\n\nQual mudança deve melhorar o desempenho?",
+  "o": [
+   "Aumentar a memória configurada, pois a CPU disponível cresce proporcionalmente à memória",
+   "Reduzir a memória para 128 MB",
+   "Aumentar o timeout",
+   "Ativar o reserved concurrency"
+  ],
+  "c": [
+   0
+  ],
+  "e": "No Lambda, a potência de CPU é alocada proporcionalmente à memória. Funções limitadas por CPU ficam mais rápidas com mais memória, mesmo sem usar toda a RAM.",
+  "w": [
+   "",
+   "Reduziria também a CPU e deixaria a função mais lenta.",
+   "Evita erros de timeout, mas não acelera a função.",
+   "Reserva capacidade de concorrência, não melhora a velocidade de cada execução."
+  ]
+ },
+ {
+  "id": "v28",
+  "lv": "dva",
+  "t": 16,
+  "k": "s",
+  "s": "Durante um pico, uma função de processamento de pagamentos começou a receber erros de throttling porque outras funções da mesma conta consumiram toda a concorrência disponível.\n\nComo garantir capacidade para a função de pagamentos?",
+  "o": [
+   "Configurar reserved concurrency na função de pagamentos",
+   "Aumentar a memória da função",
+   "Aumentar o timeout",
+   "Mover a função para outra Região sem ajustar cotas"
+  ],
+  "c": [
+   0
+  ],
+  "e": "A reserved concurrency separa uma parte da concorrência da conta só para aquela função, que outras funções não conseguem consumir.",
+  "w": [
+   "",
+   "Não muda a disputa por concorrência.",
+   "Não resolve throttling.",
+   "É uma solução desproporcional e não garante capacidade."
+  ]
+ },
+ {
+  "id": "v29",
+  "lv": "dva",
+  "t": 16,
+  "k": "s",
+  "s": "Depois de um deploy, a equipe precisa encontrar rapidamente todas as mensagens de erro com o código ERR-504 nos logs de 12 funções do Lambda nas últimas 3 horas e contar quantas vezes ocorreram.\n\nQual ferramenta é a MAIS adequada?",
+  "o": [
+   "CloudWatch Logs Insights consultando os 12 grupos de logs",
+   "Baixar os logs e procurar manualmente",
+   "AWS CloudTrail Lake",
+   "AWS Trusted Advisor"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O Logs Insights consulta vários grupos de logs de uma vez com uma linguagem própria que filtra, agrega e conta resultados.",
+  "w": [
+   "",
+   "É lento e propenso a erros.",
+   "Consulta eventos de API, não os logs das aplicações.",
+   "Não analisa logs."
+  ]
+ },
+ {
+  "id": "v30",
+  "lv": "dva",
+  "t": 16,
+  "k": "m",
+  "s": "Uma API em Java no Lambda tem cold starts de vários segundos, e os usuários reclamam da lentidão nas primeiras requisições.\n\nQuais ações reduzem a latência dos cold starts? (Escolha DUAS.)",
+  "o": [
+   "Ativar o Lambda SnapStart na versão publicada da função",
+   "Configurar provisioned concurrency no alias usado pela API",
+   "Aumentar o timeout da função",
+   "Adicionar mais dependências ao pacote de deploy",
+   "Configurar uma dead-letter queue"
+  ],
+  "c": [
+   0,
+   1
+  ],
+  "e": "O SnapStart restaura um snapshot do ambiente já inicializado, e a provisioned concurrency mantém ambientes prontos antes das requisições chegarem.",
+  "w": [
+   "",
+   "",
+   "Evita timeouts, mas não acelera a inicialização.",
+   "Um pacote maior deixa a inicialização ainda mais lenta.",
+   "Trata falhas de invocações assíncronas, não latência."
+  ]
+ }
+]
