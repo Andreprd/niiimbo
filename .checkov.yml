@@ -1,0 +1,33 @@
+# Exceções aceitas conscientemente. A justificativa de cada uma está em docs/security.md.
+# Regra do projeto: nenhuma exceção sem explicação escrita.
+skip-check:
+  # Custo: chaves KMS gerenciadas pelo cliente custam por chave/mês; usamos criptografia gerenciada pela AWS.
+  - CKV_AWS_145   # S3 com KMS CMK
+  - CKV_AWS_119   # DynamoDB com KMS CMK
+  - CKV_AWS_158   # CloudWatch Logs com KMS CMK
+  - CKV_AWS_35    # CloudTrail com KMS CMK
+  - CKV_AWS_173   # variáveis de ambiente da Lambda com KMS CMK
+  # Custo/benefício: logs e réplicas extras sem necessidade para um projeto pessoal.
+  - CKV_AWS_18    # access logging nos buckets
+  - CKV_AWS_86    # access logging do CloudFront
+  - CKV2_AWS_31   # logging do WAF
+  - CKV_AWS_144   # replicação entre Regiões
+  - CKV_AWS_338   # retenção de logs por 1 ano (usamos 14 dias)
+  - CKV2_AWS_10   # CloudTrail enviando para CloudWatch Logs
+  - CKV_AWS_252   # CloudTrail com tópico SNS
+  - CKV2_AWS_62   # notificações de eventos do S3
+  # Arquitetura: não se aplicam a este desenho.
+  - CKV_AWS_117   # Lambda em VPC (exigiria NAT Gateway; os serviços usados são públicos da AWS)
+  - CKV_AWS_116   # DLQ (as Lambdas são chamadas de forma síncrona pelo API Gateway)
+  - CKV_AWS_115   # concorrência reservada (contas novas têm cota baixa; o throttling fica no API Gateway e no WAF)
+  - CKV_AWS_272   # assinatura de código (o pipeline é a única origem dos pacotes)
+  - CKV_AWS_309   # rotas públicas sem autorizador (catálogo, simulado e ranking são públicos por desenho)
+  - CKV_AWS_310   # failover de origem (uma única Região)
+  - CKV_AWS_374   # restrição geográfica (site aberto a qualquer país)
+  - CKV_AWS_174   # TLS 1.2 mínimo: o certificado padrão *.cloudfront.net não permite; com domínio próprio usamos TLSv1.2_2021
+  - CKV2_AWS_3    # GuardDuty em toda a organização (conta única, serviço opcional)
+  # Falsos positivos: o Checkov não acompanha for_each nos recursos de configuração dos buckets.
+  - CKV_AWS_21    # versionamento (configurado em aws_s3_bucket_versioning)
+  - CKV2_AWS_6    # public access block (configurado em aws_s3_bucket_public_access_block)
+  - CKV2_AWS_61   # lifecycle (configurado em aws_s3_bucket_lifecycle_configuration)
+  - CKV2_AWS_47   # Log4j no WAF: coberto pela regra KnownBadInputs (CKV_AWS_192 passa); o Checkov não resolve o web ACL criado com count

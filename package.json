@@ -1,0 +1,17 @@
+{
+  "name": "niiimbo",
+  "private": true,
+  "type": "module",
+  "description": "Simulados de certificação AWS no formato da prova oficial, com infraestrutura serverless na AWS em Terraform.",
+  "scripts": {
+    "dev": "node scripts/dev-server.ts",
+    "test": "npm --prefix services/api test",
+    "typecheck": "npm --prefix services/api run typecheck",
+    "build:api": "npm --prefix services/api run build",
+    "questions:validate": "node scripts/validate-questions.ts",
+    "questions:upload": "node scripts/upload-questions.ts"
+  },
+  "engines": {
+    "node": ">=22.18"
+  }
+}

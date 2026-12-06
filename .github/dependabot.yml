@@ -1,0 +1,22 @@
+# Abre pull requests mensais com atualizações. O CI testa cada uma antes do merge.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /services/api
+    schedule:
+      interval: monthly
+    groups:
+      aws-sdk:
+        patterns: ["@aws-sdk/*"]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+  - package-ecosystem: terraform
+    directory: /infra/envs/prod
+    schedule:
+      interval: monthly
+  - package-ecosystem: terraform
+    directory: /infra/bootstrap
+    schedule:
+      interval: monthly

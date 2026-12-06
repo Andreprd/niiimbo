@@ -1,0 +1,12 @@
+# Copie para prod.tfvars (ele fica fora do Git) e preencha.
+github_repository = "Andreprd/niiimbo"
+state_bucket      = "niiimbo-tfstate-123456789012"
+alert_email       = "seu-email@exemplo.com"
+
+# Opcional: domínio próprio. Vazio = usa o endereço gratuito do CloudFront.
+domain_name    = ""
+hosted_zone_id = ""
+
+enable_waf               = true
+enable_security_services = false
+monthly_budget_usd       = 5

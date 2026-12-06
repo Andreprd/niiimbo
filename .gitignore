@@ -1,0 +1,27 @@
+# Dependências e builds
+node_modules/
+services/api/dist/
+infra/**/.build/
+
+# Banco completo de questões: fica no S3 privado, nunca no Git
+data/private/
+
+# Terraform: estado, planos e variáveis com dados da conta
+**/.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+*.tfvars
+!*.tfvars.example
+.terraform.lock.hcl.bak
+crash.log
+
+# Segredos e configurações locais
+.env
+.env.*
+*.pem
+.aws/
+
+# Sistema
+.DS_Store
+Thumbs.db

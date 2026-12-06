@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Niiimbo · Simulados de certificação cloud</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F7F8FA; --surface:#FFFFFF; --soft:#F2F4F7; --ink:#101828; --muted:#667085; --line:#EAECF0;
+  --accent:#EE6A1F; --accent-soft:#FFF1E7; --accent-ink:#FFFFFF;
+  --shadow:0 1px 2px rgba(16,24,40,.04),0 4px 14px rgba(16,24,40,.05);
+  --shadow-hover:0 2px 4px rgba(16,24,40,.05),0 12px 28px rgba(16,24,40,.09);
+  --hero:linear-gradient(120deg,#FFFFFF 0%,#FFF6EF 55%,#FFE9DA 100%);
+  --ok:#11806A; --ok-soft:#D8F1EA; --bad:#C2362B; --bad-soft:#F8DEDB; --flag:#A86A12; --flag-soft:#F7EACC;
+  --sans:"Instrument Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --serif:"Source Serif 4",Georgia,"Times New Roman",serif;
+  color-scheme:light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --shadow:none; --shadow-hover:0 8px 24px rgba(0,0,0,.35); --hero:linear-gradient(120deg,#16202F 0%,#1E2533 60%,#3A2A1C 100%);
+    --bg:#0E1623; --surface:#16202F; --soft:#1D2A3D; --ink:#E5EAF1; --muted:#95A2B5; --line:#273549;
+    --accent:#FF9440; --accent-soft:#3A2A1C; --accent-ink:#1A1006;
+    --ok:#3CC4A4; --ok-soft:#173A33; --bad:#F06D61; --bad-soft:#40211F; --flag:#E5AE4F; --flag-soft:#3A2F17;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --shadow:none; --shadow-hover:0 8px 24px rgba(0,0,0,.35); --hero:linear-gradient(120deg,#16202F 0%,#1E2533 60%,#3A2A1C 100%);
+  --bg:#0E1623; --surface:#16202F; --soft:#1D2A3D; --ink:#E5EAF1; --muted:#95A2B5; --line:#273549;
+  --accent:#FF9440; --accent-soft:#3A2A1C; --accent-ink:#1A1006;
+  --ok:#3CC4A4; --ok-soft:#173A33; --bad:#F06D61; --bad-soft:#40211F; --flag:#E5AE4F; --flag-soft:#3A2F17;
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:inherit}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+.shell{display:grid;grid-template-columns:240px 1fr;min-height:100vh}
+.side{background:var(--surface);border-right:1px solid var(--line);padding:24px 16px;display:flex;flex-direction:column;gap:24px;position:sticky;top:0;height:100vh}
+.brand{font-weight:700;font-size:1.25rem;letter-spacing:-.02em;padding:0 8px}
+.brand span{display:block;font-weight:500;font-size:.8rem;color:var(--muted);letter-spacing:0}
+.nav{display:flex;flex-direction:column;gap:2px}
+.nav a{display:block;padding:9px 12px;border-radius:8px;color:var(--muted);text-decoration:none;font-weight:500}
+.nav a:hover{color:var(--ink);background:var(--soft)}
+.nav a[aria-current="page"]{color:var(--ink);background:var(--soft);box-shadow:inset 3px 0 0 var(--accent)}
+.side-foot{margin-top:auto;display:flex;flex-direction:column;gap:12px}
+.who{display:flex;align-items:center;gap:10px;padding:8px;border-radius:10px;background:var(--soft)}
+.who img{width:34px;height:34px;border-radius:50%;flex:none}
+.who b{display:block;font-size:.9rem;line-height:1.2}
+.who small{color:var(--muted);font-size:.78rem}
+.theme-btn{background:none;border:1px solid var(--line);border-radius:8px;padding:7px 10px;color:var(--muted);text-align:left;font-size:.88rem}
+
+.main{padding:40px clamp(16px,4vw,56px) 64px;max-width:1280px;width:100%;margin:0 auto}
+h1{font-size:clamp(1.7rem,3vw,2.3rem);line-height:1.15;letter-spacing:-.025em;margin:0 0 8px}
+h2{font-size:1.25rem;letter-spacing:-.015em;margin:0 0 12px}
+h3{font-size:1rem;margin:0 0 6px}
+.lead{color:var(--muted);max-width:62ch;margin:0 0 32px}
+.muted{color:var(--muted)}
+
+.certs{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.cert{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:14px;text-align:left}
+.cert .code{font-size:2.6rem;font-weight:700;letter-spacing:-.04em;line-height:1;color:var(--ink)}
+.cert .code i{font-style:normal;color:var(--accent)}
+.cert-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.seal{width:68px;height:68px;flex:none}
+.cert .meta{display:flex;flex-wrap:wrap;gap:6px}
+.pill{font-size:.78rem;padding:3px 9px;border-radius:999px;background:var(--soft);color:var(--muted);font-weight:500}
+.cert .best{font-size:.88rem;color:var(--muted);border-top:1px solid var(--line);padding-top:12px;margin-top:auto}
+.cert .best b{color:var(--ink)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:9px;padding:10px 16px;font-weight:600;border:1px solid var(--line);background:var(--surface)}
+.btn:hover{background:var(--soft)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.primary:hover{filter:brightness(1.06);background:var(--accent)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn.ghost{border-color:transparent;background:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:24px}
+.setup{display:grid;gap:22px;max-width:720px}
+.choice{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.choice label{border:1px solid var(--line);border-radius:10px;padding:14px;cursor:pointer;display:block}
+.choice input{position:absolute;opacity:0;pointer-events:none}
+.choice label:has(input:checked){border-color:var(--accent);background:var(--accent-soft)}
+.choice label:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:2px}
+.choice b{display:block}
+.choice small{color:var(--muted)}
+.domains{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.domains li{display:grid;grid-template-columns:1fr auto;gap:8px;font-size:.92rem}
+.domains .bar{grid-column:1/-1;height:5px;background:var(--soft);border-radius:3px;overflow:hidden}
+.domains .bar i{display:block;height:100%;background:var(--accent)}
+.note{font-size:.88rem;color:var(--muted);background:var(--soft);border-radius:10px;padding:12px 14px}
+.note.warn{background:var(--flag-soft);color:var(--ink)}
+
+/* Exam */
+.exam{min-height:100vh;display:flex;flex-direction:column;background:var(--bg)}
+.exam-top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--surface);border-bottom:1px solid var(--line);padding:12px clamp(12px,3vw,32px);display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.exam-top .code{font-weight:700;letter-spacing:-.02em}
+.exam-top .count{color:var(--muted);font-size:.92rem}
+.timer{margin-left:auto;font-variant-numeric:tabular-nums;font-weight:600;font-size:1.05rem;padding:5px 12px;border-radius:8px;background:var(--soft)}
+.timer.low{background:var(--bad-soft);color:var(--bad)}
+.exam-body{flex:1;width:100%;max-width:860px;margin:0 auto;padding:28px clamp(14px,3vw,32px) 24px}
+.qmeta{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.stem{font-family:var(--serif);font-size:1.12rem;line-height:1.65;margin:0 0 22px;white-space:pre-wrap;max-width:72ch}
+.opts{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.opt{display:grid;grid-template-columns:28px 1fr;gap:12px;align-items:start;border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:13px 14px;cursor:pointer;font-size:.98rem}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.opt .letter{width:28px;height:28px;border-radius:7px;border:1.5px solid var(--line);display:grid;place-items:center;font-weight:600;font-size:.85rem;color:var(--muted)}
+.opt.multi .letter{border-radius:5px}
+.opt:hover{border-color:var(--muted)}
+.opt:has(input:checked){border-color:var(--accent);background:var(--accent-soft)}
+.opt:has(input:checked) .letter{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.opt:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:2px}
+.opt.right,.opt.right:has(input:checked){border-color:var(--ok);background:var(--ok-soft);box-shadow:inset 0 0 0 1px var(--ok)}
+.opt.right .letter,.opt.right:has(input:checked) .letter{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.wrong,.opt.wrong:has(input:checked){border-color:var(--bad);background:var(--bad-soft);box-shadow:inset 0 0 0 1px var(--bad)}
+.opt.wrong .letter,.opt.wrong:has(input:checked) .letter{background:var(--bad);border-color:var(--bad);color:#fff}
+.opt.locked{cursor:default}
+.why{display:block;grid-column:2;font-size:.86rem;color:var(--muted);margin-top:4px}
+.feedback{margin-top:20px;border-radius:12px;padding:16px 18px;border:1px solid var(--line);background:var(--surface)}
+.feedback.ok{border-color:var(--ok)}
+.feedback.bad{border-color:var(--bad)}
+.feedback h3{margin-bottom:6px}
+.fb-h{font-size:.92rem;margin:16px 0 8px}
+.fb-list{display:grid;gap:10px}
+.fb-item{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:start;font-size:.95rem}
+.fb-item b{min-width:26px;height:26px;padding:0 6px;border-radius:6px;background:var(--soft);display:grid;place-items:center;font-size:.8rem}
+.fb-item b.good{background:var(--ok);color:#fff}
+.fb-item.picked b{background:var(--bad);color:#fff}
+.fb-item em{font-style:normal;color:var(--bad);font-weight:600}
+.verdict-bar{font-weight:700;padding:12px 16px;border-radius:10px;margin:0 0 14px;color:#fff}
+.verdict-bar.ok{background:var(--ok)}
+.verdict-bar.bad{background:var(--bad)}
+.feedback.ok h3{color:var(--ok)}
+.feedback.bad h3{color:var(--bad)}
+.exam-foot{position:sticky;bottom:0;background:var(--surface);border-top:1px solid var(--line);padding:12px clamp(12px,3vw,32px) calc(12px + env(safe-area-inset-bottom,0px))}
+.exam-foot .row{max-width:860px;margin:0 auto}
+.flag-btn[aria-pressed="true"]{background:var(--flag-soft);border-color:var(--flag);color:var(--flag)}
+.grid-nav{display:flex;flex-wrap:wrap;gap:4px;max-width:860px;margin:10px auto 0}
+.grid-nav button{width:26px;height:26px;border-radius:5px;border:1px solid var(--line);background:var(--surface);font-size:.7rem;color:var(--muted);padding:0;font-variant-numeric:tabular-nums;position:relative}
+.grid-nav button.ans{background:var(--soft);color:var(--ink);border-color:var(--muted)}
+.grid-nav button.cur{box-shadow:0 0 0 2px var(--accent);font-weight:700}
+.grid-nav button.flg::after{content:"";position:absolute;top:-3px;right:-3px;width:8px;height:8px;border-radius:50%;background:var(--flag)}
+.grid-nav button.pend{border-style:dashed;opacity:.55;cursor:wait}
+.grid-nav button.gr{background:var(--ok);border-color:var(--ok);color:#fff}
+.grid-nav button.gw{background:var(--bad);border-color:var(--bad);color:#fff}
+.wait{padding:60px 0;text-align:center;color:var(--muted)}
+.dots::after{content:"";animation:dots 1.4s steps(4) infinite}
+@keyframes dots{0%{content:""}25%{content:"."}50%{content:".."}75%{content:"..."}}
+.gen-status{font-size:.82rem;color:var(--muted)}
+
+/* Review & results */
+.review-list{display:grid;gap:6px;margin:16px 0;padding:0;list-style:none}
+.review-list button{width:100%;display:grid;grid-template-columns:44px 1fr auto;gap:10px;text-align:left;border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:10px 12px;align-items:center}
+.review-list button:hover{border-color:var(--muted)}
+.review-list .snip{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.9rem}
+.review-list .st{font-size:.78rem;font-weight:600}
+.result-head{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center}
+.score{font-size:clamp(3rem,8vw,4.6rem);font-weight:700;letter-spacing:-.05em;line-height:1}
+.score small{font-size:1.1rem;color:var(--muted);letter-spacing:0;font-weight:500}
+.verdict{display:inline-block;font-weight:700;padding:4px 12px;border-radius:7px;margin-bottom:8px}
+.verdict.pass{background:var(--ok-soft);color:var(--ok)}
+.verdict.fail{background:var(--bad-soft);color:var(--bad)}
+.dom-table{display:grid;gap:14px;margin:0;padding:0;list-style:none}
+.dom-table li{display:grid;grid-template-columns:1fr auto;gap:4px 12px}
+.dom-table .bar{grid-column:1/-1;height:8px;border-radius:4px;background:var(--soft);overflow:hidden}
+.dom-table .bar i{display:block;height:100%}
+.tag{font-size:.78rem;font-weight:600}
+.tag.ok{color:var(--ok)} .tag.bad{color:var(--bad)}
+details.qrev{border:1px solid var(--line);border-radius:10px;background:var(--surface);margin-bottom:8px}
+details.qrev summary{cursor:pointer;padding:12px 14px;display:grid;grid-template-columns:auto 1fr;gap:12px;list-style:none}
+details.qrev summary::-webkit-details-marker{display:none}
+details.qrev .inner{padding:0 14px 16px}
+.mark{font-weight:700;width:22px;text-align:center}
+.mark.ok{color:var(--ok)} .mark.bad{color:var(--bad)}
+.plan{font-size:.97rem;line-height:1.65;max-width:72ch}
+.plan h4{margin:18px 0 6px;font-size:1rem}
+.plan ul{padding-left:20px;margin:6px 0}
+.stack{display:grid;gap:24px}
+
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.93rem}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{color:var(--muted);font-weight:500;font-size:.85rem}
+td.num{font-variant-numeric:tabular-nums;font-weight:600}
+.rank-me td{background:var(--accent-soft)}
+.person{display:flex;align-items:center;gap:8px}
+.person img{width:24px;height:24px;border-radius:50%}
+.tabs{display:flex;gap:6px;margin-bottom:16px;flex-wrap:wrap}
+.tabs button{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 14px;font-weight:600;font-size:.88rem;color:var(--muted)}
+.tabs button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-bottom:32px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px}
+.stat b{display:block;font-size:1.5rem;letter-spacing:-.02em}
+.stat span{font-size:.85rem;color:var(--muted)}
+.empty{padding:32px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:12px}
+
+.topbar{display:none}
+@media (max-width:820px){
+  .shell{grid-template-columns:1fr}
+  .side{display:none}
+  .topbar{display:flex;position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--surface);border-bottom:1px solid var(--line);padding:10px 14px;gap:8px;align-items:center;overflow-x:auto}
+  .topbar .brand{font-size:1rem;padding:0;margin-right:6px;white-space:nowrap}
+  .topbar a{color:var(--muted);text-decoration:none;font-weight:500;font-size:.9rem;padding:6px 10px;border-radius:7px;white-space:nowrap}
+  .topbar a[aria-current="page"]{background:var(--soft);color:var(--ink)}
+  .main{padding-top:24px}
+  .result-head{grid-template-columns:1fr;gap:12px}
+}
+.modal-bg{position:fixed;inset:0;z-index:50;background:rgba(8,12,20,.55);display:grid;place-items:center;padding:16px}
+.modal{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:22px;max-width:420px;width:100%;box-shadow:0 20px 50px rgba(0,0,0,.3)}
+.modal p{margin:0 0 18px;font-size:1.02rem}
+.cert-group + .cert-group{position:relative;margin-top:28px;padding-top:20px}
+.cert-group + .cert-group::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg, color-mix(in srgb, var(--accent) 8%, transparent), color-mix(in srgb, var(--accent) 45%, transparent) 50%, color-mix(in srgb, var(--accent) 8%, transparent))}
+.cert-group-label{font-size:.78rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+.recent{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.recent-card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;display:grid;gap:8px}
+.recent-score b{font-size:1.6rem;letter-spacing:-.03em;margin-left:6px}
+.themes{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.themes li{font-size:.97rem}
+/* ===== Visual claro ===== */
+.side{border-right:1px solid var(--line);box-shadow:var(--shadow)}
+.brand{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.brand span{flex-basis:100%;padding-left:42px;margin-top:-6px}
+.logo{width:32px;height:32px;border-radius:10px;flex:none;background:var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M9 22h14a4.5 4.5 0 0 0 .6-9A6.5 6.5 0 0 0 11 12.3 5 5 0 0 0 9 22z' fill='white'/%3E%3Ccircle cx='13.7' cy='16.1' r='1.2' fill='%23EE6A1F'/%3E%3Ccircle cx='18.7' cy='16.1' r='1.2' fill='%23EE6A1F'/%3E%3Cpath d='M13.5 18.3q2.7 2.4 5.4 0' fill='none' stroke='%23EE6A1F' stroke-width='1.35' stroke-linecap='round'/%3E%3C/svg%3E") center/26px no-repeat;box-shadow:0 4px 10px color-mix(in srgb,var(--accent) 35%,transparent)}
+.topbar .brand span{display:none}
+.topbar .logo{width:26px;height:26px;border-radius:8px;background-size:21px}
+.nav{gap:4px}
+.nav a{border-radius:10px;padding:10px 12px}
+.nav a[aria-current="page"]{background:var(--accent-soft);color:var(--accent);box-shadow:none;font-weight:600}
+.who{background:var(--soft);border-radius:12px}
+.theme-btn{border-radius:10px}
+.hero{position:relative;overflow:hidden;display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center;background:var(--hero);border:1px solid var(--line);border-radius:22px;padding:32px clamp(20px,4vw,40px);margin-bottom:28px;box-shadow:var(--shadow)}
+.hero .lead{margin-bottom:20px}
+.hero-kicker{display:inline-block;font-size:.78rem;font-weight:600;color:var(--accent);background:var(--surface);border:1px solid color-mix(in srgb,var(--accent) 25%,transparent);padding:4px 10px;border-radius:999px;margin-bottom:12px}
+.hero-art{width:clamp(160px,22vw,240px);height:auto}
+@media (max-width:640px){.hero{grid-template-columns:1fr}.hero-art{display:none}}
+.btn{border-radius:10px;text-decoration:none;transition:transform .15s ease, box-shadow .15s ease, background .15s}
+.btn.primary{box-shadow:0 4px 12px color-mix(in srgb,var(--accent) 30%,transparent)}
+.btn.primary:hover{transform:translateY(-1px)}
+.panel,.stat,.recent-card{border-radius:16px;box-shadow:var(--shadow)}
+.stat b{font-size:1.9rem;letter-spacing:-.03em}
+.cert{border-radius:18px;box-shadow:var(--shadow);border-top:4px solid var(--lv,var(--line));transition:transform .18s ease, box-shadow .18s ease}
+.cert:hover{transform:translateY(-3px);box-shadow:var(--shadow-hover)}
+.cert .code{font-size:2.1rem}
+.cert .code i{color:var(--lv,var(--accent))}
+.lv-Fundamentos{--lv:#6B7A90}
+.lv-Associado{--lv:#2563EB}
+.lv-Profissional{--lv:#0E9F95}
+.lv-Especialidade{--lv:#7C3AED}
+.lv-Business{--lv:#DB2777}
+.cert .pill{background:var(--soft)}
+.tabs button{transition:background .15s}
+.tabs button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.opt{border-radius:12px;box-shadow:var(--shadow)}
+.exam-top,.exam-foot{box-shadow:var(--shadow)}
+.feedback,.verdict-bar,details.qrev{border-radius:14px}
+.cert-group-label{color:var(--ink);opacity:.6}
+/* ===== Tela de questão no estilo do simulado oficial ===== */
+.exam.aws{--sel:#0972D3;--sel-soft:#F2F8FD;background:linear-gradient(115deg,#FBF1F1 0%,#F4F1FA 45%,#E8EEFB 100%)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .exam.aws{--sel:#5AA9F2;--sel-soft:#12263F;background:var(--bg)}}
+:root[data-theme="dark"] .exam.aws{--sel:#5AA9F2;--sel-soft:#12263F;background:var(--bg)}
+.exam-top.dark{background:#161E2D;border-bottom:0;color:#fff;box-shadow:none}
+.exam-top.dark .code{color:#fff}
+.exam-top.dark .count{color:#B8C2D3}
+.exam-top.dark .mode-pill{font-size:.75rem;font-weight:600;padding:3px 10px;border-radius:999px;background:#2A3447;color:#E5EAF1}
+.exam-top.dark .timer{background:#232D3F;color:#fff}
+.exam-top.dark .timer.low{background:#5B1F1B;color:#FFD3CE}
+.exam-top.dark .btn{background:transparent;color:#E5EAF1;border-color:#3A4558}
+.exam-top.dark .btn:hover{background:#232D3F}
+.exam-top.dark .btn.orange{background:#FF9900;border-color:#FF9900;color:#161E2D;border-radius:999px;padding:9px 22px}
+.exam-top.dark .btn.orange:hover{filter:brightness(1.05)}
+.exam-stage{width:100%;max-width:900px;margin:0 auto;padding:28px clamp(12px,3vw,24px) 48px;display:grid;gap:22px}
+.qcard,.confcard{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:clamp(20px,3vw,30px);box-shadow:var(--shadow)}
+.qcard-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.qnum{font-size:1.05rem}
+.report{background:none;border:0;color:var(--sel);font-weight:700;font-size:1rem;display:inline-flex;gap:8px;align-items:center;padding:4px 0}
+.report:hover{text-decoration:underline}
+.qtags{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.qtags span{font-size:.75rem;color:var(--muted);background:var(--soft);border-radius:999px;padding:3px 10px}
+.qstem p{margin:0 0 18px;font-size:1.07rem;line-height:1.6;max-width:66ch}
+.qhint{color:var(--muted);font-size:.9rem;margin:0 0 10px}
+.aopts{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:14px;max-width:780px}
+.aopt{display:grid;grid-template-columns:24px 1fr;gap:16px;align-items:start;border:2px solid var(--line);border-radius:18px;padding:20px 22px;cursor:pointer;background:var(--surface);font-size:1.03rem;line-height:1.5;box-shadow:none}
+.aopt input,.conf input{position:absolute;opacity:0;pointer-events:none}
+.rc{width:22px;height:22px;border-radius:50%;border:2px solid #8D99A8;display:grid;place-items:center;margin-top:1px;background:var(--surface)}
+.aopt.multi .rc{border-radius:5px}
+.aopt:hover{border-color:#AEB8C4}
+.aopt:has(input:checked){border-color:var(--sel);background:var(--sel-soft)}
+.aopt:has(input:checked) .rc,.conf:has(input:checked) .rc{border-color:var(--sel)}
+.aopt:has(input:checked) .rc::after,.conf:has(input:checked) .rc::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--sel)}
+.aopt.multi:has(input:checked) .rc::after{border-radius:2px}
+.aopt:has(input:focus-visible),.conf:has(input:focus-visible){outline:2px solid var(--sel);outline-offset:2px}
+.aopt.locked{cursor:default}
+.aopt.right,.aopt.right:has(input:checked){border-color:var(--ok);background:var(--ok-soft)}
+.aopt.right .rc,.aopt.right:has(input:checked) .rc{border-color:var(--ok);background:var(--ok)}
+.aopt.right .rc::after,.aopt.right:has(input:checked) .rc::after{content:"";width:8px;height:8px;border-radius:50%;background:#fff}
+.aopt.wrong,.aopt.wrong:has(input:checked){border-color:var(--bad);background:var(--bad-soft)}
+.aopt.wrong .rc,.aopt.wrong:has(input:checked) .rc{border-color:var(--bad);background:var(--bad)}
+.aopt.wrong .rc::after,.aopt.wrong:has(input:checked) .rc::after{content:"";width:8px;height:8px;border-radius:50%;background:#fff}
+.confcard h3{font-size:1.08rem;margin:0 0 4px}
+.confcard h3 em{font-style:italic}
+.confcard > p{margin:0;color:var(--muted)}
+.confopts{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:14px}
+@media (max-width:720px){.confopts{grid-template-columns:1fr}}
+.conf{display:grid;grid-template-columns:22px 1fr;gap:12px;align-items:start;border:1px solid #8D99A8;border-radius:10px;padding:12px 14px;cursor:pointer;background:var(--surface)}
+.conf:has(input:checked){border-color:var(--sel);background:var(--sel-soft)}
+.conf b{display:block;font-weight:500;font-size:1.02rem}
+.conf small{display:block;color:var(--muted);font-size:.88rem;line-height:1.35;margin-top:2px}
+.qnav-btns{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.pillbtn{border:2px solid var(--sel);color:var(--sel);background:var(--surface);border-radius:999px;padding:9px 26px;font-weight:700;font-size:1rem;display:inline-flex;gap:8px;align-items:center}
+.pillbtn:hover{background:var(--sel-soft)}
+.pillbtn.solid{background:var(--sel);color:#fff}
+.pillbtn.solid:hover{filter:brightness(1.07);background:var(--sel)}
+.pillbtn:disabled{background:var(--soft);border-color:var(--soft);color:var(--muted);cursor:not-allowed;filter:none}
+.pillbtn.flagged{background:var(--flag-soft);border-color:var(--flag);color:var(--flag)}
+.exam-stage .grid-nav{margin:0}
+.exam-stage .verdict-bar{margin:0 0 14px}
+.exam-stage .feedback{margin-top:20px}
+</style>
+</head>
+<body>
+<div id="app"></div>
+
+<script>
+
+/* ============================== Provas e temas ============================== */
+const THEMES = [
+  {n:"Infraestrutura, EC2 e Networking", i:"☁️"},
+  {n:"Segurança, IAM e governança", i:"🔐"},
+  {n:"Arquitetura e alta disponibilidade", i:"🏗️"},
+  {n:"Escalabilidade e performance", i:"📈"},
+  {n:"FinOps e otimização de custos", i:"💰"},
+  {n:"Backup e Disaster Recovery", i:"🔄"},
+  {n:"Serverless, Containers e automação", i:"⚙️"},
+  {n:"Ingestão e transformação de dados", i:"📥"},
+  {n:"Armazenamento e modelagem de dados", i:"🗄️"},
+  {n:"Operação, monitoramento e qualidade de dados", i:"🛠️"},
+  {n:"Segurança e governança de dados", i:"🛡️"},
+  {n:"Fundamentos de IA e ML", i:"🤖"},
+  {n:"IA generativa e modelos de fundação", i:"✨"},
+  {n:"IA responsável, segurança e governança", i:"⚖️"},
+  {n:"Desenvolvimento com serviços AWS", i:"💻"},
+  {n:"Testes, implantação e CI/CD", i:"🚀"},
+  {n:"Troubleshooting e otimização", i:"🔍"},
+  {n:"Implementação e integração de aplicações GenAI", i:""},
+  {n:"Operação, otimização e testes de GenAI", i:""},
+  {n:"Monitoramento, logs e remediação", i:""},
+  {n:"Confiabilidade e continuidade de negócio", i:""},
+  {n:"Implantação, provisionamento e automação", i:""},
+  {n:"Segurança e conformidade em operações", i:""},
+  {n:"Redes e entrega de conteúdo", i:""},
+  {n:"Resposta a incidentes e eventos", i:""},
+  {n:"Detecção e resposta a incidentes", i:""},
+  {n:"Segurança de infraestrutura", i:""},
+  {n:"Gerenciamento de identidade e acesso", i:""},
+  {n:"Proteção de dados", i:""},
+  {n:"Governança e fundamentos de segurança", i:""},
+  {n:"Design de rede", i:""},
+  {n:"Implementação de rede", i:""},
+  {n:"Gerenciamento e operação de rede", i:""},
+  {n:"Segurança, conformidade e governança de rede", i:""},
+  {n:"Preparação de dados para ML", i:""},
+  {n:"Desenvolvimento de modelos de ML", i:""},
+  {n:"Implantação e orquestração de workflows de ML", i:""},
+  {n:"Monitoramento, manutenção e segurança de soluções de ML", i:""},
+  {n:"Fundamentos e letramento em IA", i:""},
+  {n:"Estratégia de IA e geração de valor", i:""},
+  {n:"Governança e liderança em IA responsável", i:""},
+  {n:"Prontidão do negócio e transformação com IA", i:""}
+];
+THEMES.forEach(t=>{ t.i=""; });
+const OLD_T = THEMES.push({n:"Simulado anterior", i:""}) - 1;
+const CERTS = {
+  clf:{key:"clf", code:"CLF-C02", name:"Cloud Practitioner", full:"AWS Certified Cloud Practitioner", level:"Fundamentos", q:65, min:90, pass:700, fill:["saa"]},
+  saa:{key:"saa", code:"SAA-C03", name:"Solutions Architect – Associate", full:"AWS Certified Solutions Architect – Associate", level:"Associado", q:65, min:130, pass:720, fill:["sap","clf"]},
+  sap:{key:"sap", code:"SAP-C03", name:"Solutions Architect – Professional", full:"AWS Certified Solutions Architect – Professional", level:"Profissional", q:75, min:180, pass:750, fill:["saa","clf"]},
+  dea:{key:"dea", code:"DEA-C01", name:"Data Engineer – Associate", full:"AWS Certified Data Engineer – Associate", level:"Associado", q:65, min:130, pass:720, fill:["saa"]},
+  aif:{key:"aif", code:"AIF-C01", name:"AI Practitioner", full:"AWS Certified AI Practitioner", level:"Fundamentos", q:65, min:90, pass:700, fill:["clf"]},
+  dva:{key:"dva", code:"DVA-C03", name:"Developer – Associate", full:"AWS Certified Developer – Associate", level:"Associado", q:65, min:130, pass:720, fill:["saa"]},
+  aip:{key:"aip", code:"AIP-C01", name:"Generative AI Developer – Professional", full:"AWS Certified Generative AI Developer – Professional", level:"Profissional", q:75, min:180, pass:750, fill:["dva","aif"]},
+  cop:{key:"cop", code:"SOA-C03", name:"CloudOps Engineer – Associate", full:"AWS Certified CloudOps Engineer – Associate", level:"Associado", q:65, min:130, pass:720, fill:["saa","dva"]},
+  dop:{key:"dop", code:"DOP-C02", name:"DevOps Engineer – Professional", full:"AWS Certified DevOps Engineer – Professional", level:"Profissional", q:75, min:180, pass:750, fill:["dva","cop"]},
+  mla:{key:"mla", code:"MLA-C02", name:"Machine Learning Engineer – Associate", full:"AWS Certified Machine Learning Engineer – Associate", level:"Associado", q:65, min:130, pass:720, fill:["aif","dea"]},
+  scs:{key:"scs", code:"SCS-C03", name:"Security – Specialty", full:"AWS Certified Security – Specialty", level:"Especialidade", q:65, min:170, pass:750, fill:["dop","cop","sap"]},
+  ans:{key:"ans", code:"ANS-C01", name:"Advanced Networking – Specialty", full:"AWS Certified Advanced Networking – Specialty", level:"Especialidade", q:65, min:170, pass:750, fill:["sap","saa"], note:"A AWS vai aposentar esta prova: o último dia para fazê-la é 31 de dezembro de 2026."},
+  aib:{key:"aib", code:"AIB-C01", name:"AI Business Strategist", full:"AWS Certified AI Business Strategist", level:"Business", q:85, min:170, pass:700, fill:["aif","clf"], note:"Prova nova, em fase beta. O formato usado aqui (85 questões em 170 minutos) é o da versão beta."}
+};
+const LVNAME = {clf:"Cloud Practitioner", saa:"Architect Associate", sap:"Architect Professional", dea:"Data Engineer", aif:"AI Practitioner", dva:"Developer", aip:"GenAI Developer", cop:"CloudOps", dop:"DevOps", mla:"ML Engineer", scs:"Security", ans:"Networking", aib:"AI Business"};
+for(const k of ["clf","aif","saa","dva","dea","cop","mla","sap","dop","aip","scs","ans","aib"]){ const v=CERTS[k]; delete CERTS[k]; CERTS[k]=v; }
+const SERVICES = {
+  dea:"Serviços cobertos incluem S3, AWS Glue (crawlers, jobs, DataBrew, Data Quality), Kinesis Data Streams, Data Firehose, MSK, Redshift e Redshift Spectrum, Athena, Lake Formation, EMR, MWAA, Step Functions, DMS, DynamoDB e Macie.",
+  aif:"Serviços e conceitos cobertos incluem Amazon Bedrock (Knowledge Bases, Agents, Guardrails, batch inference), SageMaker (Clarify, Model Cards, batch transform), Amazon Q Business, A2I, Comprehend, Textract, Transcribe, Personalize, RAG, embeddings, prompting e fine-tuning.",
+  scs:"Serviços cobertos incluem Security Lake, GuardDuty, Detective, Security Hub, IAM (ABAC, permissions boundaries, Access Analyzer, External ID), WAF com Bot Control, Network Firewall, CloudFront, KMS (multi-Região e custom key store com CloudHSM), Private CA, SCPs, Audit Manager, segurança do Bedrock e IMDSv2.",
+  ans:"Serviços cobertos incluem Direct Connect (resiliência, Direct Connect gateway, BGP communities, MACsec), Site-to-Site VPN com ECMP, Transit Gateway (appliance mode), PrivateLink, VPC Lattice, Gateway Load Balancer, Route 53 Resolver, DNS Firewall e Profiles, IPAM, Reachability Analyzer, Network Access Analyzer, Flow Logs, Traffic Mirroring e Firewall Manager.",
+  mla:"Serviços cobertos incluem Amazon SageMaker (Feature Store, Ground Truth, Data Wrangler, algoritmos integrados, Automatic Model Tuning, managed spot training, MLflow, Serverless e Asynchronous Inference, endpoints multimodelo, Pipelines, Model Registry, deployment guardrails, Model Monitor e Inference Recommender).",
+  aib:"Temas cobertos incluem priorização de casos de uso, business case e custo total, pilotos e métricas, escolha entre ML tradicional e IA generativa, prompts, RAG e fine-tuning, IA responsável, políticas de uso, governança, gestão de mudanças, capacitação e centro de excelência.",
+  cop:"Serviços cobertos incluem CloudWatch (agent, alarmes, metric filters, cross-account observability), Systems Manager (Patch Manager, State Manager, Session Manager), Compute Optimizer, Auto Scaling, RDS, ElastiCache, AWS Backup, Route 53, CloudFormation e CDK, EC2 Image Builder, ECS, EKS, IAM Access Analyzer, ACM, Inspector, VPC e CloudFront.",
+  dop:"Serviços cobertos incluem CodePipeline, CodeBuild, CodeDeploy, CodeArtifact, CloudFormation (custom resources, Guard, Hooks), Service Catalog, Systems Manager, Route 53 ARC, Auto Scaling warm pools, RDS Proxy, Fault Injection Service, CloudWatch (alarmes compostos, anomaly detection, Application Signals, Synthetics), EventBridge, AWS Health, AppConfig, GuardDuty, Inspector e Secrets Manager.",
+  aip:"Serviços cobertos incluem Amazon Bedrock (Knowledge Bases com chunking, busca híbrida, reranking e filtros de metadados; Agents; Guardrails; Converse API; Prompt Management; prompt caching; intelligent prompt routing; cross-region inference; avaliações; Data Automation), Bedrock AgentCore, OpenSearch Serverless, MemoryDB, API Gateway, Lambda, PrivateLink, KMS e CloudWatch.",
+  dva:"Serviços cobertos incluem Lambda (aliases, destinos, SnapStart), API Gateway, DynamoDB, SQS, S3, Cognito, KMS, Secrets Manager e Parameter Store, SAM, CodeDeploy, CodePipeline, Elastic Beanstalk, ECR, X-Ray, CloudWatch e segurança de IA com Bedrock Guardrails."
+};
+
+/* ============================== Estado ============================== */
+const S = {
+  user:null, uid:null, me:null, db:null, sample:null, ready:false, catalog:null, apiError:"",
+  view:"inicio", exam:null, history:[], ranking:[], rankCert:"clf",
+  pendingCert:null, setupTab:"estudo", historyLoaded:false, rankLoaded:false, dbNote:"", canWrite:true, seen:{}
+};
+const $app = document.getElementById("app");
+const esc = s => String(s ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const L = i => String.fromCharCode(65+i);
+const fmtTime = s => { s=Math.max(0,Math.floor(s)); const h=Math.floor(s/3600), m=Math.floor(s%3600/60), x=s%60; return (h?h+":":"")+String(m).padStart(h?2:1,"0")+":"+String(x).padStart(2,"0"); };
+const fmtDate = t => new Date(t).toLocaleDateString("pt-BR",{day:"2-digit",month:"short",year:"numeric"});
+const fmtDateTime = t => new Date(t).toLocaleString("pt-BR",{day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"});
+const shuffle = a => { a=[...a]; for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]];} return a; };
+const sameSet = (a,b) => a.length===b.length && [...a].sort().join()===[...b].sort().join();
+const lsGet = (k,d) => { try{ const v=localStorage.getItem(k); return v?JSON.parse(v):d; }catch(e){ return d; } };
+const lsSet = (k,v) => { try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} };
+
+/* ============================== Tema claro/escuro ============================== */
+function applyTheme(t){ if(t) document.documentElement.setAttribute("data-theme",t); else document.documentElement.removeAttribute("data-theme"); }
+applyTheme(lsGet("np-theme","light"));
+const isDark = () => (document.documentElement.getAttribute("data-theme") || (matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"))==="dark";
+function toggleTheme(){ const n=isDark()?"light":"dark"; applyTheme(n); lsSet("np-theme",n); render(); }
+
+/* ============================== API ============================== */
+// Todas as chamadas vão para o mesmo domínio (CloudFront roteia /api/* para o API Gateway).
+async function api(path, body){
+  const res = await fetch(path, body===undefined
+    ? {headers:{accept:"application/json"}}
+    : {method:"POST", headers:{"content-type":"application/json"}, body:JSON.stringify(body)});
+  const data = await res.json().catch(()=>({}));
+  if(!res.ok) throw new Error(data.error || `Erro ${res.status}`);
+  return data;
+}
+
+async function boot(){
+  S.seen = lsGet("np-seen",{});
+  S.history = lsGet("np-attempts",[]);
+  S.historyLoaded = true;
+  render();
+  try{ S.catalog = await api("/api/catalog"); }
+  catch(e){ S.apiError = "Não foi possível carregar as questões. Se estiver rodando localmente, use npm run dev."; }
+  S.ready = true; render();
+  loadRanking();
+}
+// Login com Cognito entra na próxima etapa; até lá o histórico fica no navegador.
+const online = () => false;
+
+async function loadRanking(){
+  S.rankLoaded = false; render();
+  try{ S.ranking = (await api(`/api/ranking/${S.rankCert}`)).ranking || []; }
+  catch(e){ S.ranking = []; }
+  S.rankLoaded = true; render();
+}
+
+/* ============================== Roteamento ============================== */
+const VIEWS = ["inicio","simulados","historico","ranking"];
+function route(){
+  if(S.exam) return;
+  const h = location.hash.replace("#","");
+  S.view = VIEWS.includes(h)?h:"inicio";
+  if(S.view!=="simulados") S.pendingCert=null;
+  render();
+}
+addEventListener("hashchange", route);
+function go(view){ if(location.hash!=="#"+view) location.hash=view; else { S.view=view; render(); } scrollTo(0,0); }
+
+/* ============================== Layout ============================== */
+function render(){
+  if(S.exam){
+    renderExam();
+    const d=S.exam?.dialog;
+    if(d){
+      $app.insertAdjacentHTML("beforeend", `<div class="modal-bg"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="dlg-t"><p id="dlg-t">${esc(d.text)}</p>${d.input?`<textarea id="dlg-in" rows="4" placeholder="Ex.: a alternativa correta parece errada porque..." style="width:100%;margin:0 0 16px;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit"></textarea>`:""}<div class="row" style="justify-content:flex-end"><button class="btn" data-act="dlg-cancel">Cancelar</button><button class="btn primary" data-act="dlg-ok" id="dlg-ok">${esc(d.ok)}</button></div></div></div>`);
+      document.getElementById("dlg-ok")?.focus();
+    }
+    return;
+  }
+  const nav = [["inicio","Início"],["simulados","Simulados"],["historico","Histórico"],["ranking","Ranking"]];
+  const navHtml = nav.map(([k,t])=>`<a href="#${k}" ${S.view===k?'aria-current="page"':''}>${t}</a>`).join("");
+  let body="";
+  if(S.view==="inicio") body=viewHome();
+  else if(S.view==="simulados") body = S.pendingCert ? viewSetup(S.pendingCert) : viewCerts();
+  else if(S.view==="historico") body=viewHistory();
+  else if(S.view==="ranking") body=viewRanking();
+  const avatar = S.me?.avatarUrl;
+  const whoHtml = S.uid
+    ? `<div class="who">${avatar?`<img src="${esc(avatar)}" alt="">`:""}<div><b>Você</b><small>Conectado</small></div></div>`
+    : `<div class="who"><div><b>Visitante</b><small>${S.ready?"Progresso salvo neste navegador":"Carregando…"}</small></div></div>`;
+  $app.innerHTML = `
+  <div class="shell">
+    <aside class="side">
+      <div class="brand"><i class="logo" aria-hidden="true"></i>Niiimbo<span>Simulados de certificação cloud</span></div>
+      <nav class="nav" aria-label="Principal">${navHtml}</nav>
+      <div class="side-foot">
+        <button class="theme-btn" data-act="theme">${isDark()?"Usar modo claro":"Usar modo escuro"}</button>
+        ${whoHtml}
+      </div>
+    </aside>
+    <div>
+      <nav class="topbar" aria-label="Principal"><span class="brand"><i class="logo" aria-hidden="true"></i>Niiimbo</span>${navHtml}<a href="#" data-act="theme" role="button">${isDark()?"Claro":"Escuro"}</a></nav>
+      <main class="main">${S.apiError?`<div class="note warn" role="alert" style="margin-bottom:20px">${esc(S.apiError)}</div>`:""}${body}</main>
+    </div>
+  </div>`;
+}
+
+function seal(c){
+  const look = {clf:{fill:"#5B6B82",ring:"#C9D2DE",n:1}, aif:{fill:"#5B6B82",ring:"#C9D2DE",n:1}, saa:{fill:"#2563EB",ring:"#9CC3FF",n:2}, dva:{fill:"#2563EB",ring:"#9CC3FF",n:2}, dea:{fill:"#2563EB",ring:"#9CC3FF",n:2}, sap:{fill:"#0E9F95",ring:"#8FE6DC",n:3}, aip:{fill:"#0E9F95",ring:"#8FE6DC",n:3}, cop:{fill:"#2563EB",ring:"#9CC3FF",n:2}, dop:{fill:"#0E9F95",ring:"#8FE6DC",n:3}, mla:{fill:"#2563EB",ring:"#9CC3FF",n:2}, scs:{fill:"#7C3AED",ring:"#C4B5FD",n:3}, ans:{fill:"#7C3AED",ring:"#C4B5FD",n:3}, aib:{fill:"#DB2777",ring:"#F9A8D4",n:1}}[c.key];
+  const dots = Array.from({length:look.n},(_,i)=>`<circle cx="${32-(look.n-1)*4+i*8}" cy="46" r="2.4" fill="#fff"/>`).join("");
+  return `<svg class="seal" viewBox="0 0 64 64" role="img" aria-label="Selo ${esc(c.level)}">
+    <circle cx="32" cy="32" r="30" fill="${look.fill}"/>
+    <circle cx="32" cy="32" r="25" fill="none" stroke="${look.ring}" stroke-width="1.6" stroke-dasharray="2 3" stroke-linecap="round"/>
+    <path d="M23 37h18a6 6 0 0 0 .8-11.9A9 9 0 0 0 24.6 24 6.5 6.5 0 0 0 23 37z" fill="#fff"/>${dots}</svg>`;
+}
+const poolSize = key => S.catalog?.levels?.[key]?.count || 0;
+function bestFor(key){
+  const xs = S.history.filter(h=>h.cert===key && h.mode==="full");
+  return xs.length ? Math.max(...xs.map(h=>h.score)) : null;
+}
+function certGroups(){
+  return ["Fundamentos","Associado","Profissional","Especialidade","Business"].map(lv=>{
+    const list = Object.values(CERTS).filter(c=>c.level===lv);
+    return list.length ? `<div class="cert-group"><div class="cert-group-label">${lv}</div><div class="certs">${list.map(certCard).join("")}</div></div>` : "";
+  }).join("");
+}
+function certCard(c){
+  const best = bestFor(c.key);
+  const [a,b] = c.code.split("-");
+  return `<div class="cert lv-${c.level}">
+    <div class="cert-head"><div class="code">${a}<i>-</i>${b}</div>${seal(c)}</div>
+    <div><h3>${esc(c.name)}</h3><div class="muted" style="font-size:.9rem">${esc(c.full)}</div></div>
+    <div class="meta"><span class="pill">${c.level}</span><span class="pill">${poolSize(c.key)} questões no banco</span><span class="pill">Prova: ${c.q} questões · ${c.min} min</span></div>
+    <button class="btn primary" data-act="pick" data-cert="${c.key}">Começar</button>
+    <div class="best">${best!=null?`Sua melhor nota na prova: <b>${best}</b>`:"Você ainda não fez a versão prova."}</div>
+  </div>`;
+}
+
+/* ============================== Últimos 3 simulados ============================== */
+function recentBlock(){
+  const last = S.history.slice(0,2);
+  if(!S.historyLoaded) return `<p class="muted dots">Carregando seus simulados</p>`;
+  if(!last.length) return `<div class="empty">Seus 2 simulados mais recentes vão aparecer aqui, prontos para revisar.</div>`;
+  return `<div class="recent">${last.map(h=>{
+    const c = CERTS[h.cert]; const canReview = !!c && ((Array.isArray(h.items) && h.items.length) || (Array.isArray(h.wrong) && h.wrong.length));
+    return `<div class="recent-card">
+      <div class="row" style="justify-content:space-between"><b>${esc(c?.code||h.cert)}</b><span class="pill">${h.mode==="full"?"Prova":"Estudo"}</span></div>
+      <div class="recent-score"><span class="${h.passed?"tag ok":"tag bad"}">${h.passed?"Aprovado":"Reprovado"}</span> <b>${h.score}</b><span class="muted"> / 1000</span></div>
+      <div class="muted" style="font-size:.85rem">${h.correct} de ${h.total} corretas · ${fmtDateTime(h.date)}</div>
+      ${canReview?`<button class="btn" data-act="open-attempt" data-id="${esc(h.id)}">Revisar questões</button>`:""}
+    </div>`;}).join("")}</div>`;
+}
+
+/* ============================== Telas ============================== */
+function viewHome(){
+  const total = S.history.length;
+  const avg = total ? Math.round(S.history.reduce((s,h)=>s+(h.pct||0),0)/total) : null;
+  const passed = S.history.filter(h=>h.mode==="full" && h.passed).length;
+  const greet = "Olá! Aqui é a Niiimbo";
+  return `
+    <section class="hero">
+      <div class="hero-text">
+        <span class="hero-kicker">Simulados no formato da prova</span>
+        <h1>${greet}</h1>
+        <p class="lead">Vamos estudar para a sua certificação AWS? As questões seguem o formato do exame real, e eu sempre separo primeiro as que você viu menos vezes, para elas irem se alternando.</p>
+        <a class="btn primary" href="#simulados">Começar a estudar</a>
+      </div>
+      <svg class="hero-art" viewBox="0 0 240 160" aria-hidden="true">
+        <circle cx="176" cy="48" r="26" fill="var(--accent)" opacity=".18"/>
+        <path d="M52 120h120a30 30 0 0 0 4-59.7A44 44 0 0 0 92 52a34 34 0 0 0-40 68z" fill="var(--surface)" stroke="var(--accent)" stroke-opacity=".35" stroke-width="2"/>
+        <path d="M150 136h58a18 18 0 0 0 2-35.9A26 26 0 0 0 160 104a20 20 0 0 0-10 32z" fill="var(--accent)" opacity=".22"/>
+        <circle cx="98" cy="94" r="4" fill="var(--ink)"/><circle cx="126" cy="94" r="4" fill="var(--ink)"/>
+        <path d="M104 106q8 7 16 0" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="88" cy="104" r="6" fill="var(--accent)" opacity=".35"/><circle cx="136" cy="104" r="6" fill="var(--accent)" opacity=".35"/>
+      </svg>
+    </section>
+    <div class="stats">
+      <div class="stat"><b>${total}</b><span>Simulados feitos</span></div>
+      <div class="stat"><b>${avg!=null?avg+"%":"–"}</b><span>Média de acertos</span></div>
+      <div class="stat"><b>${passed}</b><span>Provas aprovadas</span></div>
+    </div>
+    <h2>Últimos 2 simulados</h2>
+    ${recentBlock()}
+    <h2 style="margin-top:36px">Escolha sua certificação</h2>
+    ${certGroups()}`;
+}
+function viewCerts(){
+  return `<h1>Simulados</h1>
+  <p class="lead">Escolha a certificação. Em cada uma você pode estudar com correção na hora ou fazer a prova cronometrada.</p>
+  ${certGroups()}`;
+}
+function mixNote(c, n){
+  const own = poolSize(c.key);
+  if(n<=own) return "";
+  const parts=[]; let left=n-own;
+  for(const lv of c.fill){ if(left<=0) break; const take=Math.min(left,poolSize(lv)); parts.push(`${take} do nível ${LVNAME[lv]}`); left-=take; }
+  return `O banco tem ${own} questões deste nível. Para completar ${n}, entram ${parts.join(" e ")}.`;
+}
+function viewSetup(key){
+  const c = CERTS[key]; const tab = S.setupTab;
+  const nStudy = S.studyN||10;
+  const n = tab==="prova" ? c.q : nStudy;
+  const note = mixNote(c, n);
+  return `<p><a href="#simulados" data-act="back" style="color:var(--muted)">Voltar aos simulados</a></p>
+  <h1>${esc(c.code)} · ${esc(c.name)}</h1>
+  <p class="lead">Nota mínima ${c.pass} de 1000.</p>${c.note?`<div class="note warn" style="margin:-16px 0 24px;max-width:720px">${esc(c.note)}</div>`:""}
+  <div class="setup">
+    <div class="panel">
+      <div class="tabs" role="tablist" aria-label="Versão do simulado">
+        <button role="tab" data-act="stab" data-t="estudo" aria-pressed="${tab==="estudo"}" aria-selected="${tab==="estudo"}">Estudo</button>
+        <button role="tab" data-act="stab" data-t="prova" aria-pressed="${tab==="prova"}" aria-selected="${tab==="prova"}">Prova</button>
+      </div>
+      ${tab==="estudo" ? `
+        <h2>Versão estudo</h2>
+        <p class="muted" style="margin-top:0">Clique em uma alternativa e veja na hora se acertou: ela fica verde quando está certa e vermelha quando está errada, com a explicação de cada alternativa. Sem cronômetro.</p>
+        <div class="choice" role="radiogroup" aria-label="Quantidade de questões">
+          <label><input type="radio" name="count" value="10" data-act="count" ${nStudy===10?"checked":""}><b>10 questões</b><small>Rodada rápida para o dia a dia.</small></label>
+          <label><input type="radio" name="count" value="20" data-act="count" ${nStudy===20?"checked":""}><b>20 questões</b><small>Mesmo tamanho do Official Practice Question Set.</small></label>
+          <label><input type="radio" name="count" value="65" data-act="count" ${nStudy===65?"checked":""}><b>65 questões</b><small>Sessão longa, no tamanho da prova.</small></label>
+        </div>` : `
+        <h2>Versão prova</h2>
+        <p class="muted" style="margin:0">${c.q} questões em ${c.min} minutos, com cronômetro e botão de pausa ao lado do tempo. Você pode marcar questões para revisão, e a correção só aparece no final, como na prova real.</p>`}
+      ${note?`<div class="note" style="margin-top:14px">${esc(note)}</div>`:""}
+    </div>
+    <div class="panel">
+      <h2>O que vai ser abordado?</h2>
+      <ul class="themes">${THEMES.map((t,i)=>[t,S.catalog?.levels?.[key]?.themes?.[i]||0]).filter(x=>x[1]>0).map(([t,n])=>`<li><span aria-hidden="true">${t.i}</span> ${esc(t.n)} <span class="muted">(${n})</span></li>`).join("")}</ul>
+      <p class="muted" style="font-size:.85rem;margin:10px 0 0">Entre parênteses, quantas questões deste nível o banco tem em cada tema. ${SERVICES[key]||"Serviços cobertos incluem EC2, VPC, Route 53, S3, DynamoDB, RDS e Aurora, IAM, KMS, Lambda, API Gateway, SQS, SNS, ECS e Fargate."}</p>
+    </div>
+    <div class="row"><button class="btn primary" data-act="start" data-cert="${key}" ${S.loadingExam||!poolSize(key)?"disabled":""}>${S.loadingExam?"Carregando questões…":tab==="prova"?"Iniciar prova":"Começar a estudar"}</button></div>
+  </div>`;
+}
+function viewHistory(){
+  if(!S.historyLoaded) return `<h1>Histórico</h1><p class="muted dots">Carregando</p>`;
+  const local = !online() ? `<div class="note" style="margin-bottom:16px">Você está como visitante, então o histórico fica salvo só neste navegador.</div>` : "";
+  if(!S.history.length) return `<h1>Histórico</h1>${local}${S.dbNote?`<div class="note warn">${esc(S.dbNote)}</div>`:""}<div class="empty">Nenhum simulado ainda. <a href="#simulados">Faça o primeiro</a>.</div>`;
+  const rows = S.history.slice(0,5).map((h,idx)=>`<tr>
+    <td>${fmtDateTime(h.date)}</td><td>${esc(CERTS[h.cert]?.code||h.cert)}</td>
+    <td>${h.mode==="full"?"Prova":"Estudo"}</td>
+    <td class="num">${h.score}</td><td>${h.correct}/${h.total}</td>
+    <td>${h.passed?'<span class="tag ok">Aprovado</span>':'<span class="tag bad">Reprovado</span>'}</td>
+    <td>${(h.weak||[]).map(esc).join(", ")||"–"}</td>
+    <td>${idx<3 && CERTS[h.cert] && ((Array.isArray(h.items)&&h.items.length)||(Array.isArray(h.wrong)&&h.wrong.length))?`<button class="btn ghost" data-act="open-attempt" data-id="${esc(h.id)}" style="padding:4px 8px">Revisar</button>`:""}</td></tr>`).join("");
+  return `<h1>Histórico</h1><p class="lead">Seus 5 últimos simulados, do mais recente para o mais antigo. Os 3 mais recentes podem ser revisados questão por questão.</p>${local}
+  <div class="panel table-wrap"><table><thead><tr><th>Data</th><th>Prova</th><th>Versão</th><th>Nota</th><th>Acertos</th><th>Resultado</th><th>Temas a melhorar</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>`;
+}
+function viewRanking(){
+  const tabs = Object.values(CERTS).map(c=>`<button data-act="rank" data-cert="${c.key}" aria-pressed="${S.rankCert===c.key}">${c.code}</button>`).join("");
+  let content;
+  if(!S.rankLoaded) content = `<p class="muted dots">Carregando</p>`;
+  else if(!S.ranking.length) content = `<div class="empty">Ninguém concluiu a versão prova da ${CERTS[S.rankCert].code} ainda.</div>`;
+  else content = `<div class="panel table-wrap"><table><thead><tr><th>Posição</th><th>Candidato</th><th>Melhor nota</th><th>Data</th></tr></thead><tbody>${
+    S.ranking.map((r,i)=>`<tr><td>${i+1}º</td><td>${esc(r.name||"Candidato")}</td><td class="num">${r.score}</td><td>${r.at?fmtDate(r.at):"–"}</td></tr>`).join("")
+  }</tbody></table></div>`;
+  return `<h1>Ranking</h1><p class="lead">Melhor nota de cada candidato na versão prova. Para aparecer no ranking será preciso entrar com sua conta (em breve).</p><div class="tabs">${tabs}</div>${content}`;
+}
+
+/* ============================== Seleção de questões ============================== */
+// O sorteio acontece no servidor: o navegador recebe só as questões do simulado.
+async function fetchExam(c, n){
+  const {questions} = await api("/api/exams", {levels:[c.key, ...c.fill], n, seen:S.seen});
+  return questions;
+}
+function prepQuestion(q, perm){
+  const p = perm || shuffle(q.o.map((_,i)=>i));
+  return { id:q.id, lv:q.lv, t:q.t, type:q.k==="m"?"multi":"single", stem:q.s, perm:p,
+    options:p.map(i=>q.o[i]), whyWrong:p.map(i=>q.w[i]||""),
+    correct:p.map((orig,ni)=>q.c.includes(orig)?ni:-1).filter(i=>i>=0), explanation:q.e };
+}
+
+/* ============================== Prova ============================== */
+async function startExam(key, mode){
+  const c = CERTS[key];
+  const full = mode==="full";
+  const n = full ? c.q : (S.studyN||10);
+  if(S.loadingExam) return;
+  S.loadingExam = true; render();
+  let qs;
+  try{ qs = (await fetchExam(c, n)).map(q=>prepQuestion(q)); }
+  catch(e){ S.loadingExam=false; S.apiError = "Não foi possível carregar o simulado: "+e.message; render(); return; }
+  S.loadingExam = false; S.apiError = "";
+  if(!qs.length){ S.apiError = "Não há questões disponíveis para esta prova."; render(); return; }
+  S.exam = {
+    cert:key, c, mode: full?"full":"study", practice:!full, total:qs.length,
+    questions:qs, answers:{}, flags:new Set(), confirmed:{}, idx:0,
+    started:Date.now(), deadline: full?Date.now()+c.min*60000:null,
+    paused:false, pausedAt:0, pausedTotal:0, finished:false, screen:"q"
+  };
+  if(full) S.exam.timer = setInterval(tick, 1000);
+  render(); scrollTo(0,0);
+}
+function tick(){
+  const ex=S.exam; if(!ex||ex.finished||ex.paused) return;
+  const left = (ex.deadline-Date.now())/1000;
+  const el = document.getElementById("timer");
+  if(el){ el.textContent = fmtTime(left); el.classList.toggle("low", left<600); }
+  if(left<=0) finishExam();
+}
+const curQ = () => S.exam.questions[S.exam.idx];
+
+function renderExam(){
+  const ex=S.exam;
+  if(ex.finished){ renderResults(); return; }
+  if(ex.screen==="review"){ renderReview(); return; }
+  ex.conf = ex.conf || {};
+  const q = curQ();
+  const answered = ex.questions.filter((_,i)=>ex.answers[i]?.length).length;
+  const sel = ex.answers[ex.idx]||[];
+  const locked = ex.practice && ex.confirmed[ex.idx];
+  const multi = q.type==="multi";
+  const need = multi?2:1;
+  const opts = q.options.map((o,i)=>{
+    let cls="aopt"+(multi?" multi":"")+(locked?" locked":"");
+    if(locked){ if(q.correct.includes(i)) cls+=" right"; else if(sel.includes(i)) cls+=" wrong"; }
+    return `<li><label class="${cls}"><input type="${multi?"checkbox":"radio"}" name="opt" value="${i}" ${sel.includes(i)?"checked":""} ${locked?"disabled":""}><span class="rc" aria-hidden="true"></span><span class="atext">${L(i)}. ${esc(o)}</span></label></li>`;
+  }).join("");
+  let fb="", verdict="";
+  if(locked){
+    const ok = sameSet(sel,q.correct);
+    verdict = `<div class="verdict-bar ${ok?"ok":"bad"}" role="status">${ok?"✓ Você acertou!":"✗ Você errou. A resposta certa está em verde."}</div>`;
+    const cl = q.correct.map(L).join(" e "), plural = q.correct.length>1;
+    const wrongs = q.options.map((o,j)=>j).filter(j=>!q.correct.includes(j));
+    fb = `<div class="feedback ${ok?"ok":"bad"}">
+      <h3>${ok?"Resposta correta":`Resposta incorreta: você marcou ${sel.map(L).join(" e ")}`}</h3>
+      <h4 class="fb-h">Por que ${plural?"as alternativas":"a alternativa"} ${cl} ${plural?"estão corretas":"está correta"}</h4>
+      <div class="fb-list"><div class="fb-item"><b class="good">${cl}</b><span>${esc(q.explanation)}</span></div></div>
+      <h4 class="fb-h">Por que as outras estão erradas</h4>
+      <div class="fb-list">${wrongs.map(j=>`<div class="fb-item${sel.includes(j)?" picked":""}"><b>${L(j)}</b><span>${esc(q.whyWrong[j])}${sel.includes(j)?' <em>(sua resposta)</em>':""}</span></div>`).join("")}</div>
+    </div>`;
+  }
+  const stem = q.stem.split(/\n\s*\n/).map(p=>`<p>${esc(p)}</p>`).join("");
+  const confOpts = [["c","Confiante","Esta resposta foi selecionada com total certeza."],["p","Palpite fundamentado","Esta resposta foi escolhida com confiança parcial."],["n","Não tenho certeza","Essa resposta é um palpite com baixo grau de confiança."]]
+    .map(([v,t,d])=>`<label class="conf"><input type="radio" name="conf" value="${v}" ${ex.conf[ex.idx]===v?"checked":""}><span class="rc" aria-hidden="true"></span><span><b>${t}</b><small>${d}</small></span></label>`).join("");
+  const navBtns = ex.questions.map((_,i)=>{
+    let cls="";
+    if(ex.practice && ex.confirmed[i]) cls = sameSet(ex.answers[i]||[],ex.questions[i].correct)?"gr":"gw";
+    else if(ex.answers[i]?.length) cls="ans";
+    if(i===ex.idx) cls+=" cur";
+    if(ex.flags.has(i)) cls+=" flg";
+    return `<button class="${cls}" data-act="go" data-i="${i}" aria-label="Questão ${i+1}">${i+1}</button>`;
+  }).join("");
+  const last = ex.idx===ex.total-1;
+  const ready = ex.practice ? !!ex.confirmed[ex.idx] : sel.length===need;
+  const nextBtn = !last
+    ? `<button class="pillbtn solid" data-act="next" ${ready?"":"disabled"}>Próxima pergunta</button>`
+    : (ex.practice ? `<button class="pillbtn solid" data-act="finish" ${ready?"":"disabled"}>Ver resultado</button>` : `<button class="pillbtn solid" data-act="review" ${ready?"":"disabled"}>Revisar respostas</button>`);
+  const hint = ex.practice && !ex.confirmed[ex.idx] ? `<p class="qhint">${need===2?`Escolha duas alternativas${sel.length?" (falta "+(2-sel.length)+")":""}.`:"Clique na alternativa que você acha correta."}</p>` : "";
+  const stage = ex.paused
+    ? `<section class="qcard"><div class="wait"><h2>Prova pausada</h2><p>O cronômetro está parado e as questões ficam ocultas até você continuar.</p><button class="pillbtn solid" data-act="pause">Continuar prova</button></div></section>`
+    : `<section class="qcard">
+        <div class="qcard-head"><span class="qnum">Questão ${ex.idx+1} de ${ex.total}</span><button class="report" data-act="report"><span aria-hidden="true">⚠</span> Reportar um problema</button></div>
+        <div class="qtags"><span>${esc(THEMES[q.t].n)}</span>${q.lv!==ex.cert?`<span>Nível ${LVNAME[q.lv]}</span>`:""}</div>
+        <div class="qstem">${stem}</div>
+        ${verdict}${hint}
+        <ul class="aopts" role="${multi?"group":"radiogroup"}" aria-label="Alternativas">${opts}</ul>
+        ${fb}
+      </section>
+      <section class="confcard">
+        <h3>Nível de confiança - <em>opcional</em></h3>
+        <p>Quanta confiança você tem na sua resposta? Sua escolha não afetará sua pontuação.</p>
+        <div class="confopts" role="radiogroup" aria-label="Nível de confiança">${confOpts}</div>
+      </section>
+      <div class="qnav-btns">
+        <button class="pillbtn" data-act="prev" ${ex.idx===0?"disabled":""}><span aria-hidden="true">‹</span> Pergunta anterior</button>
+        <span style="flex:1"></span>
+        <button class="pillbtn ${ex.flags.has(ex.idx)?"flagged":""}" data-act="flag" aria-pressed="${ex.flags.has(ex.idx)}">${ex.flags.has(ex.idx)?"Marcada para mais tarde":"Marcar para mais tarde"}</button>
+        ${nextBtn}
+      </div>
+      <div class="grid-nav" aria-label="Navegação entre questões">${navBtns}</div>`;
+  $app.innerHTML = `
+  <div class="exam aws">
+    <header class="exam-top dark">
+      <span class="code">${esc(ex.c.code)}</span>
+      <span class="mode-pill">${ex.practice?"Estudo":"Prova"}</span>
+      <span class="count">${answered} de ${ex.total} respondidas</span>
+      ${ex.deadline?`<span class="timer" id="timer">${fmtTime((ex.deadline-(ex.paused?ex.pausedAt:Date.now()))/1000)}</span><button class="btn" data-act="pause" aria-pressed="${ex.paused}">${ex.paused?"Continuar":"Pausar"}</button>`:`<span style="margin-left:auto"></span>`}
+      ${ex.practice?`<button class="btn orange" data-act="finish">Ver resultado</button>`:`<button class="btn" data-act="review" ${ex.paused?"disabled":""}>Revisão</button><button class="btn orange" data-act="finish">Finalizar prova</button>`}
+      <button class="btn ghost" data-act="quit">Sair</button>
+    </header>
+    <div class="exam-stage">${stage}</div>
+  </div>`;
+}
+
+function renderReview(){
+  const ex=S.exam;
+  const filter = ex.reviewFilter||"all";
+  const items = ex.questions.map((q,i)=>({q,i})).filter(({i})=> filter==="flag"?ex.flags.has(i) : filter==="open"?!(ex.answers[i]?.length) : true);
+  const unanswered = ex.questions.filter((_,i)=>!(ex.answers[i]?.length)).length;
+  $app.innerHTML = `
+  <div class="exam">
+    <header class="exam-top"><span class="code">${esc(ex.c.code)}</span><span class="count">Tela de revisão</span>
+      <span class="timer" id="timer">${fmtTime((ex.deadline-Date.now())/1000)}</span><button class="btn primary" data-act="finish">Finalizar prova</button><button class="btn ghost" data-act="quit">Sair</button></header>
+    <div class="exam-body">
+      <h2>Revise antes de enviar</h2>
+      <p class="muted">${unanswered>0?`${unanswered} questões sem resposta contam como erro.`:"Todas as questões foram respondidas."} ${ex.flags.size} marcadas para revisão.</p>
+      <div class="tabs">
+        <button data-act="rfilter" data-f="all" aria-pressed="${filter==="all"}">Todas</button>
+        <button data-act="rfilter" data-f="flag" aria-pressed="${filter==="flag"}">Marcadas (${ex.flags.size})</button>
+        <button data-act="rfilter" data-f="open" aria-pressed="${filter==="open"}">Sem resposta (${unanswered})</button>
+      </div>
+      <ul class="review-list">${items.map(({q,i})=>`<li><button data-act="go" data-i="${i}"><b>${i+1}</b><span class="snip">${esc(q.stem.replace(/\s+/g," "))}</span><span class="st" style="color:${ex.flags.has(i)?"var(--flag)":ex.answers[i]?.length?"var(--ok)":"var(--muted)"}">${ex.flags.has(i)?"Marcada":ex.answers[i]?.length?"Respondida":"Em branco"}</span></button></li>`).join("")||`<li class="muted">Nada aqui.</li>`}</ul>
+      <div class="row"><button class="btn" data-act="back-q">Voltar às questões</button><button class="btn primary" data-act="finish">Enviar prova</button></div>
+    </div>
+  </div>`;
+}
+
+function computeResult(ex, idxs, elapsed){
+  const per = THEMES.map(()=>({ok:0,n:0}));
+  let ok=0;
+  const results = idxs.map(i=>{
+    const q=ex.questions[i], right=sameSet(ex.answers[i]||[],q.correct);
+    per[q.t].n++; if(right){ per[q.t].ok++; ok++; }
+    return {i,right};
+  });
+  const n = idxs.length || 1;
+  const score = Math.round(100 + 900*ok/n);
+  return {ok, n:idxs.length, pct:Math.round(ok/n*100), score, passed:score>=ex.c.pass, per, results, elapsed};
+}
+
+function finishExam(){
+  const ex=S.exam; if(!ex || ex.finished) return;
+  if(ex.timer) clearInterval(ex.timer);
+  ex.finished=true;
+  const idxs = ex.practice ? ex.questions.map((_,i)=>i).filter(i=>ex.confirmed[i]) : ex.questions.map((_,i)=>i);
+  const pausedNow = ex.paused ? Date.now()-ex.pausedAt : 0;
+  ex.result = computeResult(ex, idxs, Math.round((Date.now()-ex.started-ex.pausedTotal-pausedNow)/1000));
+  ex.scoredIdx = idxs;
+  // rodízio: conta quantas vezes cada questão já apareceu para este usuário
+  idxs.forEach(i=>{ const id=ex.questions[i].id; S.seen[id]=(S.seen[id]||0)+1; });
+  lsSet("np-seen", S.seen);
+  render();
+  if(ex.result.n) saveAttempt(ex);
+}
+
+// Por enquanto o histórico fica no navegador. Com o login (Cognito), a tentativa
+// será enviada para POST /api/attempts, que recalcula a nota no servidor.
+async function saveAttempt(ex){
+  const r = ex.result;
+  const weak = THEMES.filter((t,i)=>r.per[i].n && r.per[i].ok/r.per[i].n<0.7).map(t=>t.n);
+  const doc = {kind:"attempt", cert:ex.cert, mode:ex.mode, date:Date.now(), score:r.score, pct:r.pct, correct:r.ok, total:r.n,
+    passed:r.passed, weak, elapsed:r.elapsed,
+    items: ex.scoredIdx.map(i=>({id:ex.questions[i].id, p:ex.questions[i].perm, a:ex.answers[i]||[], f:(ex.conf||{})[i]||""}))};
+  const id = "a"+doc.date;
+  const list = [{id,...doc}, ...lsGet("np-attempts",[])].slice(0,30);
+  lsSet("np-attempts", list); S.history = list; ex.saved=true;
+  if(S.exam===ex) render();
+}
+
+async function saveReport(qid, text){
+  const rec={kind:"report", qid, text:String(text).slice(0,2000), cert:S.exam?.cert, date:Date.now()};
+  lsSet("np-reports", [rec, ...lsGet("np-reports",[])].slice(0,100));
+}
+async function openAttempt(id){
+  const h = S.history.find(x=>x.id===id); if(!h) return;
+  const c = CERTS[h.cert]; if(!c) return;
+  let qs=[], ans=[];
+  const hasItems = Array.isArray(h.items) && h.items.length;
+  if(hasItems){
+    let BYID = {};
+    try{ BYID = Object.fromEntries((await api("/api/questions/batch", {ids:h.items.map(it=>it.id)})).questions.map(q=>[q.id,q])); }
+    catch(e){ S.apiError = "Não foi possível carregar a revisão: "+e.message; render(); return; }
+    const items = h.items.filter(it=>BYID[it.id]);
+    qs = items.map(it=>prepQuestion(BYID[it.id], it.p)); ans = items.map(it=>it.a); var confs = items.map(it=>it.f||"");
+  } else if(Array.isArray(h.wrong)){
+    qs = h.wrong.map((w,i)=>({ id:"old"+i, lv:h.cert, t:OLD_T, type:(w.correct||[]).length>1?"multi":"single", stem:w.stem||"", options:w.options||[],
+      whyWrong:(w.options||[]).map(()=>""), correct:w.correct||[],
+      explanation:"Esta questão é de um simulado feito antes do banco atual de questões, então só a resposta certa ficou salva, sem a explicação." }));
+    ans = h.wrong.map(w=>w.answer||[]);
+  }
+  if(!qs.length) return;
+  const ex = { cert:h.cert, c, mode:h.mode, practice:h.mode!=="full", past:true, date:h.date, oldFormat:!hasItems,
+    questions: qs, answers:{}, flags:new Set(), confirmed:{}, finished:true };
+  ans.forEach((a,i)=>{ ex.answers[i]=a; });
+  ex.conf = {}; (typeof confs!=="undefined"?confs:[]).forEach((f,i)=>{ if(f) ex.conf[i]=f; });
+  ex.result = computeResult(ex, ex.questions.map((_,i)=>i), h.elapsed||0);
+  if(ex.oldFormat) Object.assign(ex.result, {score:h.score, ok:h.correct, n:h.total, pct:h.pct, passed:h.passed});
+  S.exam = ex; render(); scrollTo(0,0);
+}
+
+function confPanel(ex){
+  const r=ex.result, conf=ex.conf||{};
+  const rows=[["c","Confiante"],["p","Palpite fundamentado"],["n","Não tenho certeza"]].map(([v,t])=>{
+    const xs=r.results.filter(x=>conf[x.i]===v); if(!xs.length) return "";
+    const ok=xs.filter(x=>x.right).length, pct=Math.round(ok/xs.length*100);
+    return `<li><span>${t}</span><span class="muted">${ok} de ${xs.length} corretas (${pct}%)</span><span class="bar"><i style="width:${pct}%;background:var(--accent)"></i></span></li>`;
+  }).join("");
+  if(!rows) return "";
+  return `<div class="panel"><h2>Acertos por nível de confiança</h2><p class="muted" style="margin-top:0">Respostas marcadas como confiantes e erradas mostram assuntos em que você acha que sabe, mas precisa revisar.</p><ul class="dom-table">${rows}</ul></div>`;
+}
+function renderResults(){
+  const ex=S.exam, r=ex.result;
+  const themes = THEMES.map((t,i)=>{
+    const p=r.per[i]; if(!p.n) return "";
+    const v=Math.round(p.ok/p.n*100), good=v>=70;
+    return `<li><span>${t.i} ${esc(t.n)}</span><span class="tag ${good?"ok":"bad"}">${good?"Atende às competências":"Precisa melhorar"}</span><span class="bar"><i style="width:${v}%;background:${good?"var(--ok)":"var(--bad)"}"></i></span><span class="muted" style="font-size:.85rem">${p.ok} de ${p.n} corretas</span></li>`;
+  }).join("");
+  const reviews = r.results.map(({i,right})=>{
+    const q=ex.questions[i], a=ex.answers[i]||[];
+    return `<details class="qrev"><summary><span class="mark ${right?"ok":"bad"}" aria-label="${right?"Correta":"Incorreta"}">${right?"✓":"✗"}</span><span><b>Questão ${i+1}</b> · <span class="muted">${THEMES[q.t].i} ${esc(THEMES[q.t].n)}</span><br><span class="muted" style="font-size:.9rem">${esc(q.stem.replace(/\s+/g," ").slice(0,140))}…</span></span></summary>
+      <div class="inner"><p class="stem" style="font-size:1rem">${esc(q.stem)}</p>
+      <ul class="opts">${q.options.map((o,j)=>`<li><div class="opt locked ${q.correct.includes(j)?"right":a.includes(j)?"wrong":""}"><span class="letter">${L(j)}</span><span>${esc(o)}${q.whyWrong[j]?`<span class="why">${esc(q.whyWrong[j])}</span>`:""}</span></div></li>`).join("")}</ul>
+      <div class="feedback"><p style="margin:0">${a.length?`Sua resposta: <b>${a.map(L).join(", ")}</b> · `:"Em branco · "}Gabarito: <b>${q.correct.map(L).join(", ")}</b></p><p style="margin:8px 0 0">${esc(q.explanation)}</p></div></div></details>`;
+  }).join("");
+  const savedNote = ex.past ? `Simulado de ${fmtDateTime(ex.date)}.` : ex.saved ? (online()?"Resultado salvo no seu histórico.":"Resultado salvo neste navegador.") : ex.saveError ? "Não foi possível salvar este resultado." : "Salvando…";
+  $app.innerHTML = `
+  <div class="exam"><div class="exam-body stack" style="max-width:900px">
+    <div>
+      <p class="muted" style="margin:0 0 6px">${esc(ex.c.full)} · ${ex.practice?"Estudo":"Prova"} · ${fmtTime(r.elapsed)}</p>
+      ${r.n ? `<div class="result-head">
+        <div class="score">${r.score}<small> / 1000</small></div>
+        <div><span class="verdict ${r.passed?"pass":"fail"}">${r.passed?"Aprovado":"Reprovado"}</span><p style="margin:0">${r.ok} de ${r.n} questões corretas (${r.pct}%). A nota mínima é ${ex.c.pass}.</p><p class="muted" style="margin:4px 0 0;font-size:.85rem">A nota da AWS é escalonada; aqui ela é uma estimativa proporcional aos acertos. ${esc(savedNote)}</p></div>
+      </div>` : `<h1>Nenhuma questão respondida</h1>`}
+    </div>
+    ${r.n && !ex.oldFormat?`<div class="panel"><h2>Desempenho por tema</h2><ul class="dom-table">${themes}</ul></div>`:""}
+    ${confPanel(ex)}
+    <div class="row"><button class="btn primary" data-act="again">Fazer outro simulado</button><button class="btn" data-act="exit">Voltar ao início</button></div>
+    ${r.n?`<div><h2>${ex.oldFormat?"Questões que você errou":"Correção comentada"}</h2>${reviews}</div>`:""}
+  </div></div>`;
+}
+
+/* ============================== Eventos ============================== */
+document.addEventListener("click", e=>{
+  const t = e.target.closest("[data-act]"); if(!t) return;
+  const act=t.dataset.act, ex=S.exam;
+  switch(act){
+    case "theme": e.preventDefault(); toggleTheme(); break;
+    case "pick": S.pendingCert=t.dataset.cert; if(location.hash!=="#simulados") location.hash="simulados"; else { S.view="simulados"; render(); } scrollTo(0,0); break;
+    case "back": e.preventDefault(); S.pendingCert=null; render(); break;
+    case "stab": S.setupTab=t.dataset.t; render(); break;
+    case "start": startExam(t.dataset.cert, S.setupTab==="prova"?"full":"study"); break;
+    case "next": if(ex.idx<ex.total-1){ ex.idx++; render(); scrollTo(0,0); } break;
+    case "prev": if(ex.idx>0){ ex.idx--; render(); scrollTo(0,0); } break;
+    case "go": ex.idx=+t.dataset.i; ex.screen="q"; render(); scrollTo(0,0); break;
+    case "flag": ex.flags.has(ex.idx)?ex.flags.delete(ex.idx):ex.flags.add(ex.idx); render(); break;
+    case "review": ex.screen="review"; render(); scrollTo(0,0); break;
+    case "back-q": ex.screen="q"; render(); break;
+    case "rfilter": ex.reviewFilter=t.dataset.f; render(); break;
+    case "pause":
+      if(!ex||!ex.deadline) break;
+      if(ex.paused){ const d=Date.now()-ex.pausedAt; ex.pausedTotal+=d; ex.deadline+=d; ex.paused=false; }
+      else { ex.paused=true; ex.pausedAt=Date.now(); }
+      render(); scrollTo(0,0); break;
+    case "finish": {
+      const blank = ex.questions.filter((_,i)=>!(ex.answers[i]?.length)).length;
+      if(!ex.practice){ ex.dialog={text: blank?`Há ${blank} questões sem resposta, que contam como erro. Finalizar a prova mesmo assim?`:"Finalizar a prova e ver o resultado?", ok:"Finalizar prova", act:"finish"}; render(); break; }
+      finishExam(); scrollTo(0,0); break;
+    }
+    case "quit":
+      ex.dialog={text:"Sair sem finalizar? Este simulado não será salvo.", ok:"Sair", act:"quit"}; render(); break;
+    case "dlg-cancel": ex.dialog=null; render(); break;
+    case "report": ex.dialog={text:`Reportar um problema na questão ${ex.idx+1}. O que está errado?`, ok:"Enviar", act:"report", input:true}; render(); break;
+    case "dlg-ok": {
+      const a=ex.dialog?.act;
+      if(a==="report"){ const txt=document.getElementById("dlg-in")?.value||""; saveReport(ex.questions[ex.idx]?.id, txt); ex.dialog={text:"Obrigado! O problema foi registrado para revisão desta questão.", ok:"Fechar", act:"close"}; render(); break; }
+      ex.dialog=null;
+      if(a==="finish"){ finishExam(); scrollTo(0,0); }
+      else if(a==="quit"){ if(ex.timer) clearInterval(ex.timer); S.exam=null; go("inicio"); }
+      else render();
+      break;
+    }
+    case "open-attempt": openAttempt(t.dataset.id); break;
+    case "again": { const k=ex.cert; S.exam=null; S.pendingCert=k; go("simulados"); break; }
+    case "exit": S.exam=null; go("inicio"); break;
+    case "rank": S.rankCert=t.dataset.cert; loadRanking(); break;
+  }
+});
+document.addEventListener("change", e=>{
+  if(e.target.name==="count"){ S.studyN=+e.target.value; render(); return; }
+  if(e.target.name==="conf" && S.exam){ S.exam.conf=S.exam.conf||{}; S.exam.conf[S.exam.idx]=e.target.value; render(); return; }
+  const ex=S.exam; if(!ex || ex.finished || e.target.name!=="opt") return;
+  const q=curQ(); const v=+e.target.value;
+  if(q.type==="multi"){
+    let a=[...(ex.answers[ex.idx]||[])];
+    if(e.target.checked){ a.push(v); if(a.length>2) a=a.slice(-2); } else a=a.filter(x=>x!==v);
+    ex.answers[ex.idx]=a;
+  } else ex.answers[ex.idx]=[v];
+  if(ex.practice && ex.answers[ex.idx].length===(q.type==="multi"?2:1)) ex.confirmed[ex.idx]=true;
+  render();
+  document.querySelector(`input[name="opt"][value="${v}"]`)?.focus();
+});
+addEventListener("beforeunload", e=>{ if(S.exam && !S.exam.finished && !S.exam.past){ e.preventDefault(); e.returnValue=""; } });
+
+route();
+boot();
+
+</script>
+</body>
+</html>

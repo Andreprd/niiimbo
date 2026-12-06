@@ -1,83 +1,101 @@
 # Niiimbo ☁️
 
-Simulados gratuitos para certificações AWS, no mesmo formato da prova oficial.
+Simulados gratuitos para certificações AWS no formato da prova oficial, rodando em uma arquitetura serverless na AWS, com infraestrutura como código, CI/CD com OIDC e segurança em camadas.
 
-**Demo:** https://Andreprd.github.io/niiimbo/
+**Demo:** `https://<sua-distribuicao>.cloudfront.net`
 
-## Por que criei
+## Por que este projeto existe
 
-Durante os estudos para as certificações AWS, percebi que muitos simulados são pagos ou trazem questões muito diferentes da prova real: perguntas curtas, que testam definição em vez de raciocínio. A prova da AWS cobra outra coisa: um cenário de negócio com várias restrições ao mesmo tempo (custo, prazo, segurança, disponibilidade) e alternativas que parecem todas certas, mas só uma atende a tudo.
+Muitos simulados são caros ou trazem perguntas curtas que testam definição. A prova da AWS cobra outra coisa: cenários com várias restrições ao mesmo tempo e alternativas que parecem todas certas. A Niiimbo treina esse tipo de questão, com a explicação de **cada** alternativa errada.
 
-A Niiimbo nasceu para treinar exatamente esse tipo de questão.
+O projeto também é um portfólio de cloud: a infraestrutura foi desenhada para ter segurança, baixa latência no Brasil e custo perto de zero, e cada decisão está documentada.
 
 ## Funcionalidades
 
-- **13 certificações AWS**, organizadas por nível:
-  - Fundamentos: Cloud Practitioner, AI Practitioner
-  - Associado: Solutions Architect, Developer, Data Engineer, CloudOps Engineer, Machine Learning Engineer
-  - Profissional: Solutions Architect, DevOps Engineer, Generative AI Developer
-  - Especialidade: Security, Advanced Networking
-  - Business: AI Business Strategist
-- **364 questões** escritas no estilo da prova: cenário completo, qualificadores como "MENOR sobrecarga operacional" e alternativas em forma de ação.
-- **Modo Estudo:** a correção aparece ao clicar, com o motivo da alternativa certa e o motivo de **cada** alternativa errada.
-- **Modo Prova:** número de questões e tempo oficiais, cronômetro com pausa, marcar para revisão, tela de revisão e correção só no final.
-- **Tela da questão no modelo do simulado oficial**, incluindo o campo opcional de **nível de confiança** e o botão "Reportar um problema".
-- **Resultado** com nota de 100 a 1000, desempenho por tema e acertos por nível de confiança.
-- **Histórico** dos últimos simulados, com revisão questão por questão.
-- **Rodízio de questões:** cada simulado prioriza as questões que você viu menos vezes.
-- Modo claro e escuro, layout responsivo para celular.
+- 13 certificações AWS, de Fundamentos a Especialidade e Business.
+- Modo Estudo, com correção na hora, e modo Prova, com tempo oficial, pausa e revisão.
+- Tela de questão no modelo do simulado oficial, com nível de confiança.
+- Resultado por tema e por nível de confiança, histórico e revisão questão por questão.
+- Rodízio: cada simulado prioriza as questões que você viu menos vezes.
 
-## Decisões técnicas e por que tomei cada uma
+## Arquitetura
 
-### 1. Um único arquivo HTML, sem framework
-Todo o app está em `index.html`, com HTML, CSS e JavaScript puro.
-- **Por quê:** é o jeito mais rápido de validar a ideia. Não há build, dependências nem servidor; basta abrir o arquivo ou publicar no GitHub Pages.
-- **Trade-off:** o arquivo fica grande e mais difícil de manter conforme cresce. A migração para Next.js está no roadmap.
+```mermaid
+flowchart LR
+  U[Usuário] -->|HTTPS| CF[CloudFront + WAF]
+  CF -->|"/*"| S3W[(S3 privado · site)]
+  CF -->|"/api/*"| API[API Gateway]
+  API -->|JWT| COG[Cognito]
+  API --> L[Lambdas TypeScript arm64]
+  L --> S3Q[(S3 privado · questões)]
+  L --> DDB[(DynamoDB)]
+  L --> CW[CloudWatch + X-Ray]
+```
 
-### 2. Banco de questões fixo, em vez de gerar questões com IA
-A primeira versão gerava as questões com IA a cada simulado. Troquei por um banco de questões escrito e revisado.
-- **Custo:** gerar questões consome tokens a cada simulado. Com o banco fixo, o custo por uso é zero.
-- **Qualidade e confiabilidade:** questões geradas na hora podem vir com gabarito errado ou desatualizado, e não dá para revisar antes de o usuário ver. Um banco fixo pode ser revisado, testado e corrigido.
-- **Velocidade:** o simulado abre na hora, sem esperar a geração.
-- **Trade-off:** o banco precisa ser ampliado manualmente. Para compensar, o app alterna as questões priorizando as menos vistas.
+Detalhes em [docs/architecture.md](docs/architecture.md).
 
-### 3. Formato igual ao da prova oficial
-- Enunciados com cenário e restrições, porque a prova testa a aplicação do conhecimento, não a definição.
-- Distratores plausíveis (opções que funcionam, mas falham em um requisito), porque é isso que diferencia quem está pronto.
-- Explicação de cada alternativa errada, porque entender por que a B está errada ensina tanto quanto saber que a C está certa.
-- Domínios e tamanhos de prova baseados nos guias oficiais de cada exame.
+| Objetivo | Como |
+|---|---|
+| Baixa latência | CloudFront com TLS na borda e cache; recursos regionais em São Paulo; Lambdas arm64 com pacotes de poucos KB |
+| Segurança | WAF, buckets privados com OAC, API acessível só via CloudFront, JWT do Cognito, uma role IAM por função, OIDC no pipeline, Checkov em todo PR ([docs/security.md](docs/security.md)) |
+| Custo perto de zero | Só serviços com cota sempre gratuita e o plano gratuito do CloudFront ([docs/costs.md](docs/costs.md)) |
+| Pouca manutenção | Serverless, Dependabot, detecção semanal de drift, alarmes e orçamento ([docs/maintenance.md](docs/maintenance.md)) |
 
-### 4. Validação do gabarito
-- Um teste automático embaralha as alternativas de todas as questões várias vezes e confirma que o gabarito e as explicações continuam apontando para o texto certo.
-- As questões foram revisadas contra a documentação da AWS, com atenção a serviços que mudaram recentemente (por exemplo, zero-ETL para bancos autogerenciados e os novos planos de suporte).
-- Como a AWS muda serviços com frequência, o botão **Reportar um problema** existe para encontrar e corrigir questões desatualizadas.
+## Stack
 
-### 5. Dados salvos no navegador
-Quando aberto direto do GitHub Pages, o histórico, o rodízio de questões e o tema ficam no `localStorage`.
-- **Por quê:** funciona sem backend e sem cadastro, que é o suficiente para estudar sozinho.
-- **Limitação:** os dados ficam só naquele navegador. Login, histórico na nuvem e ranking dependem do backend previsto no roadmap.
+**App:** HTML, CSS e JavaScript (frontend) · TypeScript, Node.js 22 e esbuild (API) · testes com `node:test`
+**AWS:** CloudFront, WAF, S3, API Gateway, Lambda, DynamoDB, Cognito, CloudWatch, X-Ray, SNS, CloudTrail, IAM Access Analyzer, Budgets, ACM, Route 53
+**IaC e CI/CD:** Terraform (módulos, estado em S3 com lockfile nativo) · GitHub Actions com OIDC · Checkov · Dependabot
 
-### 6. Identidade visual própria
-- Selos próprios por nível (cinza, azul, verde-água, roxo e rosa) em vez dos badges oficiais, que são marca registrada da AWS.
-- O nome não usa "AWS" nem "Amazon", seguindo as regras de marca da AWS para projetos de terceiros.
+## Estrutura
 
-## Como rodar
+```
+apps/web/          Frontend
+services/api/      Lambdas, testes e build
+data/questions/    Questões de exemplo (o banco completo fica em um S3 privado)
+scripts/           Servidor local, validação e envio do banco
+infra/             Terraform: bootstrap, módulos e ambiente prod
+.github/           CI, deploy, drift e Dependabot
+docs/              Arquitetura, segurança, custos, ADRs e guias
+```
+
+## Rodar localmente
 
 ```bash
-git clone https://github.com/Andreprd/niiimbo.git
-cd niiimbo
-# abra o index.html no navegador
+cd services/api && npm ci && npm test && cd ../..
+npm run dev   # http://localhost:5173
 ```
+
+## Colocar no ar
+
+Passo a passo em [docs/deploy.md](docs/deploy.md).
+
+## Decisões de arquitetura
+
+| ADR | Decisão |
+|---|---|
+| [0001](docs/adr/0001-serverless-em-vez-de-containers.md) | Serverless em vez de containers ou EC2 |
+| [0002](docs/adr/0002-dynamodb-single-table.md) | DynamoDB single-table em vez de RDS |
+| [0003](docs/adr/0003-oidc-no-github-actions.md) | OIDC no GitHub Actions em vez de chaves de acesso |
+| [0004](docs/adr/0004-api-atras-do-cloudfront.md) | API atrás do mesmo CloudFront do site |
+| [0005](docs/adr/0005-sa-east-1.md) | Região sa-east-1 |
+| [0006](docs/adr/0006-banco-de-questoes-privado.md) | Banco de questões privado, servido pela API |
+| [0007](docs/adr/0007-terraform-com-modulos.md) | Terraform com módulos e estado remoto |
 
 ## Roadmap
 
-- [ ] Migrar para Next.js
-- [ ] Login e histórico na nuvem com Supabase
-- [ ] Ranking entre usuários
-- [ ] Ampliar o banco para pelo menos 65 questões próprias por certificação
-- [ ] Plano de estudos gerado por IA a partir dos erros
-- [ ] PWA instalável no celular
+- [x] API serverless, infraestrutura em Terraform e pipeline com OIDC
+- [ ] Login no frontend com Cognito; histórico e ranking na nuvem
+- [ ] Migração do frontend para Next.js com TypeScript (e CSP sem `unsafe-inline`)
+- [ ] Ambiente `dev` efêmero por pull request
+- [ ] Ampliar o banco para 65 questões próprias por prova
 
-## Aviso
+## Estudar o código
+
+Quer entender ou recriar o projeto? Siga o [guia de estudo](docs/GUIA-DE-ESTUDO.md).
+
+## Licença e aviso
+
+Código sob [PolyForm Noncommercial 1.0.0](LICENSE): pode ler, estudar e usar sem fins comerciais. O banco completo de questões não faz parte do repositório.
 
 Projeto independente, sem vínculo com a Amazon Web Services. AWS e os nomes das certificações são marcas da Amazon.com, Inc. ou de suas afiliadas. As questões são originais e não reproduzem questões das provas oficiais.

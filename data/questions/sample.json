@@ -1,0 +1,905 @@
+[
+ {
+  "id": "c01",
+  "lv": "clf",
+  "t": 4,
+  "k": "s",
+  "s": "Uma startup executa um processamento de faturas algumas vezes por mês, em horários imprevisíveis, com duração de cerca de duas horas. O processamento não pode ser interrompido no meio e a empresa não quer assumir compromissos de longo prazo.\n\nQual opção de compra do Amazon EC2 atende a esses requisitos de forma MAIS econômica?",
+  "o": [
+   "Instâncias sob demanda (On-Demand)",
+   "Instâncias reservadas padrão com prazo de 1 ano",
+   "Instâncias Spot",
+   "Hosts dedicados (Dedicated Hosts)"
+  ],
+  "c": [
+   0
+  ],
+  "e": "On-Demand cobra só pelo tempo de uso, sem compromisso, e a AWS não interrompe a instância. É a escolha certa para cargas curtas, imprevisíveis e que não toleram interrupção.",
+  "w": [
+   "",
+   "Exige compromisso de 1 ano, e o uso esporádico não justifica a reserva.",
+   "É mais barata, mas a AWS pode interromper a instância com aviso de 2 minutos, o que viola o requisito.",
+   "Serve para requisitos de licenciamento ou conformidade e custa mais."
+  ]
+ },
+ {
+  "id": "c02",
+  "lv": "clf",
+  "t": 1,
+  "k": "s",
+  "s": "Uma empresa migrou seu banco de dados para o Amazon RDS for MySQL e quer entender o que continua sob sua responsabilidade.\n\nDe acordo com o modelo de responsabilidade compartilhada, qual tarefa continua sendo do cliente?",
+  "o": [
+   "Aplicar patches no sistema operacional do servidor do banco",
+   "Controlar quem acessa o banco com grupos de segurança, usuários do banco e políticas do IAM",
+   "Substituir discos com defeito no data center",
+   "Manter a camada de virtualização dos hosts"
+  ],
+  "c": [
+   1
+  ],
+  "e": "Em serviços gerenciados como o RDS, a AWS cuida do sistema operacional, do hardware e da infraestrutura. O cliente continua responsável pelo controle de acesso, pela configuração de rede e pelos dados.",
+  "w": [
+   "No RDS, o patching do sistema operacional é feito pela AWS.",
+   "",
+   "Segurança física e hardware são responsabilidade da AWS.",
+   "A virtualização faz parte da infraestrutura que a AWS gerencia."
+  ]
+ },
+ {
+  "id": "c03",
+  "lv": "clf",
+  "t": 2,
+  "k": "m",
+  "s": "Uma loja on-line roda sua aplicação em uma única instância do Amazon EC2. Durante uma falha em uma zona de disponibilidade, o site ficou fora do ar por horas. A empresa quer evitar que isso se repita.\n\nQuais ações a empresa deve tomar? (Escolha DUAS.)",
+  "o": [
+   "Distribuir as instâncias por várias zonas de disponibilidade",
+   "Usar um grupo do Auto Scaling atrás de um Elastic Load Balancer",
+   "Migrar para um tipo de instância maior na mesma zona",
+   "Guardar os dados da aplicação no instance store",
+   "Desativar o AWS CloudTrail para reduzir a carga da instância"
+  ],
+  "c": [
+   0,
+   1
+  ],
+  "e": "Alta disponibilidade vem de eliminar pontos únicos de falha. Várias AZs isolam falhas físicas, e o Auto Scaling com balanceador substitui instâncias com problema e distribui o tráfego entre as saudáveis.",
+  "w": [
+   "",
+   "",
+   "Uma instância maior continua sendo um ponto único de falha na mesma AZ.",
+   "O instance store é efêmero e perde os dados quando a instância para.",
+   "O CloudTrail só registra chamadas de API e não afeta a disponibilidade."
+  ]
+ },
+ {
+  "id": "a01",
+  "lv": "saa",
+  "t": 0,
+  "k": "s",
+  "s": "Uma empresa de análise de mídia executa um cluster de processamento em instâncias do Amazon EC2 em sub-redes privadas de uma VPC em us-east-1. Todos os dias, as instâncias leem e gravam cerca de 40 TB em um bucket do Amazon S3 na mesma Região. A fatura mostra que a maior parte do custo de rede vem do processamento de dados no NAT gateway. A equipe de segurança proíbe que esse tráfego saia para a internet e quer que o bucket aceite acesso somente a partir dessa VPC.\n\nQual solução atende a esses requisitos de forma MAIS econômica?",
+  "o": [
+   "Criar um gateway VPC endpoint para o S3, associá-lo às tabelas de rotas das sub-redes privadas e adicionar uma política de bucket com a condição aws:SourceVpce",
+   "Criar um interface VPC endpoint para o S3 em cada zona de disponibilidade, ativar o DNS privado e adicionar uma política de bucket com a condição aws:SourceVpce",
+   "Substituir o NAT gateway por NAT instances em cada zona de disponibilidade e restringir o bucket pelo IP público das NAT instances",
+   "Ativar o S3 Transfer Acceleration no bucket e restringir o acesso pelo IP do NAT gateway"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O gateway endpoint mantém o tráfego para o S3 dentro da rede da AWS, entra como rota nas tabelas de rotas e não tem custo por hora nem por GB, eliminando o processamento pelo NAT gateway. A condição aws:SourceVpce na política de bucket limita o acesso ao endpoint da VPC.",
+  "w": [
+   "",
+   "Também mantém o tráfego privado, mas o interface endpoint cobra por hora e por GB processado, o que com 40 TB por dia fica bem mais caro que o gateway endpoint, que é gratuito.",
+   "Continua mandando o tráfego para o S3 pela internet, o que a segurança proíbe, e acrescenta a operação de manter as NAT instances.",
+   "O Transfer Acceleration acelera uploads de longa distância pela internet e cobra por GB; não tira o tráfego da internet nem do NAT gateway."
+  ]
+ },
+ {
+  "id": "a02",
+  "lv": "saa",
+  "t": 4,
+  "k": "s",
+  "s": "Uma fintech armazena no Amazon S3 os logs de todas as transações, cerca de 2 TB por mês. Nos primeiros 30 dias, a equipe antifraude consulta esses logs várias vezes por dia. Depois disso, eles só são lidos em auditorias anuais, e os auditores aceitam esperar até 48 horas pela recuperação. A regulação exige reter os logs por 7 anos e depois excluí-los. A diretoria quer o menor custo de armazenamento possível.\n\nQual solução atende a esses requisitos?",
+  "o": [
+   "Gravar os logs no S3 Standard e criar uma regra de ciclo de vida que os mova para o S3 Glacier Deep Archive após 30 dias e os exclua após 7 anos",
+   "Gravar os logs no S3 Standard, movê-los para o S3 Standard-IA após 30 dias e para o S3 Glacier Flexible Retrieval após 90 dias, excluindo-os após 7 anos",
+   "Gravar os logs no S3 Intelligent-Tiering sem ativar os níveis opcionais de arquivamento e excluí-los após 7 anos",
+   "Gravar os logs no S3 Standard e movê-los para o S3 One Zone-IA após 30 dias, excluindo-os após 7 anos"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O acesso frequente inicial pede S3 Standard. Depois de 30 dias, como a recuperação pode levar até 48 horas, o Glacier Deep Archive atende ao requisito e é a classe mais barata do S3. A regra de ciclo de vida automatiza a transição e a exclusão.",
+  "w": [
+   "",
+   "Funciona, mas o Glacier Flexible Retrieval custa mais que o Deep Archive, e a etapa intermediária no Standard-IA acrescenta custo sem necessidade, já que a recuperação pode levar até 48 horas.",
+   "Sem os níveis de arquivamento, os objetos ficam no máximo no nível Archive Instant Access, bem mais caro que o Deep Archive para 7 anos de retenção.",
+   "O One Zone-IA guarda os dados em uma única AZ, o que é arriscado para registros regulatórios, e custa muito mais que o Deep Archive."
+  ]
+ },
+ {
+  "id": "a03",
+  "lv": "saa",
+  "t": 3,
+  "k": "s",
+  "s": "Uma rede de varejo usa um banco Amazon RDS for MySQL em implantação Multi-AZ para o sistema de pedidos. Todos os dias às 9h, a equipe de BI conecta uma ferramenta de relatórios ao banco e executa consultas pesadas, e o uso de CPU chega a 95%, deixando lentas as compras dos clientes. A equipe de BI aceita trabalhar com dados até 1 minuto atrasados e não quer mudar suas consultas SQL.\n\nQual solução resolve o problema com a MENOR sobrecarga operacional?",
+  "o": [
+   "Criar uma réplica de leitura do RDS for MySQL e apontar a ferramenta de BI para o endpoint da réplica",
+   "Apontar a ferramenta de BI para a instância standby da implantação Multi-AZ",
+   "Colocar um cluster do Amazon ElastiCache for Redis na frente do banco para armazenar os resultados das consultas",
+   "Criar um job noturno que exporte os dados para o Amazon Redshift e conectar a ferramenta de BI ao Redshift"
+  ],
+  "c": [
+   0
+  ],
+  "e": "A réplica de leitura recebe os dados por replicação assíncrona, normalmente com poucos segundos de atraso, e absorve as consultas de relatório sem tocar na instância principal. As consultas SQL continuam iguais.",
+  "w": [
+   "",
+   "Em uma implantação Multi-AZ com uma instância standby, o standby não aceita conexões de leitura; ele existe apenas para failover.",
+   "Exigiria mudar a aplicação de relatórios para consultar o cache, e consultas analíticas variadas não se beneficiam bem de cache.",
+   "Os dados ficariam até um dia atrasados, violando o limite de 1 minuto, e o pipeline acrescenta operação."
+  ]
+ },
+ {
+  "id": "p01",
+  "lv": "sap",
+  "t": 1,
+  "k": "s",
+  "s": "Uma empresa usa o AWS Organizations com mais de 200 contas em várias OUs. Uma trilha organizacional do CloudTrail grava em uma conta central de log. A auditoria descobriu que administradores das contas-membro conseguiriam parar a trilha ou tirar sua conta da organização. A segurança precisa impedir essas ações em todas as contas-membro, inclusive para administradores, com o mínimo de esforço contínuo.\n\nQual solução atende a esses requisitos?",
+  "o": [
+   "Criar uma SCP que negue cloudtrail:StopLogging, cloudtrail:DeleteTrail, cloudtrail:UpdateTrail e organizations:LeaveOrganization e anexá-la à raiz da organização",
+   "Criar uma política do IAM com as mesmas negações e anexá-la a todos os administradores em cada conta",
+   "Implantar uma regra do AWS Config com remediação que reative a trilha quando ela for parada",
+   "Aplicar um permissions boundary nas funções do IAM das contas-membro"
+  ],
+  "c": [
+   0
+  ],
+  "e": "SCPs limitam as permissões máximas de todas as identidades das contas-membro, inclusive administradores e o root delas. Anexada à raiz, a SCP cobre todas as OUs e as contas futuras.",
+  "w": [
+   "",
+   "Administradores da própria conta poderiam remover essas políticas, e manter isso em 200 contas dá muito trabalho.",
+   "É detectivo: a trilha ficaria parada até a remediação e não impede sair da organização.",
+   "Boundaries são definidos em cada conta e não se aplicam ao root da conta-membro."
+  ]
+ },
+ {
+  "id": "p02",
+  "lv": "sap",
+  "t": 0,
+  "k": "s",
+  "s": "Uma empresa de mídia vai migrar 60 TB de um servidor NFS on-premises para o S3. O link de 1 Gbps com a AWS tem 80% da banda ocupada pela produção, que não pode ser afetada. A carga inicial precisa terminar em duas semanas, e as alterações nos arquivos devem ser sincronizadas até a data de corte.\n\nQual estratégia atende a esses requisitos?",
+  "o": [
+   "Usar AWS Snowball Edge Storage Optimized para a carga inicial e o AWS DataSync com limite de banda para sincronizar as alterações até o corte",
+   "Usar só o AWS DataSync pelo link existente com limite de 200 Mbps",
+   "Ativar o S3 Transfer Acceleration e copiar com a AWS CLI em várias threads",
+   "Implantar um Storage Gateway Volume Gateway em modo cached e copiar para o volume"
+  ],
+  "c": [
+   0
+  ],
+  "e": "Com cerca de 200 Mbps livres, 60 TB levariam mais de três semanas. O Snowball Edge faz a carga inicial offline no prazo, e o DataSync envia só as mudanças sem afetar a produção.",
+  "w": [
+   "",
+   "A 200 Mbps, 60 TB levam mais de 25 dias, estourando o prazo.",
+   "Usa o mesmo link congestionado e não tem sincronização incremental gerenciada.",
+   "Expõe volumes iSCSI com snapshots do EBS, não objetos no S3, e depende do link."
+  ]
+ },
+ {
+  "id": "p03",
+  "lv": "sap",
+  "t": 2,
+  "k": "s",
+  "s": "Uma empresa de jogos vai lançar um serviço global de perfis com usuários na América do Norte, Europa e Ásia. Cada jogador deve ler e gravar seu perfil com latência de um dígito de milissegundos na Região mais próxima. Se uma Região cair, as outras devem continuar aceitando gravações. A equipe não quer construir replicação própria.\n\nQual solução atende a esses requisitos?",
+  "o": [
+   "Tabelas globais do DynamoDB com réplicas nas três Regiões e roteamento por latência no Route 53",
+   "Uma tabela do DynamoDB em uma Região com clusters do DAX nas outras duas",
+   "DynamoDB Streams com Lambda replicando as gravações para tabelas nas outras Regiões",
+   "Aurora Global Database com o primário na América do Norte"
+  ],
+  "c": [
+   0
+  ],
+  "e": "Tabelas globais oferecem replicação multi-Região ativa-ativa gerenciada: cada réplica aceita leituras e gravações locais e as outras seguem funcionando se uma Região falhar.",
+  "w": [
+   "",
+   "O DAX é um cache da própria Região e não replica gravações.",
+   "Funciona, mas é a replicação própria que a equipe quer evitar.",
+   "As gravações são processadas somente na Região primária (mesmo com write forwarding, elas são encaminhadas para lá), então não há gravações locais de baixa latência, e a recuperação exige promover um secundário."
+  ]
+ },
+ {
+  "id": "d01",
+  "lv": "dea",
+  "t": 7,
+  "k": "s",
+  "s": "Uma empresa de varejo coleta eventos de clickstream do seu site em formato JSON. A empresa quer armazenar os eventos no Amazon S3 em formato Apache Parquet para consultá-los com o Amazon Athena. Os dados devem estar disponíveis para consulta em poucos minutos.\n\nQual solução atenderá a esses requisitos com a MENOR sobrecarga operacional?",
+  "o": [
+   "Envie os eventos para um stream do Amazon Data Firehose. Ative a conversão de formato de registro para Apache Parquet usando o esquema de uma tabela do AWS Glue Data Catalog. Configure o Amazon S3 como destino.",
+   "Envie os eventos para o Amazon Kinesis Data Streams. Crie um aplicativo consumidor em instâncias do Amazon EC2 que converta os registros para Parquet e grave os arquivos no S3.",
+   "Envie os eventos para uma fila do Amazon SQS. Use uma função do AWS Lambda para gravar os eventos no S3 como arquivos CSV. Execute um crawler do AWS Glue a cada hora.",
+   "Grave os eventos diretamente no S3 em formato JSON. Execute um job do AWS Glue uma vez por dia para converter os arquivos para Parquet."
+  ],
+  "c": [
+   0
+  ],
+  "e": "O Firehose entrega dados de streaming no S3 com buffer gerenciado e converte JSON para Parquet nativamente usando o esquema do Glue Data Catalog. Não há servidores nem código de conversão para manter.",
+  "w": [
+   "",
+   "Funciona, mas exige criar, escalar e manter o aplicativo consumidor nas instâncias.",
+   "Grava CSV em vez de Parquet e exige código próprio.",
+   "A conversão diária deixa os dados indisponíveis em Parquet por até um dia, o que viola o requisito de poucos minutos."
+  ]
+ },
+ {
+  "id": "d02",
+  "lv": "dea",
+  "t": 7,
+  "k": "s",
+  "s": "Uma empresa de pagamentos gera eventos de transação continuamente. Três aplicativos diferentes precisam processar os mesmos eventos de forma independente. Os eventos de um mesmo cliente devem ser processados em ordem. Os aplicativos devem conseguir reprocessar os eventos dos últimos 5 dias em caso de falha.\n\nQual solução atenderá a esses requisitos?",
+  "o": [
+   "Publique os eventos em um stream do Amazon Kinesis Data Streams usando o ID do cliente como chave de partição. Aumente o período de retenção do stream para 7 dias. Configure cada aplicativo como um consumidor do stream.",
+   "Publique os eventos em uma fila padrão do Amazon SQS. Configure os três aplicativos para consumir mensagens da mesma fila.",
+   "Publique os eventos em um stream do Amazon Data Firehose. Configure três destinos no stream, um para cada aplicativo.",
+   "Publique os eventos em um tópico padrão do Amazon SNS. Crie uma assinatura HTTP para cada aplicativo."
+  ],
+  "c": [
+   0
+  ],
+  "e": "O Kinesis Data Streams permite vários consumidores independentes, mantém a ordem dos registros com a mesma chave de partição dentro de um shard e retém os dados pelo período configurado, o que permite reprocessar.",
+  "w": [
+   "",
+   "Cada mensagem seria entregue a apenas um dos aplicativos e removida da fila após o processamento, sem possibilidade de reprocessar.",
+   "Cada stream do Firehose entrega para um único destino, e o Firehose não permite que consumidores releiam os dados.",
+   "O SNS padrão não garante ordem e não guarda as mensagens para reprocessamento."
+  ]
+ },
+ {
+  "id": "d03",
+  "lv": "dea",
+  "t": 7,
+  "k": "s",
+  "s": "Uma empresa executa um cluster Apache Kafka on-premises com dezenas de produtores e consumidores. A empresa quer migrar o cluster para a AWS. A empresa não quer alterar o código dos aplicativos e não quer gerenciar os servidores do cluster.\n\nQual solução atenderá a esses requisitos?",
+  "o": [
+   "Migre o cluster para o Amazon Managed Streaming for Apache Kafka (Amazon MSK). Atualize os aplicativos para usar os endpoints dos brokers do MSK.",
+   "Migre para o Amazon Kinesis Data Streams. Atualize os aplicativos para usar a Kinesis Producer Library e a Kinesis Client Library.",
+   "Instale o Apache Kafka em instâncias do Amazon EC2 em um grupo do Auto Scaling.",
+   "Migre para filas FIFO do Amazon SQS. Crie uma fila para cada tópico do Kafka."
+  ],
+  "c": [
+   0
+  ],
+  "e": "O MSK executa o Apache Kafka gerenciado e é compatível com as APIs do Kafka. Os aplicativos só precisam apontar para os novos brokers.",
+  "w": [
+   "",
+   "Exigiria reescrever produtores e consumidores para a API do Kinesis.",
+   "A empresa continuaria gerenciando os servidores do cluster.",
+   "O SQS tem uma API diferente e não tem o modelo de tópicos, partições e offsets do Kafka."
+  ]
+ },
+ {
+  "id": "i01",
+  "lv": "aif",
+  "t": 11,
+  "k": "s",
+  "s": "Um banco tem cinco anos de transações de cartão, cada uma marcada como fraude ou legítima. Ele quer um modelo que avalie novas transações e indique se são fraude.\n\nQual tipo de aprendizado de máquina é o MAIS adequado?",
+  "o": [
+   "Aprendizado supervisionado (classificação)",
+   "Aprendizado não supervisionado (clusterização)",
+   "Aprendizado por reforço",
+   "Redução de dimensionalidade"
+  ],
+  "c": [
+   0
+  ],
+  "e": "Como os dados históricos têm rótulos (fraude ou legítima) e o objetivo é prever uma categoria, o problema é de classificação supervisionada.",
+  "w": [
+   "",
+   "Agrupa dados sem rótulos e não aproveita a informação de fraude já marcada.",
+   "Aprende por tentativa e recompensa em um ambiente, não com exemplos rotulados.",
+   "Reduz o número de variáveis, mas sozinha não classifica transações."
+  ]
+ },
+ {
+  "id": "i02",
+  "lv": "aif",
+  "t": 11,
+  "k": "s",
+  "s": "Uma loja quer descobrir grupos de clientes com comportamento de compra parecido para criar campanhas. Os clientes não têm nenhuma categoria definida previamente.\n\nQual técnica atende a essa necessidade?",
+  "o": [
+   "Clusterização (aprendizado não supervisionado)",
+   "Regressão linear",
+   "Classificação binária",
+   "Previsão de séries temporais"
+  ],
+  "c": [
+   0
+  ],
+  "e": "Sem rótulos e com o objetivo de encontrar grupos semelhantes, a técnica indicada é a clusterização, como o k-means.",
+  "w": [
+   "",
+   "Prevê um valor numérico, não encontra grupos.",
+   "Exige rótulos conhecidos para treinar.",
+   "Prevê valores futuros ao longo do tempo, não segmenta clientes."
+  ]
+ },
+ {
+  "id": "i03",
+  "lv": "aif",
+  "t": 11,
+  "k": "s",
+  "s": "Um modelo atinge 99% de acerto nos dados de treinamento, mas apenas 68% em dados novos que nunca viu.\n\nO que está acontecendo com o modelo?",
+  "o": [
+   "Overfitting (sobreajuste)",
+   "Underfitting (subajuste)",
+   "O modelo está bem generalizado",
+   "Falta de capacidade computacional na inferência"
+  ],
+  "c": [
+   0
+  ],
+  "e": "No overfitting, o modelo memoriza os dados de treino, inclusive o ruído, e generaliza mal para dados novos, o que gera essa grande diferença de desempenho.",
+  "w": [
+   "",
+   "No underfitting, o modelo também vai mal nos dados de treinamento.",
+   "Um modelo bem generalizado teria desempenho parecido nos dois conjuntos.",
+   "A capacidade de computação afeta a velocidade, não a precisão."
+  ]
+ },
+ {
+  "id": "v01",
+  "lv": "dva",
+  "t": 14,
+  "k": "s",
+  "s": "Dois processos de uma aplicação às vezes atualizam o mesmo item do DynamoDB ao mesmo tempo, e uma atualização sobrescreve a outra. O desenvolvedor quer que a segunda gravação falhe se o item tiver mudado desde a leitura.\n\nQual solução atende a esse requisito?",
+  "o": [
+   "Usar optimistic locking com um atributo de versão e uma condition expression no UpdateItem",
+   "Usar leituras fortemente consistentes",
+   "Aumentar a capacidade de gravação da tabela",
+   "Ativar o DynamoDB Streams"
+  ],
+  "c": [
+   0
+  ],
+  "e": "Com uma condition expression que verifica a versão lida, a gravação só acontece se ninguém alterou o item antes. Caso contrário, ela falha com ConditionalCheckFailedException.",
+  "w": [
+   "",
+   "Garantem ler o dado mais recente, mas não impedem que uma gravação sobrescreva outra.",
+   "Não tem relação com concorrência entre gravações.",
+   "Registra as mudanças, mas não as impede."
+  ]
+ },
+ {
+  "id": "v02",
+  "lv": "dva",
+  "t": 14,
+  "k": "s",
+  "s": "Uma API precisa buscar o perfil de um usuário no DynamoDB pelo userId, que é a chave de partição da tabela, com a menor latência e o menor custo.\n\nQual operação o desenvolvedor deve usar?",
+  "o": [
+   "GetItem",
+   "Scan com filtro por userId",
+   "Query em um índice secundário global",
+   "BatchWriteItem"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O GetItem lê um único item diretamente pela chave primária, a operação mais eficiente para esse caso.",
+  "w": [
+   "",
+   "Lê a tabela inteira e consome muita capacidade.",
+   "Desnecessário, porque a tabela já tem userId como chave.",
+   "É uma operação de gravação."
+  ]
+ },
+ {
+  "id": "v03",
+  "lv": "dva",
+  "t": 14,
+  "k": "s",
+  "s": "Uma função do Lambda processa lotes de 10 mensagens de uma fila do SQS. Quando uma mensagem falha, o lote inteiro volta para a fila e as 9 que deram certo são processadas de novo.\n\nComo o desenvolvedor evita o reprocessamento das mensagens bem-sucedidas?",
+  "o": [
+   "Ativar o ReportBatchItemFailures no mapeamento de origem de eventos e retornar só os IDs das mensagens que falharam",
+   "Reduzir o tamanho do lote para 1 em todos os casos",
+   "Aumentar o timeout da função",
+   "Apagar a fila e recriá-la"
+  ],
+  "c": [
+   0
+  ],
+  "e": "Com o relatório de falhas parciais, o Lambda devolve à fila apenas as mensagens indicadas como falhas, e as demais são removidas.",
+  "w": [
+   "",
+   "Funciona, mas reduz muito a eficiência e aumenta o custo.",
+   "Não muda o comportamento de reprocessar o lote todo.",
+   "Não resolve e ainda perde mensagens."
+  ]
+ },
+ {
+  "id": "g01",
+  "lv": "aip",
+  "t": 12,
+  "k": "s",
+  "s": "Uma empresa SaaS de RH oferece um assistente de IA para 300 empresas clientes. Os manuais e políticas de todos os clientes ficam em um único bucket do S3, indexados em uma base de conhecimento do Amazon Bedrock. Uma auditoria descobriu que o assistente respondeu a um funcionário da empresa A com trechos da política da empresa B. A equipe precisa garantir que cada resposta use apenas documentos do cliente do usuário autenticado, com a menor sobrecarga operacional e sem multiplicar a infraestrutura.\n\nQual solução atende a esses requisitos?",
+  "o": [
+   "Adicionar um arquivo de metadados com o atributo tenantId a cada documento e, nas chamadas Retrieve e RetrieveAndGenerate, aplicar um filtro de metadados com o tenantId obtido da identidade autenticada no backend",
+   "Criar uma base de conhecimento separada para cada um dos 300 clientes e escolher a base certa em cada requisição",
+   "Incluir no prompt do sistema a instrução de usar somente documentos da empresa do usuário",
+   "Configurar um guardrail com tópicos negados para cada empresa cliente"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O filtro de metadados restringe a recuperação aos documentos do cliente antes que qualquer trecho chegue ao modelo. Como o tenantId vem da identidade autenticada no backend, o usuário não consegue alterá-lo, e tudo continua em uma única base.",
+  "w": [
+   "",
+   "Isolaria os dados, mas multiplica a infraestrutura, as sincronizações e as cotas a gerenciar, o que o requisito pede para evitar.",
+   "Instruções no prompt não são um controle de segurança; os trechos de outros clientes continuariam sendo recuperados e poderiam vazar.",
+   "Tópicos negados bloqueiam assuntos, não fazem isolamento de dados por cliente."
+  ]
+ },
+ {
+  "id": "g02",
+  "lv": "aip",
+  "t": 12,
+  "k": "s",
+  "s": "Um escritório jurídico usa uma base de conhecimento do Amazon Bedrock com chunking fixo de 300 tokens para contratos longos. Os advogados reclamam que as respostas citam a cláusula certa, mas sem o contexto da seção em que ela está, como exceções e definições logo acima. A busca precisa continuar precisa, e a equipe não quer trocar o modelo de fundação.\n\nQual mudança resolve o problema?",
+  "o": [
+   "Usar chunking hierárquico, em que trechos filhos menores são usados na busca e o trecho pai maior é enviado ao modelo como contexto",
+   "Reduzir o tamanho do chunk fixo para 100 tokens",
+   "Desativar o chunking e indexar cada contrato inteiro como um único trecho",
+   "Aumentar a temperature do modelo"
+  ],
+  "c": [
+   0
+  ],
+  "e": "No chunking hierárquico, os trechos filhos pequenos mantêm a busca precisa, e o trecho pai entrega ao modelo o contexto mais amplo da seção.",
+  "w": [
+   "",
+   "Trechos menores perderiam ainda mais contexto.",
+   "Um contrato inteiro como um trecho piora a precisão da busca e pode estourar a janela de contexto.",
+   "A temperature não muda o contexto recuperado."
+  ]
+ },
+ {
+  "id": "g03",
+  "lv": "aip",
+  "t": 12,
+  "k": "s",
+  "s": "Uma empresa tem uma base de conhecimento com 2 milhões de trechos indexados com um modelo de embeddings antigo. Ela quer trocar para o Amazon Titan Text Embeddings V2, que teve melhor desempenho nos testes. O sistema não pode ficar indisponível durante a troca.\n\nQual abordagem é a correta?",
+  "o": [
+   "Criar um novo índice vetorial com o novo modelo de embeddings, reprocessar todos os documentos nele e trocar a aplicação para o novo índice quando a ingestão terminar",
+   "Trocar o modelo de embeddings apenas para os documentos novos e manter os antigos como estão",
+   "Manter o índice atual e usar o novo modelo só para gerar o embedding das perguntas",
+   "Converter os vetores antigos para o novo modelo ajustando o número de dimensões"
+  ],
+  "c": [
+   0
+  ],
+  "e": "Vetores de modelos de embeddings diferentes não são comparáveis. É preciso gerar de novo os embeddings de todo o acervo em um índice novo e trocar quando ele estiver pronto, sem parar o sistema.",
+  "w": [
+   "",
+   "Misturar vetores de modelos diferentes no mesmo índice gera resultados de busca sem sentido.",
+   "Comparar a pergunta e os documentos com modelos diferentes quebra a busca semântica.",
+   "Não existe conversão direta; mudar as dimensões não torna os espaços vetoriais compatíveis."
+  ]
+ },
+ {
+  "id": "o01",
+  "lv": "cop",
+  "t": 19,
+  "k": "s",
+  "s": "Uma empresa de logística tem 200 instâncias do Amazon EC2 Linux e Windows. A equipe de operações quer alarmes quando o uso de memória ou de disco passar de 85%, mas essas métricas não aparecem no Amazon CloudWatch. A configuração deve ser padronizada e aplicada também às instâncias que forem criadas depois, com o mínimo de trabalho manual.\n\nQual solução atende a esses requisitos?",
+  "o": [
+   "Instalar o CloudWatch agent com o AWS Systems Manager, guardando a configuração do agente no Parameter Store e aplicando-a por uma associação do State Manager",
+   "Ativar o monitoramento detalhado do EC2 em todas as instâncias",
+   "Criar um script cron em cada instância que publique as métricas com a AWS CLI",
+   "Usar o AWS Trusted Advisor para acompanhar o uso de memória"
+  ],
+  "c": [
+   0
+  ],
+  "e": "Memória e disco são métricas do sistema operacional e precisam do CloudWatch agent. Com a configuração no Parameter Store e uma associação do State Manager, o agente é instalado e configurado em todas as instâncias, inclusive nas novas.",
+  "w": [
+   "",
+   "O monitoramento detalhado só aumenta a frequência das métricas padrão para 1 minuto, e memória e disco não fazem parte delas.",
+   "Funciona, mas exige manter scripts em 200 instâncias e não padroniza as novas automaticamente.",
+   "O Trusted Advisor não coleta métricas de memória das instâncias."
+  ]
+ },
+ {
+  "id": "o02",
+  "lv": "cop",
+  "t": 19,
+  "k": "s",
+  "s": "Um sistema legado roda em uma única instância do Amazon EC2 com volume do EBS e não pode ser colocado em um grupo do Auto Scaling. Duas vezes neste ano, um problema no hardware do host fez a verificação de status do sistema falhar e a instância ficou inacessível até alguém agir. A empresa quer recuperação automática, mantendo o mesmo ID de instância, IP privado e volumes.\n\nQual solução atende a esses requisitos?",
+  "o": [
+   "Criar um alarme do CloudWatch na métrica StatusCheckFailed_System com a ação de recuperar a instância (recover)",
+   "Criar um alarme na métrica StatusCheckFailed_Instance com a ação de reiniciar a instância",
+   "Criar uma função do Lambda agendada que recrie a instância a partir de uma AMI a cada hora",
+   "Verificar a instância manualmente pelo AWS Health Dashboard todos os dias"
+  ],
+  "c": [
+   0
+  ],
+  "e": "A ação de recuperação move a instância para um host saudável quando a verificação de status do sistema falha, mantendo ID, IPs privados, volumes do EBS e metadados.",
+  "w": [
+   "",
+   "Falhas de status da instância indicam problemas no sistema operacional, e reiniciar não resolve falha no hardware do host.",
+   "Criaria instâncias novas com outro ID e perderia dados não salvos na AMI.",
+   "É manual e não traz recuperação automática."
+  ]
+ },
+ {
+  "id": "o03",
+  "lv": "cop",
+  "t": 19,
+  "k": "s",
+  "s": "Uma aplicação de pagamentos grava seus logs no Amazon CloudWatch Logs. A equipe de operações quer ser avisada sempre que aparecerem mais de 50 linhas com o texto \"PAYMENT_FAILED\" em um intervalo de 5 minutos, sem alterar o código da aplicação.\n\nQual solução atende a esse requisito?",
+  "o": [
+   "Criar um metric filter no grupo de logs para contar \"PAYMENT_FAILED\" e um alarme do CloudWatch sobre a métrica gerada, notificando um tópico do SNS",
+   "Consultar os logs com o CloudWatch Logs Insights a cada 5 minutos manualmente",
+   "Exportar os logs para o S3 e consultá-los com o Athena a cada hora",
+   "Ativar o AWS X-Ray na aplicação"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O metric filter transforma ocorrências de um padrão nos logs em uma métrica, e um alarme sobre essa métrica notifica quando o limite é ultrapassado.",
+  "w": [
+   "",
+   "É manual e não gera alertas.",
+   "A exportação para o S3 não é em tempo real, e consultar de hora em hora atrasa o aviso.",
+   "Exige instrumentar a aplicação e serve para rastrear requisições, não para contar mensagens de log."
+  ]
+ },
+ {
+  "id": "x01",
+  "lv": "dop",
+  "t": 15,
+  "k": "s",
+  "s": "Uma empresa tem uma conta de ferramentas com o AWS CodePipeline e contas separadas de homologação e produção. O pipeline precisa implantar stacks do CloudFormation nas outras contas. Os artefatos ficam em um bucket do S3 na conta de ferramentas e são criptografados com KMS. Hoje o deploy falha com AccessDenied ao ler os artefatos a partir das contas de destino.\n\nQual configuração resolve o problema?",
+  "o": [
+   "Usar uma chave do KMS gerenciada pelo cliente com key policy que permita as contas de destino, uma política no bucket de artefatos para essas contas e funções do IAM nas contas de destino que o pipeline assume",
+   "Usar a chave gerenciada pela AWS aws/s3 e compartilhá-la com as contas de destino",
+   "Criar usuários do IAM nas contas de destino e guardar as chaves de acesso no pipeline",
+   "Criar um pipeline separado em cada conta, copiando os artefatos manualmente"
+  ],
+  "c": [
+   0
+  ],
+  "e": "Para deploy entre contas, as contas de destino precisam ler o bucket e descriptografar com a chave, o que exige uma chave gerenciada pelo cliente com key policy adequada, e o pipeline assume roles nas contas de destino para executar o CloudFormation.",
+  "w": [
+   "",
+   "A key policy das chaves gerenciadas pela AWS não pode ser alterada para dar acesso a outras contas.",
+   "Credenciais de longo prazo no pipeline são uma má prática e desnecessárias.",
+   "Duplica pipelines e adiciona etapas manuais."
+  ]
+ },
+ {
+  "id": "x02",
+  "lv": "dop",
+  "t": 15,
+  "k": "s",
+  "s": "Uma fintech roda um serviço crítico no Amazon ECS atrás de um ALB. Ela quer que cada nova versão primeiro receba tráfego de teste por uma porta separada para validação automática, depois todo o tráfego de uma vez, e que o deploy seja revertido automaticamente se um alarme de erros 5xx disparar.\n\nQual solução atende a esses requisitos?",
+  "o": [
+   "Deploy blue/green do AWS CodeDeploy para ECS, com um listener de teste no ALB, hooks de validação e alarmes do CloudWatch para rollback automático",
+   "Rolling update do ECS com minimum healthy percent de 100%",
+   "Excluir o serviço e criá-lo de novo com a imagem nova",
+   "Atualizar a imagem manualmente e observar os logs"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O blue/green do CodeDeploy para ECS cria o novo conjunto de tarefas, expõe-no em um listener de teste para validação, troca o tráfego e reverte automaticamente com base em alarmes.",
+  "w": [
+   "",
+   "Não oferece tráfego de teste separado nem rollback por alarme.",
+   "Causa indisponibilidade.",
+   "É manual e sem rollback automático."
+  ]
+ },
+ {
+  "id": "x03",
+  "lv": "dop",
+  "t": 15,
+  "k": "s",
+  "s": "Uma aplicação roda em um grupo do Auto Scaling com 40 instâncias do EC2. Os deploys in-place com o AWS CodeDeploy reduzem a capacidade durante a atualização e, quando falham, deixam instâncias com versões misturadas. A empresa quer manter a capacidade total e voltar à versão anterior em minutos.\n\nQual estratégia atende a esses requisitos?",
+  "o": [
+   "Deploy blue/green do CodeDeploy para EC2, que cria um novo grupo do Auto Scaling com a nova versão e troca o tráfego no load balancer",
+   "Deploy in-place com a configuração AllAtOnce",
+   "Deploy in-place com OneAtATime",
+   "Atualizar a AMI e aguardar o Auto Scaling substituir as instâncias naturalmente"
+  ],
+  "c": [
+   0
+  ],
+  "e": "No blue/green, a nova versão sobe em um grupo novo e o tráfego só muda quando ela está pronta. Para reverter, basta voltar o tráfego para o grupo original.",
+  "w": [
+   "",
+   "Derruba toda a capacidade ao mesmo tempo.",
+   "Mantém mais capacidade, mas é lento e ainda deixa versões misturadas em caso de falha.",
+   "É lento e não tem controle de rollback."
+  ]
+ },
+ {
+  "id": "s01",
+  "lv": "scs",
+  "t": 25,
+  "k": "s",
+  "s": "Uma empresa tem 80 contas da AWS em uma organização no AWS Organizations. A equipe de segurança precisa centralizar os logs do AWS CloudTrail, dos VPC Flow Logs e das consultas do Amazon Route 53 Resolver de todas as contas em um formato padronizado. A equipe quer consultar os dados com ferramentas de análise de sua escolha.\n\nQual solução atenderá a esses requisitos com a MENOR sobrecarga operacional?",
+  "o": [
+   "Ative o Amazon Security Lake na organização com uma conta administradora delegada. Configure as fontes de log das contas e Regiões.",
+   "Crie streams do Amazon Data Firehose em cada conta para enviar os logs a um bucket central do S3. Escreva funções do AWS Lambda para normalizar o formato.",
+   "Envie os logs de cada conta para grupos do Amazon CloudWatch Logs na própria conta.",
+   "Ative o AWS Security Hub em todas as contas."
+  ],
+  "c": [
+   0
+  ],
+  "e": "O Security Lake coleta automaticamente logs de serviços da AWS de toda a organização, normaliza os dados no formato OCSF e os armazena em um data lake no S3 que pode ser consultado por várias ferramentas.",
+  "w": [
+   "",
+   "Funciona, mas exige criar e manter pipelines e código de normalização em 80 contas.",
+   "Os logs continuariam espalhados entre as contas, sem formato padronizado.",
+   "O Security Hub agrega achados de segurança, não os logs brutos."
+  ]
+ },
+ {
+  "id": "s02",
+  "lv": "scs",
+  "t": 25,
+  "k": "s",
+  "s": "O Amazon GuardDuty gerou um achado indicando que credenciais de uma função do IAM foram usadas de um endereço IP incomum. Um analista de segurança precisa entender rapidamente quais recursos e chamadas de API estão relacionados ao achado e como a atividade se compara ao comportamento normal da função.\n\nQual serviço o analista deve usar?",
+  "o": [
+   "Use o Amazon Detective para investigar o achado.",
+   "Use o Amazon Inspector para analisar a função do IAM.",
+   "Use o AWS Config para ver o histórico de configuração da função.",
+   "Use o AWS Trusted Advisor para verificar a função."
+  ],
+  "c": [
+   0
+  ],
+  "e": "O Detective organiza automaticamente dados de logs em grafos de comportamento e mostra as entidades e atividades relacionadas a um achado, comparando-as com o comportamento normal.",
+  "w": [
+   "",
+   "O Inspector procura vulnerabilidades de software.",
+   "O Config mostra mudanças de configuração, não o uso das credenciais.",
+   "O Trusted Advisor faz verificações de boas práticas e não investiga incidentes."
+  ]
+ },
+ {
+  "id": "s03",
+  "lv": "scs",
+  "t": 25,
+  "k": "m",
+  "s": "Um desenvolvedor publicou por engano, em um repositório público, a chave de acesso de um usuário do IAM com permissões administrativas. A equipe de segurança precisa conter o incidente e entender o impacto.\n\nQuais ações a equipe deve executar PRIMEIRO? (Escolha DUAS.)",
+  "o": [
+   "Desative a chave de acesso exposta.",
+   "Analise os eventos do AWS CloudTrail feitos com a chave de acesso para identificar as ações executadas.",
+   "Altere a senha do usuário raiz da conta.",
+   "Desative o AWS CloudTrail para evitar que o invasor veja os logs.",
+   "Exclua todos os recursos criados na conta nos últimos 30 dias."
+  ],
+  "c": [
+   0,
+   1
+  ],
+  "e": "Desativar a chave interrompe o uso indevido imediatamente, e o CloudTrail mostra o que foi feito com ela, o que orienta as próximas ações de contenção e erradicação.",
+  "w": [
+   "",
+   "",
+   "A chave exposta pertence a um usuário do IAM, não ao usuário raiz.",
+   "Eliminaria a principal fonte de evidências do incidente.",
+   "É uma ação destrutiva e desproporcional antes de entender o impacto."
+  ]
+ },
+ {
+  "id": "n01",
+  "lv": "ans",
+  "t": 30,
+  "k": "s",
+  "s": "Uma empresa conecta seu data center à AWS para cargas de trabalho críticas que exigem a máxima resiliência. A empresa precisa que a conectividade continue funcionando se um dispositivo, uma conexão ou um local inteiro do AWS Direct Connect falhar.\n\nQual solução atenderá a esses requisitos?",
+  "o": [
+   "Crie conexões do Direct Connect em dois locais diferentes, com duas conexões em dispositivos separados em cada local.",
+   "Crie duas conexões do Direct Connect no mesmo local, no mesmo dispositivo.",
+   "Crie uma conexão do Direct Connect e uma VPN Site-to-Site de backup.",
+   "Crie uma única conexão do Direct Connect com uma interface virtual pública."
+  ],
+  "c": [
+   0
+  ],
+  "e": "O modelo de máxima resiliência da AWS usa conexões em dispositivos separados em pelo menos dois locais do Direct Connect, protegendo contra falhas de dispositivo, conexão e local.",
+  "w": [
+   "",
+   "Uma falha no dispositivo ou no local derrubaria as duas conexões.",
+   "Oferece resiliência com menor custo, mas com banda e desempenho reduzidos em caso de falha, o que não é a máxima resiliência.",
+   "Não tem redundância."
+  ]
+ },
+ {
+  "id": "n02",
+  "lv": "ans",
+  "t": 30,
+  "k": "s",
+  "s": "Uma empresa adquiriu outra empresa. As VPCs das duas empresas usam blocos CIDR que se sobrepõem. Aplicativos da empresa adquirida precisam acessar somente dois serviços HTTP da empresa compradora. Renumerar as redes não é possível no curto prazo.\n\nQual solução atenderá a esses requisitos?",
+  "o": [
+   "Exponha os dois serviços como endpoint services do AWS PrivateLink atrás de um Network Load Balancer. Crie interface endpoints nas VPCs da empresa adquirida.",
+   "Crie um VPC peering entre as VPCs das duas empresas.",
+   "Anexe as VPCs das duas empresas a um AWS Transit Gateway com uma única tabela de rotas.",
+   "Crie uma VPN Site-to-Site entre as VPCs."
+  ],
+  "c": [
+   0
+  ],
+  "e": "O PrivateLink expõe serviços por interface endpoints na VPC consumidora, sem roteamento entre as redes, então a sobreposição de CIDR não é um problema.",
+  "w": [
+   "",
+   "O VPC peering não funciona com CIDRs sobrepostos.",
+   "O roteamento entre redes com CIDRs sobrepostos não funcionaria.",
+   "Também depende de roteamento entre redes sobrepostas."
+  ]
+ },
+ {
+  "id": "n03",
+  "lv": "ans",
+  "t": 30,
+  "k": "s",
+  "s": "Uma empresa está adotando IPv6 em uma VPC. As instâncias em sub-redes privadas precisam iniciar conexões IPv6 com a internet para baixar atualizações. Conexões IPv6 iniciadas da internet não devem chegar às instâncias.\n\nQual solução atenderá a esses requisitos?",
+  "o": [
+   "Crie um egress-only internet gateway. Adicione uma rota ::/0 para ele nas tabelas de rotas das sub-redes privadas.",
+   "Crie um NAT gateway e adicione uma rota ::/0 para ele.",
+   "Adicione uma rota ::/0 para o internet gateway nas tabelas de rotas privadas.",
+   "Crie um VPC endpoint para a internet."
+  ],
+  "c": [
+   0
+  ],
+  "e": "O egress-only internet gateway permite conexões IPv6 de saída e bloqueia conexões iniciadas de fora, o mesmo papel do NAT no IPv4.",
+  "w": [
+   "",
+   "O NAT gateway trata IPv4 e, para IPv6, só faz NAT64 para destinos IPv4, sem resolver o requisito.",
+   "Permitiria conexões IPv6 de entrada, já que os endereços IPv6 são públicos.",
+   "Não existe VPC endpoint para a internet."
+  ]
+ },
+ {
+  "id": "m01",
+  "lv": "mla",
+  "t": 34,
+  "k": "s",
+  "s": "Uma empresa de comércio eletrônico tem várias equipes de ciência de dados que calculam as mesmas features de clientes, como total gasto nos últimos 30 dias, de formas diferentes. As features precisam estar disponíveis com baixa latência para inferência em tempo real e também para treinamento com dados históricos.\n\nQual solução atenderá a esses requisitos?",
+  "o": [
+   "Use o Amazon SageMaker Feature Store com um online store e um offline store.",
+   "Armazene as features em arquivos CSV em um bucket do Amazon S3 compartilhado.",
+   "Recalcule as features em cada notebook antes do treinamento.",
+   "Armazene as features em uma instância do Amazon RDS consultada pelo endpoint."
+  ],
+  "c": [
+   0
+  ],
+  "e": "O Feature Store centraliza as features. O online store atende inferência de baixa latência, e o offline store guarda o histórico para treinamento, com consistência entre os dois.",
+  "w": [
+   "",
+   "Não oferece leitura de baixa latência para inferência nem gestão centralizada das features.",
+   "Mantém as inconsistências entre as equipes.",
+   "Não oferece o armazenamento histórico para treinamento de forma integrada."
+  ]
+ },
+ {
+  "id": "m02",
+  "lv": "mla",
+  "t": 34,
+  "k": "s",
+  "s": "Uma empresa tem 500.000 imagens de produtos sem rótulos e precisa rotulá-las para treinar um modelo de classificação. A empresa quer combinar rotuladores humanos com rotulagem automática para reduzir custos.\n\nQual solução atenderá a esses requisitos?",
+  "o": [
+   "Use o Amazon SageMaker Ground Truth com rotulagem automatizada de dados.",
+   "Use o Amazon Rekognition para rotular todas as imagens automaticamente.",
+   "Contrate rotuladores e organize o trabalho em planilhas.",
+   "Use o Amazon Comprehend para rotular as imagens."
+  ],
+  "c": [
+   0
+  ],
+  "e": "O Ground Truth gerencia fluxos de rotulagem humana e usa aprendizado ativo para rotular automaticamente parte dos dados, reduzindo custos.",
+  "w": [
+   "",
+   "O Rekognition não conhece as categorias específicas da empresa sem um modelo treinado.",
+   "É manual, lento e não reduz custos com automação.",
+   "O Comprehend analisa texto, não imagens."
+  ]
+ },
+ {
+  "id": "m03",
+  "lv": "mla",
+  "t": 34,
+  "k": "s",
+  "s": "Um engenheiro de ML está treinando um modelo para detectar transações fraudulentas. Apenas 0,3% dos exemplos de treinamento são fraudes. O modelo tem 99,7% de acurácia, mas não detecta quase nenhuma fraude.\n\nQual ação melhorará a capacidade do modelo de detectar fraudes?",
+  "o": [
+   "Aplique técnicas de reamostragem, como oversampling da classe minoritária com SMOTE, ou atribua pesos maiores à classe de fraude.",
+   "Remova as transações fraudulentas do conjunto de treinamento.",
+   "Aumente o número de épocas de treinamento sem alterar os dados.",
+   "Use a acurácia como única métrica de avaliação."
+  ],
+  "c": [
+   0
+  ],
+  "e": "Reamostragem e pesos por classe fazem o modelo dar mais importância à classe minoritária, melhorando o recall das fraudes.",
+  "w": [
+   "",
+   "O modelo não teria exemplos da classe que precisa detectar.",
+   "Não resolve o desbalanceamento e pode causar overfitting.",
+   "A acurácia esconde o problema em dados desbalanceados."
+  ]
+ },
+ {
+  "id": "b01",
+  "lv": "aib",
+  "t": 39,
+  "k": "s",
+  "s": "Uma rede de varejo listou 15 ideias de uso de IA. O comitê executivo tem orçamento para financiar apenas 3 iniciativas no próximo ano e quer escolher aquelas com mais chance de gerar resultado.\n\nQual abordagem o comitê deve usar para priorizar as ideias?",
+  "o": [
+   "Avalie cada ideia pelo valor de negócio esperado e pela viabilidade, considerando dados disponíveis, complexidade e riscos. Priorize as ideias de alto valor e alta viabilidade.",
+   "Escolha as ideias que usam os modelos de IA mais avançados.",
+   "Escolha as ideias propostas pelas áreas com mais orçamento.",
+   "Financie as 15 ideias com orçamentos menores para ver quais funcionam."
+  ],
+  "c": [
+   0
+  ],
+  "e": "Uma matriz de valor e viabilidade direciona o investimento para iniciativas com impacto mensurável e boa chance de execução.",
+  "w": [
+   "",
+   "A sofisticação da tecnologia não garante valor de negócio.",
+   "O orçamento da área não indica o valor da iniciativa.",
+   "Pulverizar o orçamento reduz a chance de qualquer iniciativa chegar à produção."
+  ]
+ },
+ {
+  "id": "b02",
+  "lv": "aib",
+  "t": 39,
+  "k": "s",
+  "s": "Uma empresa de seguros quer oferecer aos funcionários um assistente que responda perguntas sobre documentos internos. O caso de uso é comum no mercado e não é um diferencial competitivo. A empresa quer resultados em semanas.\n\nQual abordagem a empresa deve escolher?",
+  "o": [
+   "Adote um serviço gerenciado de IA generativa pronto para uso que se conecte às fontes de dados da empresa.",
+   "Treine um modelo de linguagem próprio do zero.",
+   "Contrate uma equipe de pesquisa em IA para desenvolver uma solução proprietária.",
+   "Adie a iniciativa até que surja uma tecnologia mais madura."
+  ],
+  "c": [
+   0
+  ],
+  "e": "Para casos de uso comuns, sem diferenciação, uma solução gerenciada entrega valor mais rápido e com menor custo e risco do que construir do zero.",
+  "w": [
+   "",
+   "Seria caro, demorado e desnecessário para um caso de uso comum.",
+   "Exige meses e alto investimento sem gerar diferencial.",
+   "Adia um valor que já pode ser obtido."
+  ]
+ },
+ {
+  "id": "b03",
+  "lv": "aib",
+  "t": 39,
+  "k": "s",
+  "s": "Uma empresa vai lançar um piloto de IA para reduzir o tempo de atendimento ao cliente. A diretoria quer saber, ao final do piloto, se a iniciativa gerou o valor esperado.\n\nO que a equipe deve fazer ANTES de iniciar o piloto?",
+  "o": [
+   "Defina as métricas de sucesso e meça a linha de base atual, como o tempo médio de atendimento e a satisfação dos clientes.",
+   "Escolha o modelo de IA com a melhor pontuação em benchmarks públicos.",
+   "Divulgue o piloto para todos os clientes.",
+   "Defina o orçamento de marketing do lançamento."
+  ],
+  "c": [
+   0
+  ],
+  "e": "Sem métricas definidas e uma linha de base medida antes, não é possível comprovar o impacto do piloto.",
+  "w": [
+   "",
+   "Benchmarks públicos não medem o valor para o negócio.",
+   "Aumenta o risco e não ajuda a medir o resultado.",
+   "Não define como o sucesso será medido."
+  ]
+ }
+]
