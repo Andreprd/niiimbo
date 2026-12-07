@@ -970,5 +970,543 @@
    "Com 2 TB, exportar e importar levaria horas com a aplicação parada.",
    "Funciona com pouca parada, mas exige criar e acompanhar instâncias de replicação e tarefas, ou seja, mais esforço que a réplica do Aurora."
   ]
+ },
+ {
+  "id": "a43",
+  "lv": "saa",
+  "t": 2,
+  "k": "s",
+  "s": "Uma rede de academias quer analisar o uso do app em quase tempo real. O app envia eventos de clique em JSON, cerca de 5 MB por segundo nos horários de pico, e a equipe de dados precisa desses eventos no Amazon S3 em até 5 minutos, já convertidos para Parquet. A equipe é pequena e não quer gerenciar servidores, shards nem código de consumo.\n\nQual solução atende a esses requisitos com o MENOR esforço operacional?",
+  "o": [
+   "Enviar os eventos para o Amazon Data Firehose com conversão de formato para Parquet e o Amazon S3 como destino",
+   "Enviar os eventos para o Amazon Kinesis Data Streams e escrever uma aplicação no Amazon EC2 que leia os shards, converta para Parquet e grave no S3",
+   "Enviar os eventos para uma fila do Amazon SQS e usar uma função do AWS Lambda que grave cada mensagem como um objeto no S3",
+   "Gravar os eventos em uma tabela do Amazon DynamoDB e exportar a tabela para o S3 uma vez por dia"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O Firehose é totalmente gerenciado: recebe o fluxo, agrupa os dados em buffers de tempo ou tamanho, converte JSON para Parquet usando um schema do AWS Glue e entrega no S3, sem shards nem código de consumo para manter.",
+  "w": [
+   "",
+   "Funciona, mas exige dimensionar shards e manter uma aplicação de consumo em servidores, exatamente o que a equipe quer evitar.",
+   "Gera milhões de objetos pequenos em JSON, sem a conversão para Parquet, e ainda exige código para agrupar os dados.",
+   "A exportação diária não atende ao prazo de 5 minutos, e o DynamoDB não é o serviço certo para ingestão de fluxo de eventos."
+  ]
+ },
+ {
+  "id": "a44",
+  "lv": "saa",
+  "t": 5,
+  "k": "s",
+  "s": "Uma plataforma de pagamentos usa o Amazon Aurora MySQL em us-east-1. Para cumprir uma exigência regulatória, ela precisa de recuperação de desastres em outra Região com RPO de poucos segundos e RTO de poucos minutos. Durante a operação normal, a Região secundária deve atender consultas de leitura de relatórios para usuários na Europa.\n\nQual solução atende a esses requisitos?",
+  "o": [
+   "Criar um Amazon Aurora Global Database com um cluster secundário em eu-west-1 e promovê-lo em caso de desastre",
+   "Agendar snapshots automáticos do Aurora a cada hora e copiá-los para eu-west-1",
+   "Ativar o Multi-AZ no cluster Aurora em us-east-1 e criar réplicas em três zonas de disponibilidade",
+   "Usar o AWS Database Migration Service com replicação contínua para uma instância do Amazon RDS for MySQL em eu-west-1"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O Aurora Global Database replica o armazenamento para outra Região com latência típica abaixo de 1 segundo, permite leituras no cluster secundário e pode promovê-lo a primário em cerca de um minuto, atendendo ao RPO e ao RTO pedidos.",
+  "w": [
+   "",
+   "Snapshots a cada hora geram um RPO de até uma hora, e restaurar um snapshot leva bem mais do que alguns minutos.",
+   "Multi-AZ protege contra a falha de uma zona de disponibilidade, mas tudo continua na mesma Região.",
+   "Pode funcionar para replicação, mas o atraso costuma ser maior, a promoção é manual e exige mais operação do que o recurso nativo do Aurora."
+  ]
+ },
+ {
+  "id": "a45",
+  "lv": "saa",
+  "t": 2,
+  "k": "s",
+  "s": "Uma empresa de seguros roda seu portal de clientes em us-east-1 e mantém uma cópia completa, normalmente sem tráfego, em us-west-2. Quando o portal principal ficar indisponível, os usuários devem ser direcionados automaticamente para us-west-2, sem intervenção manual. Os registros DNS ficam no Amazon Route 53.\n\nQual configuração atende a esse requisito?",
+  "o": [
+   "Usar a política de roteamento de failover no Route 53, com um registro primário para us-east-1 associado a uma verificação de integridade e um registro secundário para us-west-2",
+   "Usar a política de roteamento ponderada, com peso 50 para cada Região",
+   "Usar a política de roteamento simples com os dois endereços no mesmo registro",
+   "Usar a política de roteamento por geolocalização, direcionando a América do Norte para us-east-1 e o resto do mundo para us-west-2"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O roteamento de failover é feito para ambientes ativo-passivo: enquanto a verificação de integridade do primário estiver saudável, o Route 53 responde com ele; quando ela falha, passa a responder com o secundário automaticamente.",
+  "w": [
+   "",
+   "Dividiria o tráfego entre as duas Regiões o tempo todo, e o ambiente secundário deveria ficar sem tráfego.",
+   "O roteamento simples não usa verificações de integridade e devolve os endereços sem considerar se estão funcionando.",
+   "Mandaria parte dos usuários para us-west-2 o tempo todo e não reage a falhas da Região principal."
+  ]
+ },
+ {
+  "id": "a46",
+  "lv": "saa",
+  "t": 3,
+  "k": "s",
+  "s": "Uma empresa de arquitetura está migrando para a AWS um servidor de arquivos Windows usado por 300 projetistas. Os arquivos são acessados pelo protocolo SMB, as permissões vêm de grupos do Microsoft Active Directory e os usuários precisam continuar mapeando a pasta como uma unidade de rede. A empresa quer um serviço gerenciado.\n\nQual serviço atende a esses requisitos?",
+  "o": [
+   "Amazon FSx for Windows File Server integrado ao Active Directory",
+   "Amazon Elastic File System (Amazon EFS) montado nas estações de trabalho",
+   "Amazon S3 com o AWS Transfer Family",
+   "Volumes do Amazon EBS Multi-Attach anexados a várias instâncias do Amazon EC2"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O FSx for Windows File Server oferece compartilhamentos SMB nativos do Windows, com permissões NTFS e integração ao Active Directory, como um serviço totalmente gerenciado.",
+  "w": [
+   "",
+   "O EFS usa o protocolo NFS e foi pensado para clientes Linux; não oferece SMB nem permissões baseadas em grupos do Active Directory.",
+   "O Transfer Family oferece SFTP, FTPS e FTP, não compartilhamentos SMB para mapear como unidade de rede.",
+   "O Multi-Attach serve para volumes io1 e io2 com sistemas de arquivos próprios para cluster; não é um servidor de arquivos para estações Windows."
+  ]
+ },
+ {
+  "id": "a47",
+  "lv": "saa",
+  "t": 0,
+  "k": "s",
+  "s": "Uma indústria tem servidores on-premises que gravam relatórios de produção em compartilhamentos NFS. A empresa quer guardar esses arquivos no Amazon S3 para análise e retenção de longo prazo, mas as aplicações locais não podem ser alteradas e devem continuar gravando em um compartilhamento NFS. Os arquivos mais recentes devem ser lidos com baixa latência no local.\n\nQual solução atende a esses requisitos?",
+  "o": [
+   "Implantar o Amazon S3 File Gateway do AWS Storage Gateway no data center e apontar as aplicações para o compartilhamento NFS que ele oferece",
+   "Instalar a AWS CLI nos servidores e agendar um comando aws s3 sync a cada hora",
+   "Usar um AWS Snowball Edge todos os meses para enviar os arquivos ao S3",
+   "Montar um sistema de arquivos do Amazon EFS nos servidores on-premises por meio de uma VPN"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O S3 File Gateway expõe um compartilhamento NFS ou SMB no local, guarda os arquivos como objetos no S3 e mantém um cache local para os dados mais acessados, sem mudar as aplicações.",
+  "w": [
+   "",
+   "Exige agendar e monitorar scripts, e as aplicações continuariam dependentes do armazenamento local, sem cache integrado ao S3.",
+   "O Snowball serve para migrações em lote; um envio mensal não atende a um fluxo contínuo de arquivos.",
+   "Os dados ficariam no EFS, não no S3, e o acesso pela VPN não teria o cache local de baixa latência."
+  ]
+ },
+ {
+  "id": "a48",
+  "lv": "saa",
+  "t": 0,
+  "k": "s",
+  "s": "Uma empresa de varejo conecta seu data center à AWS por um AWS Direct Connect de 1 Gbps. A diretoria quer uma conexão de reserva para o caso de falha do Direct Connect. O tráfego de reserva pode ter desempenho menor e trafegar pela internet, desde que seja criptografado, e o custo deve ser o MENOR possível.\n\nQual solução atende a esses requisitos?",
+  "o": [
+   "Configurar uma AWS Site-to-Site VPN como conexão de reserva para o mesmo virtual private gateway ou transit gateway",
+   "Contratar uma segunda conexão Direct Connect de 1 Gbps em outro local da AWS",
+   "Criar um VPC peering entre a VPC e o data center",
+   "Usar o AWS Global Accelerator para encaminhar o tráfego do data center até a VPC"
+  ],
+  "c": [
+   0
+  ],
+  "e": "A Site-to-Site VPN cria túneis IPsec criptografados pela internet, é barata e pode servir de reserva para o Direct Connect: com BGP, o tráfego passa para a VPN quando o Direct Connect cai.",
+  "w": [
+   "",
+   "Daria mais desempenho e resiliência, mas custa bem mais, e o enunciado aceita desempenho menor para reduzir o custo.",
+   "O VPC peering conecta duas VPCs; não liga um data center on-premises à AWS.",
+   "O Global Accelerator otimiza o acesso de usuários a aplicações na AWS; não é uma conexão híbrida entre redes."
+  ]
+ },
+ {
+  "id": "a49",
+  "lv": "saa",
+  "t": 1,
+  "k": "s",
+  "s": "Uma empresa usa o AWS Organizations com dezenas de contas. Por exigência de residência de dados, nenhuma conta pode criar recursos fora das Regiões sa-east-1 e us-east-1, nem mesmo usuários com permissões de administrador nas contas-membro. A regra deve valer automaticamente para contas novas.\n\nQual solução atende a esses requisitos?",
+  "o": [
+   "Criar uma service control policy (SCP) que negue ações quando aws:RequestedRegion não for sa-east-1 ou us-east-1 e anexá-la à raiz da organização",
+   "Criar uma política do IAM com a mesma condição e anexá-la a todos os usuários e roles de cada conta",
+   "Ativar o AWS Config com uma regra que detecte recursos em outras Regiões e envie um alerta",
+   "Desativar as outras Regiões nas configurações de cada conta usando o console"
+  ],
+  "c": [
+   0
+  ],
+  "e": "Uma SCP define o limite máximo de permissões de todas as contas em que se aplica, inclusive para administradores. Anexada à raiz, ela também vale para contas criadas depois. Na prática, essa SCP costuma excluir serviços globais, como o IAM, da negação.",
+  "w": [
+   "",
+   "Administradores conseguem remover ou contornar políticas do IAM na própria conta, e seria preciso lembrar de aplicá-las em cada nova identidade.",
+   "O AWS Config detecta e alerta, mas não impede que o recurso seja criado.",
+   "Só é possível desativar Regiões que vêm desativadas por padrão; as Regiões padrão não podem ser desligadas, e a configuração seria manual em cada conta."
+  ]
+ },
+ {
+  "id": "a50",
+  "lv": "saa",
+  "t": 1,
+  "k": "s",
+  "s": "Uma empresa de RH guarda no Amazon S3 milhões de documentos enviados por candidatos, como currículos e comprovantes. A equipe de compliance suspeita que alguns arquivos tenham dados pessoais sensíveis, como CPF e números de cartão, e quer identificar automaticamente quais buckets e objetos contêm esses dados.\n\nQual serviço atende a esse requisito com o MENOR esforço?",
+  "o": [
+   "Amazon Macie",
+   "Amazon GuardDuty",
+   "Amazon Inspector",
+   "AWS Security Hub"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O Macie usa aprendizado de máquina e identificadores de dados gerenciados para descobrir e classificar dados sensíveis, como dados pessoais e financeiros, em buckets do S3.",
+  "w": [
+   "",
+   "O GuardDuty detecta ameaças e comportamentos suspeitos, como acessos anômalos; não classifica o conteúdo dos objetos.",
+   "O Inspector procura vulnerabilidades em instâncias EC2, imagens de contêiner e funções Lambda, não dados sensíveis no S3.",
+   "O Security Hub centraliza achados de outros serviços; sozinho, ele não analisa o conteúdo dos objetos."
+  ]
+ },
+ {
+  "id": "a51",
+  "lv": "saa",
+  "t": 4,
+  "k": "s",
+  "s": "Um laboratório de bioinformática roda análises em lote que levam de 2 a 6 horas. Os jobs gravam checkpoints no Amazon S3 e podem ser reiniciados a partir do último checkpoint sem perder o trabalho. Não há prazo rígido para terminar, e a prioridade é reduzir ao máximo o custo de computação.\n\nQual opção atende a esses requisitos de forma MAIS econômica?",
+  "o": [
+   "Usar instâncias Spot em um grupo do Auto Scaling com vários tipos de instância e a estratégia de alocação price-capacity-optimized",
+   "Usar instâncias sob demanda com um Compute Savings Plan de 3 anos",
+   "Comprar Reserved Instances padrão para a capacidade máxima usada pelos jobs",
+   "Usar hosts dedicados para os jobs"
+  ],
+  "c": [
+   0
+  ],
+  "e": "As instâncias Spot custam até 90% menos que as sob demanda e servem bem para cargas tolerantes a interrupção. Diversificar os tipos de instância e usar a estratégia price-capacity-optimized reduz as interrupções.",
+  "w": [
+   "",
+   "Gera desconto, mas compromete o uso por 3 anos e fica bem mais caro que Spot para uma carga que tolera interrupções.",
+   "Paga a capacidade máxima o tempo todo, mesmo quando não há jobs rodando.",
+   "Os hosts dedicados são a opção mais cara e só se justificam por exigência de licenciamento ou de isolamento físico."
+  ]
+ },
+ {
+  "id": "a52",
+  "lv": "saa",
+  "t": 4,
+  "k": "s",
+  "s": "Um escritório de advocacia precisa guardar por 10 anos cópias digitalizadas de processos encerrados. Os arquivos quase nunca são consultados; quando são, o escritório aceita esperar até 48 horas para recebê-los. A prioridade é o MENOR custo de armazenamento.\n\nQual classe de armazenamento do Amazon S3 atende a esses requisitos?",
+  "o": [
+   "S3 Glacier Deep Archive",
+   "S3 Glacier Instant Retrieval",
+   "S3 Standard-Infrequent Access",
+   "S3 One Zone-Infrequent Access"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O Glacier Deep Archive é a classe mais barata do S3, feita para retenção de longo prazo de dados raramente acessados. A recuperação padrão leva até 12 horas e a recuperação em lote até 48 horas, o que cabe no prazo aceito.",
+  "w": [
+   "",
+   "Entrega os dados em milissegundos, mas o armazenamento custa mais; pagar por acesso imediato não faz sentido com 48 horas de tolerância.",
+   "Foi pensada para dados acessados com pouca frequência, mas com acesso imediato, e custa bem mais que as classes de arquivamento.",
+   "Guarda os dados em uma única zona de disponibilidade, o que é arriscado para 10 anos de retenção, e ainda é mais caro que o Deep Archive."
+  ]
+ },
+ {
+  "id": "a53",
+  "lv": "saa",
+  "t": 6,
+  "k": "s",
+  "s": "Uma empresa mantém uma instância do Amazon EC2 ligada 24 horas por dia só para rodar, via cron, um script de 3 minutos que gera um relatório toda madrugada e o envia por e-mail. A empresa quer reduzir custo e manutenção, sem servidores para atualizar.\n\nQual solução atende a esses requisitos?",
+  "o": [
+   "Transformar o script em uma função do AWS Lambda e agendá-la com o Amazon EventBridge Scheduler",
+   "Mover o script para um contêiner no Amazon ECS com um serviço que fique sempre em execução",
+   "Trocar a instância por uma instância menor da família T e manter o cron",
+   "Usar o AWS Batch com um ambiente de computação gerenciado de instâncias sob demanda sempre ligado"
+  ],
+  "c": [
+   0
+  ],
+  "e": "Uma tarefa curta e agendada combina com o Lambda, que cobra só pelo tempo de execução, e o EventBridge Scheduler dispara a função no horário definido, sem servidor para manter.",
+  "w": [
+   "",
+   "Um serviço sempre em execução continuaria pagando 24 horas por dia por uma tarefa de 3 minutos.",
+   "Reduz o custo, mas a instância continua ligada o dia inteiro e ainda precisa de atualizações e manutenção.",
+   "O Batch serve para cargas em lote maiores; manter a capacidade sempre ligada repete o problema da instância ociosa."
+  ]
+ },
+ {
+  "id": "a54",
+  "lv": "saa",
+  "t": 6,
+  "k": "s",
+  "s": "Uma seguradora automatiza o processamento de sinistros. O fluxo tem várias etapas: validar documentos, calcular a indenização, aguardar a aprovação de um analista humano, que pode levar dias, e efetuar o pagamento. Cada etapa precisa de novas tentativas automáticas em caso de erro, e a empresa quer visualizar o estado de cada sinistro.\n\nQual serviço é o MAIS adequado para orquestrar esse fluxo?",
+  "o": [
+   "AWS Step Functions com integrações de serviço e um padrão de espera por token de callback para a aprovação",
+   "Uma única função do AWS Lambda que executa todas as etapas em sequência",
+   "Filas do Amazon SQS encadeadas, uma para cada etapa",
+   "Uma regra do Amazon EventBridge para cada etapa"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O Step Functions orquestra fluxos com estados, novas tentativas configuráveis e tratamento de erros. Fluxos padrão podem durar até um ano e esperar por uma ação humana usando um token de callback, com visualização do estado de cada execução.",
+  "w": [
+   "",
+   "Uma função do Lambda roda por no máximo 15 minutos e não consegue esperar dias pela aprovação.",
+   "As filas desacoplam as etapas, mas não oferecem visão do estado do fluxo, e a lógica de orquestração e de erros ficaria espalhada no código.",
+   "O EventBridge roteia eventos, mas não guarda o estado do fluxo nem coordena esperas longas e novas tentativas entre etapas."
+  ]
+ },
+ {
+  "id": "a55",
+  "lv": "saa",
+  "t": 2,
+  "k": "s",
+  "s": "Uma aplicação lê mensagens de uma fila padrão do Amazon SQS. Cada mensagem leva cerca de 2 minutos para ser processada. A equipe percebeu que algumas mensagens são processadas duas vezes por consumidores diferentes. O tempo limite de visibilidade da fila está no padrão de 30 segundos.\n\nQual é a forma MAIS adequada de corrigir o problema?",
+  "o": [
+   "Aumentar o tempo limite de visibilidade da fila para um valor maior que o tempo de processamento",
+   "Ativar o long polling na fila",
+   "Diminuir o período de retenção de mensagens da fila",
+   "Configurar uma fila de mensagens mortas (dead-letter queue)"
+  ],
+  "c": [
+   0
+  ],
+  "e": "Enquanto uma mensagem está sendo processada, ela fica invisível só durante o tempo limite de visibilidade. Com 30 segundos e um processamento de 2 minutos, a mensagem volta para a fila e outro consumidor a pega. Aumentar esse tempo, ou estendê-lo durante o processamento, resolve.",
+  "w": [
+   "",
+   "O long polling reduz as respostas vazias e o custo das chamadas, mas não impede que a mensagem volte a ficar visível.",
+   "A retenção define por quanto tempo a mensagem fica na fila; não tem relação com o processamento duplicado.",
+   "A fila de mensagens mortas recebe mensagens que falharam várias vezes; não evita a duplicação causada pelo tempo de visibilidade curto."
+  ]
+ },
+ {
+  "id": "a56",
+  "lv": "saa",
+  "t": 3,
+  "k": "s",
+  "s": "Uma API construída com Amazon API Gateway e AWS Lambda acessa um banco Amazon RDS for PostgreSQL. Em picos de tráfego, milhares de execuções simultâneas do Lambda abrem conexões, e o banco passa a recusar novas conexões com o erro de limite atingido. A equipe quer resolver sem reescrever a aplicação.\n\nQual solução atende a esse requisito?",
+  "o": [
+   "Colocar o Amazon RDS Proxy entre as funções do Lambda e o banco",
+   "Aumentar o tamanho da instância do RDS para a maior classe disponível",
+   "Criar réplicas de leitura e distribuir as conexões entre elas",
+   "Configurar a concorrência reservada do Lambda com o valor zero"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O RDS Proxy mantém um pool de conexões compartilhado e reaproveita conexões entre as execuções do Lambda, evitando o esgotamento do banco. A aplicação só troca o endpoint de conexão.",
+  "w": [
+   "",
+   "Aumenta o limite de conexões, mas o número de execuções simultâneas pode continuar crescendo, e o custo sobe muito.",
+   "As réplicas só atendem leituras, e cada uma continua sujeita ao mesmo problema de conexões.",
+   "Concorrência reservada igual a zero impede a função de rodar, derrubando a API."
+  ]
+ },
+ {
+  "id": "a57",
+  "lv": "saa",
+  "t": 3,
+  "k": "s",
+  "s": "Um portal de notícias usa o Amazon Aurora MySQL. Em eventos importantes, as consultas de leitura aumentam dez vezes por algumas horas e a instância de escrita fica sobrecarregada, enquanto as gravações quase não mudam. A empresa quer absorver os picos automaticamente e pagar menos fora deles.\n\nQual solução atende a esses requisitos?",
+  "o": [
+   "Adicionar réplicas do Aurora com o Aurora Auto Scaling e apontar a aplicação para o endpoint de leitura do cluster",
+   "Aumentar a classe da instância de escrita de forma permanente",
+   "Habilitar o Multi-AZ e direcionar as leituras para a instância em espera",
+   "Exportar os dados para o Amazon S3 e consultá-los com o Amazon Athena"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O Aurora Auto Scaling adiciona e remove réplicas conforme métricas como uso de CPU ou número de conexões, e o endpoint de leitura distribui as consultas entre as réplicas disponíveis.",
+  "w": [
+   "",
+   "Resolve os picos, mas paga por uma instância grande o tempo todo, e a escrita continuaria concentrando as leituras.",
+   "No Aurora, a alta disponibilidade vem das réplicas; uma instância em espera do RDS Multi-AZ clássico não atende leituras.",
+   "O Athena serve para análises sobre arquivos no S3, não para as leituras transacionais de um portal em tempo real."
+  ]
+ },
+ {
+  "id": "a58",
+  "lv": "saa",
+  "t": 1,
+  "k": "s",
+  "s": "Uma plataforma de cursos distribui videoaulas pelo Amazon CloudFront a partir de um bucket do Amazon S3. Só os alunos que pagaram podem assistir, e o acesso de cada aluno deve expirar após algumas horas. Hoje qualquer pessoa com o link consegue ver os vídeos.\n\nQual solução atende a esses requisitos?",
+  "o": [
+   "Usar URLs assinadas ou cookies assinados do CloudFront com expiração, gerados pela aplicação após verificar o pagamento, e restringir o bucket ao CloudFront com OAC",
+   "Tornar o bucket público e esconder os links dentro da área do aluno",
+   "Usar o AWS WAF para bloquear endereços IP de fora do Brasil",
+   "Ativar a criptografia SSE-KMS nos objetos do bucket"
+  ],
+  "c": [
+   0
+  ],
+  "e": "URLs e cookies assinados do CloudFront liberam o conteúdo só para quem recebeu a assinatura, com data de expiração. O OAC impede que os vídeos sejam baixados direto do S3, sem passar pelo CloudFront.",
+  "w": [
+   "",
+   "Links escondidos podem ser compartilhados, e o bucket público permite acesso a qualquer pessoa.",
+   "Bloquear por país não diferencia quem pagou de quem não pagou.",
+   "A criptografia em repouso protege os dados armazenados, mas o CloudFront os entrega normalmente a qualquer um que tenha o link."
+  ]
+ },
+ {
+  "id": "a59",
+  "lv": "saa",
+  "t": 3,
+  "k": "s",
+  "s": "Um estúdio de jogos tem um jogo multiplayer que usa UDP, com servidores em três Regiões. Os jogadores reclamam de latência variável pela internet, e os clientes precisam de um conjunto fixo de endereços IP para liberar em firewalls corporativos. Se uma Região falhar, os jogadores devem ir para outra em segundos.\n\nQual serviço atende a esses requisitos?",
+  "o": [
+   "AWS Global Accelerator",
+   "Amazon CloudFront",
+   "Amazon Route 53 com roteamento por latência",
+   "Application Load Balancer em cada Região"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O Global Accelerator oferece dois IPs anycast fixos, leva o tráfego TCP e UDP para a rede da AWS no ponto de presença mais próximo e faz failover entre Regiões em segundos com base em verificações de integridade.",
+  "w": [
+   "",
+   "O CloudFront é uma CDN para HTTP e HTTPS; não acelera tráfego de jogo em UDP.",
+   "Não oferece IPs fixos, e o failover depende do cache de DNS nos clientes, que pode demorar.",
+   "O ALB trabalha só com HTTP e HTTPS, não com UDP, e cada Região teria endereços diferentes."
+  ]
+ },
+ {
+  "id": "a60",
+  "lv": "saa",
+  "t": 5,
+  "k": "s",
+  "s": "Uma empresa de logística precisa de recuperação de desastres em outra Região para o seu sistema de roteirização. O RTO aceito é de algumas horas e o RPO é de minutos. A empresa quer o MENOR custo possível enquanto não houver desastre: o banco de dados deve ser replicado continuamente, mas os servidores de aplicação não devem ficar ligados.\n\nQual estratégia de recuperação de desastres atende a esses requisitos?",
+  "o": [
+   "Pilot light: manter só o banco replicado na Região de recuperação e criar os servidores de aplicação a partir de AMIs e IaC quando houver desastre",
+   "Ativo-ativo em várias Regiões, com tráfego distribuído entre elas",
+   "Warm standby, com uma cópia reduzida de todo o ambiente sempre em execução",
+   "Backup e restauração, com snapshots diários copiados para a outra Região"
+  ],
+  "c": [
+   0
+  ],
+  "e": "No pilot light, só o núcleo do ambiente, como o banco replicado, fica ativo na Região de recuperação. Os servidores são criados quando necessário, o que mantém o custo baixo, atende a um RTO de horas e, com a replicação contínua, garante um RPO de minutos.",
+  "w": [
+   "",
+   "Tem o menor RTO, mas é a estratégia mais cara, com tudo rodando nas duas Regiões.",
+   "Mantém servidores de aplicação ligados, o que o enunciado não quer, e custa mais que o pilot light.",
+   "É a opção mais barata, mas snapshots diários geram um RPO de até 24 horas, longe dos minutos exigidos."
+  ]
+ },
+ {
+  "id": "a61",
+  "lv": "saa",
+  "t": 0,
+  "k": "s",
+  "s": "A equipe de segurança de uma empresa identificou tráfego malicioso vindo de um único endereço IP contra instâncias do Amazon EC2 em uma sub-rede pública. Ela precisa bloquear explicitamente esse IP para todas as instâncias da sub-rede, sem alterar as regras que liberam o restante do tráfego.\n\nQual solução atende a esse requisito?",
+  "o": [
+   "Adicionar uma regra de negação para o endereço IP na network ACL associada à sub-rede",
+   "Adicionar uma regra de negação para o endereço IP nos security groups das instâncias",
+   "Remover a rota para o internet gateway da tabela de rotas da sub-rede",
+   "Criar uma regra de saída no security group bloqueando o endereço IP"
+  ],
+  "c": [
+   0
+  ],
+  "e": "As network ACLs atuam na sub-rede e aceitam regras de permissão e de negação avaliadas pela ordem de número. Uma regra de negação com número menor bloqueia o IP para todas as instâncias da sub-rede.",
+  "w": [
+   "",
+   "Security groups só têm regras de permissão; não é possível criar uma regra de negação.",
+   "Derrubaria todo o acesso pela internet, inclusive dos usuários legítimos.",
+   "Security groups não têm regras de negação, e bloquear a saída não impede o tráfego de entrada."
+  ]
+ },
+ {
+  "id": "a62",
+  "lv": "saa",
+  "t": 1,
+  "k": "m",
+  "s": "Uma empresa quer eliminar o acesso por SSH às suas instâncias do Amazon EC2 Linux em sub-redes privadas. Hoje os administradores usam um bastion host com chaves SSH compartilhadas. O novo modelo deve dispensar portas de entrada abertas, chaves SSH e acesso à internet, e registrar as sessões para auditoria.\n\nQuais ações atendem a esses requisitos? (Escolha DUAS.)",
+  "o": [
+   "Anexar às instâncias um perfil de instância com a política gerenciada AmazonSSMManagedInstanceCore e usar o Session Manager do AWS Systems Manager",
+   "Criar interface VPC endpoints para os serviços ssm, ssmmessages e ec2messages na VPC",
+   "Mover o bastion host para uma sub-rede privada e liberar a porta 22 só para a VPN da empresa",
+   "Usar o EC2 Instance Connect com chaves temporárias pela internet",
+   "Criar um NAT gateway e liberar a porta 22 no security group das instâncias"
+  ],
+  "c": [
+   0,
+   1
+  ],
+  "e": "O Session Manager abre sessões de shell sem portas de entrada nem chaves SSH e pode registrar as sessões no CloudWatch Logs ou no S3. Como as instâncias não têm acesso à internet, os VPC endpoints do Systems Manager permitem que o agente fale com o serviço de forma privada.",
+  "w": [
+   "",
+   "",
+   "Continua dependendo de SSH, da porta 22 aberta e de um servidor a mais para manter.",
+   "Ainda usa SSH e a porta 22, e o acesso padrão do Instance Connect pela internet não atende às instâncias sem acesso à internet.",
+   "O NAT gateway dá saída para a internet, o que o modelo quer evitar, e abrir a porta 22 vai contra o requisito."
+  ]
+ },
+ {
+  "id": "a63",
+  "lv": "saa",
+  "t": 2,
+  "k": "m",
+  "s": "Uma gráfica on-line recebe pedidos de impressão por uma aplicação web. Cada pedido gera um processamento de imagens que leva até 1 minuto. Em datas comemorativas, o volume de pedidos aumenta muito e os servidores web ficam lentos porque processam as imagens na mesma requisição. A empresa quer que o site continue rápido e que o processamento acompanhe a demanda.\n\nQuais ações atendem a esses requisitos? (Escolha DUAS.)",
+  "o": [
+   "Enviar cada pedido para uma fila do Amazon SQS e responder ao usuário logo em seguida",
+   "Processar a fila com instâncias de trabalho em um grupo do Auto Scaling que escale pelo número de mensagens por instância",
+   "Aumentar o tamanho das instâncias web para absorver o processamento",
+   "Ativar sticky sessions no Application Load Balancer",
+   "Gravar as imagens em um volume do Amazon EBS compartilhado entre as instâncias web"
+  ],
+  "c": [
+   0,
+   1
+  ],
+  "e": "A fila desacopla o recebimento do processamento, e o site responde na hora. Os trabalhadores escalam conforme o acúmulo na fila, usando uma métrica de mensagens por instância, e acompanham os picos sem afetar o site.",
+  "w": [
+   "",
+   "",
+   "Adia o problema e gera custo alto, porque o processamento continua preso à requisição web.",
+   "Mantém o usuário na mesma instância, mas não tira o processamento pesado do servidor web.",
+   "Não desacopla o processamento, e um volume EBS comum só pode ser anexado a uma instância por vez."
+  ]
+ },
+ {
+  "id": "a64",
+  "lv": "saa",
+  "t": 2,
+  "k": "s",
+  "s": "Uma aplicação web guarda a sessão dos usuários na memória das instâncias do Amazon EC2, atrás de um Application Load Balancer. Quando o Auto Scaling remove uma instância, os usuários ligados a ela perdem o carrinho e precisam fazer login de novo. A empresa quer escalar livremente sem afetar os usuários.\n\nQual solução atende a esse requisito?",
+  "o": [
+   "Guardar as sessões em um armazenamento externo e compartilhado, como o Amazon ElastiCache for Redis, deixando as instâncias sem estado",
+   "Ativar sticky sessions no Application Load Balancer",
+   "Desativar a redução de capacidade do grupo do Auto Scaling",
+   "Guardar as sessões em um volume do Amazon EBS de cada instância"
+  ],
+  "c": [
+   0
+  ],
+  "e": "Com a sessão em um armazenamento externo, qualquer instância consegue atender qualquer usuário, e remover uma instância não perde dados. O ElastiCache oferece leitura e gravação com latência de submilissegundos para esse tipo de dado.",
+  "w": [
+   "",
+   "Mantém o usuário na mesma instância, mas a sessão continua sendo perdida quando essa instância é removida.",
+   "Evita a perda, mas a empresa paga por capacidade ociosa e deixa de escalar livremente.",
+   "O volume EBS pertence a uma instância e some com ela ou fica inacessível para as outras."
+  ]
+ },
+ {
+  "id": "a65",
+  "lv": "saa",
+  "t": 5,
+  "k": "m",
+  "s": "Uma agência de comunicação guarda no Amazon S3 as artes finais dos clientes. Recentemente, um funcionário apagou por engano uma pasta inteira, e outro sobrescreveu arquivos com versões erradas. A diretoria quer poder recuperar objetos apagados ou sobrescritos e dificultar exclusões permanentes.\n\nQuais ações atendem a esses requisitos? (Escolha DUAS.)",
+  "o": [
+   "Ativar o versionamento no bucket",
+   "Ativar o MFA Delete no bucket",
+   "Ativar o S3 Transfer Acceleration",
+   "Mudar os objetos para a classe S3 Intelligent-Tiering",
+   "Ativar a criptografia SSE-S3"
+  ],
+  "c": [
+   0,
+   1
+  ],
+  "e": "Com o versionamento, sobrescrever um objeto cria uma nova versão, e apagar só adiciona um marcador de exclusão, de modo que as versões anteriores podem ser recuperadas. O MFA Delete exige autenticação multifator para apagar versões de forma permanente ou para desativar o versionamento.",
+  "w": [
+   "",
+   "",
+   "Acelera uploads de longa distância; não protege contra exclusão.",
+   "Reduz o custo de armazenamento conforme o padrão de acesso, mas não recupera objetos apagados.",
+   "Criptografa os dados em repouso, mas não impede nem desfaz exclusões e sobrescritas."
+  ]
  }
 ]

@@ -1,14 +1,16 @@
-# ADR 0006: Banco de questões privado, servido pela API
+# ADR 0006: Banco de questões servido pela API e publicado no repositório
 
-**Status:** aceito
+**Status:** revisado (a primeira versão mantinha o banco fora do Git)
 
 ## Contexto
-O repositório é público para mostrar o código, mas o banco de questões é o principal ativo do produto.
+O banco de questões é o principal ativo do projeto. A primeira decisão foi deixá-lo só em um bucket S3 privado, com o repositório trazendo apenas exemplos. O problema: se o site saísse do ar, ninguém conseguiria usar o projeto pelo GitHub.
 
 ## Decisão
-O banco completo fica em um bucket S3 privado, enviado por `npm run questions:upload`. O repositório tem só exemplos. O sorteio acontece no servidor, e o navegador recebe apenas as questões do simulado.
+- O banco completo fica em `data/private/` no repositório, sob licença não comercial.
+- Em produção, o banco continua em um bucket S3 privado, enviado por `npm run questions:upload`. O sorteio acontece no servidor e o navegador recebe só as questões do simulado.
 
 ## Consequências
-- Clonar o repositório não dá acesso ao banco.
-- O app depende da API para funcionar; abrir o HTML direto do disco não basta (use `npm run dev`).
-- O validador roda no CI sobre os exemplos e localmente sobre o banco completo antes do envio.
+- Quem clona o repositório roda o app completo com `npm run dev`, mesmo sem o site no ar.
+- Qualquer pessoa pode copiar as questões; a proteção passa a ser a licença, não o sigilo.
+- A API continua sem expor o banco inteiro, o que evita raspagem pelo site e mantém as respostas pequenas.
+- O nome da pasta (`private`) ficou por compatibilidade com os scripts.

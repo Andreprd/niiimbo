@@ -1,4 +1,4 @@
-# Niiimbo ☁️
+# Niiimbo
 
 Simulados gratuitos para certificações AWS no formato da prova oficial, rodando em uma arquitetura serverless na AWS, com infraestrutura como código, CI/CD com OIDC e segurança em camadas.
 
@@ -52,7 +52,8 @@ Detalhes em [docs/architecture.md](docs/architecture.md).
 ```
 apps/web/          Frontend
 services/api/      Lambdas, testes e build
-data/questions/    Questões de exemplo (o banco completo fica em um S3 privado)
+data/private/      Banco completo: 364 questões em 13 certificações
+data/questions/    Amostra mínima usada nos testes
 scripts/           Servidor local, validação e envio do banco
 infra/             Terraform: bootstrap, módulos e ambiente prod
 .github/           CI, deploy, drift e Dependabot
@@ -61,10 +62,16 @@ docs/              Arquitetura, segurança, custos, ADRs e guias
 
 ## Rodar localmente
 
+Precisa do Node.js 22.18 ou mais novo.
+
 ```bash
+git clone https://github.com/Andreprd/niiimbo-aws-exam-prep.git
+cd niiimbo-aws-exam-prep
 cd services/api && npm ci && npm test && cd ../..
 npm run dev   # http://localhost:5173
 ```
+
+O servidor local usa o banco completo de `data/private` e simula a API, sem precisar de conta AWS. Se o site estiver fora do ar, este é o caminho para continuar estudando.
 
 ## Colocar no ar
 
@@ -79,7 +86,7 @@ Passo a passo em [docs/deploy.md](docs/deploy.md).
 | [0003](docs/adr/0003-oidc-no-github-actions.md) | OIDC no GitHub Actions em vez de chaves de acesso |
 | [0004](docs/adr/0004-api-atras-do-cloudfront.md) | API atrás do mesmo CloudFront do site |
 | [0005](docs/adr/0005-sa-east-1.md) | Região sa-east-1 |
-| [0006](docs/adr/0006-banco-de-questoes-privado.md) | Banco de questões privado, servido pela API |
+| [0006](docs/adr/0006-banco-de-questoes-privado.md) | Questões servidas pela API, com o banco também público no repositório |
 | [0007](docs/adr/0007-terraform-com-modulos.md) | Terraform com módulos e estado remoto |
 
 ## Roadmap
@@ -90,12 +97,20 @@ Passo a passo em [docs/deploy.md](docs/deploy.md).
 - [ ] Ambiente `dev` efêmero por pull request
 - [ ] Ampliar o banco para 65 questões próprias por prova
 
+## Como este projeto foi feito
+
+Usei IA como par de programação para acelerar a escrita do código e da documentação. As decisões de arquitetura, a revisão, o deploy na AWS e a manutenção são meus. Os problemas que encontrei pelo caminho estão em [docs/diario.md](docs/diario.md).
+
+## Sobre
+
+<!-- Escreva aqui, com as suas palavras: por que fez o projeto, o que aprendeu e o que achou mais difícil. -->
+
 ## Estudar o código
 
 Quer entender ou recriar o projeto? Siga o [guia de estudo](docs/GUIA-DE-ESTUDO.md).
 
 ## Licença e aviso
 
-Código sob [PolyForm Noncommercial 1.0.0](LICENSE): pode ler, estudar e usar sem fins comerciais. O banco completo de questões não faz parte do repositório.
+Código e questões sob [PolyForm Noncommercial 1.0.0](LICENSE): pode ler, estudar e usar sem fins comerciais. Vender, revender ou publicar as questões em produto pago não é permitido.
 
 Projeto independente, sem vínculo com a Amazon Web Services. AWS e os nomes das certificações são marcas da Amazon.com, Inc. ou de suas afiliadas. As questões são originais e não reproduzem questões das provas oficiais.

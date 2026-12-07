@@ -3,7 +3,6 @@ node_modules/
 services/api/dist/
 infra/**/.build/
 
-# Banco completo de questões: fica no S3 privado, nunca no Git
 
 # Terraform: estado, planos e variáveis com dados da conta
 **/.terraform/

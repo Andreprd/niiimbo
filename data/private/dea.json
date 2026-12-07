@@ -737,5 +737,773 @@
    "É manual e atrasa os dados em até um dia.",
    "Exige código, mantém um ambiente sempre ligado e atrasa os dados em até uma hora."
   ]
+ },
+ {
+  "id": "d33",
+  "lv": "dea",
+  "t": 7,
+  "k": "s",
+  "s": "Uma empresa de logística envia a posição dos caminhões para um stream do Amazon Kinesis Data Streams. Os analistas usam o Amazon Redshift e querem consultar as posições com poucos segundos de atraso, usando SQL. Hoje, um processo grava os eventos no Amazon S3 e roda um COPY a cada hora. A empresa quer reduzir o atraso sem manter código de integração.\n\nQual solução atende a esses requisitos?",
+  "o": [
+   "Usar a ingestão de streaming do Amazon Redshift, criando uma materialized view que lê diretamente do stream do Kinesis",
+   "Reduzir o intervalo do COPY para cada minuto usando um agendamento do Amazon EventBridge",
+   "Usar o Amazon Redshift Spectrum para consultar os arquivos no S3 assim que forem gravados",
+   "Criar uma função do AWS Lambda que leia o stream e execute um INSERT no Redshift para cada evento"
+  ],
+  "c": [
+   0
+  ],
+  "e": "A ingestão de streaming do Redshift lê o Kinesis Data Streams ou o Amazon MSK direto para uma materialized view, sem passar pelo S3, com latência de segundos e sem código de integração para manter.",
+  "w": [
+   "",
+   "Diminui o atraso, mas continua dependendo do S3 como etapa intermediária, e COPYs muito frequentes de arquivos pequenos são ineficientes.",
+   "Continua dependendo da gravação no S3, e o Spectrum foi pensado para consultar grandes volumes no data lake, não para dados de segundos atrás.",
+   "INSERTs linha a linha são lentos no Redshift, que é colunar, e a empresa teria código de integração para manter."
+  ]
+ },
+ {
+  "id": "d34",
+  "lv": "dea",
+  "t": 7,
+  "k": "s",
+  "s": "Uma empresa de engenharia tem 60 TB de arquivos de projeto em um servidor NFS on-premises, que muda um pouco todos os dias. Ela quer copiar tudo para o Amazon S3 e depois manter o S3 atualizado diariamente, transferindo só o que mudou, com verificação de integridade e sem escrever scripts. O link com a AWS é de 1 Gbps.\n\nQual serviço atende a esses requisitos?",
+  "o": [
+   "AWS DataSync com um agente on-premises e uma tarefa agendada",
+   "AWS Snowball Edge com um envio por mês",
+   "AWS Transfer Family com um servidor SFTP",
+   "Amazon Kinesis Data Firehose recebendo os arquivos do servidor"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O DataSync transfere dados de NFS, SMB e outros sistemas para o S3, copia só o que mudou em cada execução, verifica a integridade dos dados e pode ser agendado, sem scripts.",
+  "w": [
+   "",
+   "Serve para migrações em lote em locais com pouca rede; com 1 Gbps e mudanças diárias, um envio por mês deixaria o S3 desatualizado.",
+   "O SFTP exige que alguém ou algum script envie os arquivos, sem detectar sozinho o que mudou.",
+   "O Firehose serve para fluxos de registros, não para sincronizar um sistema de arquivos."
+  ]
+ },
+ {
+  "id": "d35",
+  "lv": "dea",
+  "t": 7,
+  "k": "s",
+  "s": "Um centro de pesquisa precisa mover 500 TB de dados de sensores de um data center para o Amazon S3. O link com a internet é de 100 Mbps e é usado pela operação durante o dia. A migração deve terminar em poucas semanas.\n\nQual solução atende a esses requisitos?",
+  "o": [
+   "Usar vários dispositivos AWS Snowball Edge Storage Optimized para enviar os dados fisicamente",
+   "Usar o AWS DataSync pela internet com limite de banda durante o dia",
+   "Usar o Amazon S3 Transfer Acceleration nos uploads",
+   "Contratar uma AWS Site-to-Site VPN e copiar os dados com a AWS CLI"
+  ],
+  "c": [
+   0
+  ],
+  "e": "Com 100 Mbps, enviar 500 TB pela rede levaria mais de um ano. Os dispositivos Snowball transportam os dados fisicamente e permitem terminar a migração em semanas, sem ocupar o link.",
+  "w": [
+   "",
+   "O DataSync continua limitado pelos 100 Mbps; a transferência levaria muito mais do que algumas semanas.",
+   "O Transfer Acceleration melhora a rota até a AWS, mas não aumenta a banda contratada de 100 Mbps.",
+   "A VPN passa pela mesma internet de 100 Mbps e ainda acrescenta a sobrecarga da criptografia."
+  ]
+ },
+ {
+  "id": "d36",
+  "lv": "dea",
+  "t": 7,
+  "k": "s",
+  "s": "Parceiros comerciais de um banco enviam arquivos diários de conciliação por SFTP para um servidor Linux on-premises, que copia tudo para o Amazon S3. O banco quer desligar esse servidor, mas os parceiros não podem mudar seus processos nem os clientes de SFTP.\n\nQual solução atende a esses requisitos com o MENOR esforço operacional?",
+  "o": [
+   "Criar um servidor SFTP no AWS Transfer Family com o Amazon S3 como armazenamento e apontar o DNS para ele",
+   "Criar uma instância do Amazon EC2 com um servidor SFTP e um script que copie os arquivos para o S3",
+   "Pedir aos parceiros que enviem os arquivos direto para o S3 com a AWS CLI",
+   "Usar o AWS DataSync para ler os arquivos dos computadores dos parceiros"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O Transfer Family oferece SFTP totalmente gerenciado, gravando os arquivos direto no S3. Os parceiros continuam usando o mesmo protocolo e cliente.",
+  "w": [
+   "",
+   "Funciona, mas troca um servidor por outro que precisa de atualizações, monitoramento e manutenção do script.",
+   "Exigiria que os parceiros mudassem seus processos, o que não é permitido.",
+   "O DataSync precisaria de agentes nos ambientes dos parceiros, e eles não podem mudar o processo."
+  ]
+ },
+ {
+  "id": "d37",
+  "lv": "dea",
+  "t": 7,
+  "k": "s",
+  "s": "Uma empresa recebe, em horários imprevisíveis, arquivos de vendas em um prefixo do Amazon S3. Um workflow do AWS Glue precisa ser iniciado logo que cada lote chega. Hoje um agendamento roda o workflow a cada hora, mesmo sem arquivos novos, e gera atraso e custo.\n\nQual solução atende a esses requisitos?",
+  "o": [
+   "Ativar o envio de eventos do bucket para o Amazon EventBridge e usar uma regra para acionar o workflow do Glue com um gatilho de evento",
+   "Reduzir o agendamento do workflow para cada 5 minutos",
+   "Criar um crawler do AWS Glue que rode a cada 10 minutos e inicie o workflow",
+   "Usar o Amazon CloudWatch para monitorar o tamanho do bucket e iniciar o workflow quando ele crescer"
+  ],
+  "c": [
+   0
+  ],
+  "e": "Com os eventos do S3 enviados ao EventBridge, o workflow do Glue pode ser iniciado por um gatilho de evento assim que os arquivos chegam, podendo agrupar vários eventos em um lote antes de começar.",
+  "w": [
+   "",
+   "Reduz o atraso, mas executa o workflow muitas vezes sem arquivos novos, aumentando o custo.",
+   "Continua sendo agendado, e o crawler serve para atualizar o catálogo, não para detectar chegadas e iniciar workflows.",
+   "A métrica de tamanho do bucket é atualizada uma vez por dia; não serve para reagir à chegada de arquivos."
+  ]
+ },
+ {
+  "id": "d38",
+  "lv": "dea",
+  "t": 7,
+  "k": "s",
+  "s": "Uma empresa de e-commerce mantém seus pedidos em um cluster do Amazon Aurora MySQL. A equipe de analytics quer os dados no Amazon Redshift quase em tempo real, sem construir nem operar pipelines de ETL e sem afetar o desempenho do banco transacional.\n\nQual solução atende a esses requisitos?",
+  "o": [
+   "Configurar uma integração zero-ETL do Aurora MySQL com o Amazon Redshift",
+   "Criar um job do AWS Glue que leia as tabelas do Aurora a cada hora e grave no Redshift",
+   "Exportar snapshots do Aurora para o Amazon S3 diariamente e carregá-los com COPY",
+   "Usar o AWS DMS com uma instância de replicação e uma tarefa de CDC para o Redshift"
+  ],
+  "c": [
+   0
+  ],
+  "e": "A integração zero-ETL replica os dados do Aurora para o Redshift em segundos, sem pipelines para construir ou manter, e lê as mudanças sem sobrecarregar o banco transacional.",
+  "w": [
+   "",
+   "É ETL que precisa ser construído e operado, e as leituras completas a cada hora pesam no banco.",
+   "Gera atraso de até um dia e exige um processo de carga para manter.",
+   "Funciona, mas exige configurar e operar a instância e as tarefas do DMS, o que a equipe quer evitar."
+  ]
+ },
+ {
+  "id": "d39",
+  "lv": "dea",
+  "t": 7,
+  "k": "s",
+  "s": "Uma operadora de cartões precisa detectar, em tempo real, cartões com mais de 5 transações em uma janela de 1 minuto. As transações chegam a um stream do Amazon Kinesis Data Streams, e o alerta deve ser gerado em segundos. A empresa prefere um serviço gerenciado que trate estado e janelas de tempo.\n\nQual solução atende a esses requisitos?",
+  "o": [
+   "Usar o Amazon Managed Service for Apache Flink com uma aplicação que agregue as transações em janelas de 1 minuto por cartão",
+   "Usar o Amazon Data Firehose para gravar as transações no S3 e consultá-las com o Amazon Athena a cada minuto",
+   "Usar um job do AWS Glue agendado a cada hora",
+   "Carregar as transações no Amazon Redshift e criar um relatório no Amazon QuickSight"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O Managed Service for Apache Flink processa streams com estado, janelas de tempo e baixa latência, como contar transações por cartão em janelas de 1 minuto, sem servidores para gerenciar.",
+  "w": [
+   "",
+   "O Firehose agrupa dados em buffers antes de gravar, e consultas no Athena a cada minuto não entregam alertas em segundos.",
+   "Um job a cada hora está longe da detecção em tempo real.",
+   "Um relatório não gera alertas em segundos, e carregar no Redshift adiciona atraso."
+  ]
+ },
+ {
+  "id": "d40",
+  "lv": "dea",
+  "t": 7,
+  "k": "s",
+  "s": "Uma empresa precisa processar 2 milhões de arquivos JSON guardados em um prefixo do Amazon S3. Cada arquivo é validado e transformado por uma função do AWS Lambda. A empresa quer processar os arquivos em paralelo, com novas tentativas automáticas e um relatório dos itens que falharam, sem escrever código de controle.\n\nQual solução atende a esses requisitos?",
+  "o": [
+   "Usar um fluxo do AWS Step Functions com o estado Map em modo distribuído lendo os objetos do S3",
+   "Usar uma única função do Lambda que percorra todos os arquivos em um laço",
+   "Usar uma regra do Amazon EventBridge com agendamento a cada minuto",
+   "Usar uma fila do Amazon SQS com um item para cada arquivo, criada manualmente"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O Map distribuído do Step Functions lê listas de objetos do S3 e dispara milhares de execuções em paralelo, com novas tentativas, limite de falhas tolerado e exportação dos resultados para o S3.",
+  "w": [
+   "",
+   "Uma função do Lambda roda por no máximo 15 minutos e não conseguiria processar 2 milhões de arquivos em sequência.",
+   "Um agendamento não paraleliza nem controla o processamento dos arquivos.",
+   "Daria paralelismo, mas exige código para criar as mensagens, acompanhar falhas e gerar o relatório."
+  ]
+ },
+ {
+  "id": "d41",
+  "lv": "dea",
+  "t": 7,
+  "k": "s",
+  "s": "Produtores enviam pedidos para um stream do Amazon Kinesis Data Streams e uma aplicação consumidora grava cada pedido em um banco de dados. A equipe percebeu pedidos gravados em duplicidade depois de novas tentativas dos produtores e de reinícios da aplicação.\n\nQual é a forma MAIS adequada de evitar o problema?",
+  "o": [
+   "Incluir um ID único em cada pedido e tornar a gravação do consumidor idempotente, ignorando IDs já processados",
+   "Aumentar o número de shards do stream",
+   "Aumentar o período de retenção do stream para 7 dias",
+   "Trocar o Kinesis Data Streams por uma fila padrão do Amazon SQS"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O Kinesis entrega os registros pelo menos uma vez, então novas tentativas dos produtores e reinícios dos consumidores podem gerar duplicatas. A solução recomendada é um ID único por registro e um consumidor idempotente.",
+  "w": [
+   "",
+   "Mais shards aumentam a capacidade, mas não impedem registros duplicados.",
+   "A retenção define por quanto tempo os dados ficam no stream; não evita duplicatas.",
+   "Uma fila padrão do SQS também entrega pelo menos uma vez, com o mesmo risco de duplicação."
+  ]
+ },
+ {
+  "id": "d42",
+  "lv": "dea",
+  "t": 8,
+  "k": "s",
+  "s": "Uma tabela de eventos no Amazon Redshift tem 3 bilhões de linhas. Quase todas as consultas filtram um intervalo de datas na coluna event_date, como os últimos 7 dias. As consultas estão lendo muito mais blocos do que o necessário.\n\nQual mudança MAIS melhora o desempenho dessas consultas?",
+  "o": [
+   "Definir event_date como chave de ordenação (sort key) da tabela",
+   "Definir event_date como chave de distribuição com o estilo KEY",
+   "Mudar o estilo de distribuição da tabela para ALL",
+   "Criar um índice secundário na coluna event_date"
+  ],
+  "c": [
+   0
+  ],
+  "e": "Com a sort key, os dados ficam ordenados por data no disco, e os zone maps permitem ao Redshift pular os blocos fora do intervalo filtrado, lendo bem menos dados.",
+  "w": [
+   "",
+   "A chave de distribuição decide em qual fatia cada linha fica; ajuda em joins, não em filtros por intervalo. Distribuir por data ainda concentraria os dados recentes em poucas fatias.",
+   "Copiar uma tabela de 3 bilhões de linhas para todos os nós desperdiça espaço e não ajuda nos filtros.",
+   "O Redshift não usa índices secundários; o equivalente para filtros é a sort key."
+  ]
+ },
+ {
+  "id": "d43",
+  "lv": "dea",
+  "t": 8,
+  "k": "s",
+  "s": "Uma startup usa um data warehouse para relatórios que rodam só algumas horas por semana, em horários imprevisíveis. Hoje ela paga por um cluster provisionado do Amazon Redshift ligado 24 horas por dia, ocioso na maior parte do tempo, e a equipe não quer gerenciar o dimensionamento.\n\nQual solução reduz o custo com o MENOR esforço operacional?",
+  "o": [
+   "Migrar para o Amazon Redshift Serverless",
+   "Comprar nós reservados do Redshift por 3 anos",
+   "Aumentar o número de nós do cluster",
+   "Pausar e retomar o cluster manualmente antes de cada uso"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O Redshift Serverless dimensiona a capacidade automaticamente e cobra apenas enquanto há consultas em execução, o que combina com uso esporádico e imprevisível.",
+  "w": [
+   "",
+   "Dá desconto, mas mantém o pagamento por um cluster ocioso na maior parte do tempo, e ainda com compromisso de 3 anos.",
+   "Aumenta o custo sem resolver a ociosidade.",
+   "Reduz o custo, mas exige trabalho manual, e o uso imprevisível torna difícil saber quando ligar o cluster."
+  ]
+ },
+ {
+  "id": "d44",
+  "lv": "dea",
+  "t": 8,
+  "k": "s",
+  "s": "Uma empresa tem um cluster do Amazon Redshift RA3 com os dados de vendas. A equipe de finanças, em outro cluster Redshift, precisa consultar esses dados atualizados, sem copiar tabelas e sem afetar as cargas de trabalho do cluster de vendas.\n\nQual solução atende a esses requisitos?",
+  "o": [
+   "Usar o compartilhamento de dados (data sharing) do Amazon Redshift entre os dois clusters",
+   "Exportar as tabelas com UNLOAD todas as noites e carregá-las com COPY no cluster de finanças",
+   "Criar um snapshot do cluster de vendas e restaurá-lo para a equipe de finanças",
+   "Dar à equipe de finanças acesso direto ao cluster de vendas"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O data sharing permite que um cluster consumidor leia dados de outro cluster, sempre atualizados, sem copiar. As consultas usam a computação do cluster consumidor, sem afetar o produtor.",
+  "w": [
+   "",
+   "Copia os dados, que ficam desatualizados entre uma carga e outra.",
+   "Gera uma cópia parada no tempo, que precisaria ser refeita a cada atualização.",
+   "As consultas de finanças disputariam recursos com as cargas de trabalho do cluster de vendas."
+  ]
+ },
+ {
+  "id": "d45",
+  "lv": "dea",
+  "t": 8,
+  "k": "s",
+  "s": "Um data lake no Amazon S3 guarda os dados brutos em uma zona raw e os dados tratados em uma zona curated. Os dados brutos só são relidos em reprocessamentos raros, depois de 90 dias, e precisam ser mantidos por 5 anos. A empresa quer reduzir o custo de armazenamento sem esforço manual.\n\nQual solução atende a esses requisitos?",
+  "o": [
+   "Criar uma regra de ciclo de vida do S3 no prefixo raw que mova os objetos para o S3 Glacier Flexible Retrieval após 90 dias e os exclua após 5 anos",
+   "Mover manualmente os dados brutos para outro bucket todo trimestre",
+   "Ativar o versionamento no bucket",
+   "Converter os dados brutos para Parquet e mantê-los no S3 Standard"
+  ],
+  "c": [
+   0
+  ],
+  "e": "As regras de ciclo de vida mudam a classe de armazenamento e excluem objetos automaticamente, por prefixo e idade, mantendo os dados brutos baratos durante a retenção e apagando-os ao final.",
+  "w": [
+   "",
+   "É trabalho manual, e mudar de bucket não reduz o custo se a classe continuar a mesma.",
+   "O versionamento guarda versões antigas e tende a aumentar o custo.",
+   "Reduz um pouco o volume, mas mantém tudo na classe mais cara e altera os dados brutos, que devem ser preservados como chegaram."
+  ]
+ },
+ {
+  "id": "d46",
+  "lv": "dea",
+  "t": 8,
+  "k": "s",
+  "s": "Uma tabela do Amazon DynamoDB registra leituras de sensores com a chave de partição device_type. Existem só 5 tipos de dispositivo, e um deles gera 80% das gravações. A tabela sofre throttling mesmo com capacidade total de sobra.\n\nQual mudança resolve o problema?",
+  "o": [
+   "Usar uma chave de partição com alta cardinalidade, como device_id, ou adicionar um sufixo aleatório à chave para distribuir as gravações",
+   "Aumentar a capacidade de gravação provisionada da tabela",
+   "Criar um índice secundário global com device_type como chave",
+   "Ativar o DynamoDB Streams na tabela"
+  ],
+  "c": [
+   0
+  ],
+  "e": "Com poucos valores de chave de partição e um muito mais usado, as gravações se concentram em uma partição quente. Uma chave de alta cardinalidade, ou o sharding com sufixo, espalha as gravações entre partições.",
+  "w": [
+   "",
+   "A capacidade é distribuída entre partições, e cada partição tem um limite próprio; aumentar o total não resolve a concentração.",
+   "O índice herda a mesma concentração e ainda consome capacidade de gravação extra.",
+   "O Streams captura as alterações; não muda a distribuição das gravações."
+  ]
+ },
+ {
+  "id": "d47",
+  "lv": "dea",
+  "t": 8,
+  "k": "s",
+  "s": "Uma tabela do Amazon DynamoDB de pedidos usa order_id como chave de partição. Um novo requisito exige listar os pedidos de um cliente por data, com baixa latência. Hoje a aplicação faz um Scan na tabela inteira, que é lento e caro.\n\nQual solução atende a esse requisito?",
+  "o": [
+   "Criar um índice secundário global com customer_id como chave de partição e order_date como chave de classificação, e usar Query no índice",
+   "Aumentar a capacidade de leitura da tabela para acelerar o Scan",
+   "Criar um índice secundário local com customer_id como chave de classificação",
+   "Exportar a tabela para o Amazon S3 e consultar com o Amazon Athena"
+  ],
+  "c": [
+   0
+  ],
+  "e": "Um GSI cria um novo padrão de acesso com outra chave de partição. Com customer_id e order_date, uma Query retorna os pedidos de um cliente em ordem de data, lendo só os itens necessários.",
+  "w": [
+   "",
+   "O Scan continua lendo a tabela inteira; mais capacidade só aumenta o custo.",
+   "Um LSI mantém a mesma chave de partição da tabela, order_id, e só pode ser criado junto com a tabela.",
+   "O Athena serve para análises, não para consultas de baixa latência na aplicação."
+  ]
+ },
+ {
+  "id": "d48",
+  "lv": "dea",
+  "t": 8,
+  "k": "s",
+  "s": "Uma empresa guarda 50 TB de logs em CSV compactado com gzip no Amazon S3 e paga caro pelas consultas do Amazon Athena, que leem poucas colunas de tabelas com mais de 100 colunas.\n\nQual mudança MAIS reduz o custo das consultas?",
+  "o": [
+   "Converter os dados para Apache Parquet com compressão Snappy",
+   "Trocar a compressão de gzip para bzip2 e manter o CSV",
+   "Mover os dados para a classe S3 Standard-Infrequent Access",
+   "Aumentar o limite de dados por consulta do workgroup"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O Parquet é colunar: o Athena lê só as colunas usadas na consulta e aproveita estatísticas para pular dados. Como o Athena cobra pelo volume lido, o custo cai bastante.",
+  "w": [
+   "",
+   "Muda só a compressão; o CSV continua sendo lido por inteiro, com todas as colunas.",
+   "Reduz o custo de armazenamento, mas não o volume lido pelas consultas, e ainda cobra pela recuperação.",
+   "Só controla quanto uma consulta pode ler; não reduz o custo."
+  ]
+ },
+ {
+  "id": "d49",
+  "lv": "dea",
+  "t": 8,
+  "k": "s",
+  "s": "Dashboards do Amazon QuickSight executam, centenas de vezes por dia, a mesma agregação de vendas por região e por dia sobre uma tabela de bilhões de linhas no Amazon Redshift. As consultas são lentas e consomem muitos recursos. Os dados recebem novas cargas a cada hora.\n\nQual solução atende a esse cenário?",
+  "o": [
+   "Criar uma materialized view com a agregação e ativar a atualização automática",
+   "Criar uma view comum com a agregação",
+   "Aumentar o número de nós do cluster",
+   "Exportar a agregação para um arquivo CSV a cada hora"
+  ],
+  "c": [
+   0
+  ],
+  "e": "A materialized view guarda o resultado pré-calculado da agregação, e as consultas leem esse resultado em vez de processar bilhões de linhas. A atualização automática a mantém em dia após as cargas.",
+  "w": [
+   "",
+   "Uma view comum só guarda a definição; a agregação continua sendo calculada a cada consulta.",
+   "Pode deixar as consultas mais rápidas, mas aumenta o custo e continua refazendo o mesmo cálculo centenas de vezes.",
+   "Cria um processo extra para manter e tira os dados do Redshift, onde os dashboards consultam."
+  ]
+ },
+ {
+  "id": "d50",
+  "lv": "dea",
+  "t": 8,
+  "k": "s",
+  "s": "Uma empresa de SaaS quer que a equipe de suporte pesquise, em segundos, textos livres nos logs de aplicação, como mensagens de erro e IDs de clientes, com busca por relevância e filtros. O volume é de 200 GB por dia, e os logs mais consultados são os dos últimos 30 dias.\n\nQual serviço é o MAIS adequado?",
+  "o": [
+   "Amazon OpenSearch Service",
+   "Amazon Redshift",
+   "Amazon DynamoDB",
+   "Amazon RDS for MySQL"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O OpenSearch indexa texto livre e faz buscas por relevância, com filtros e agregações, em segundos. Ele é muito usado para análise de logs.",
+  "w": [
+   "",
+   "Foi pensado para consultas analíticas em SQL sobre dados estruturados, não para busca de texto livre por relevância.",
+   "É um banco chave-valor; buscar texto livre exigiria Scans caros e lentos.",
+   "A busca de texto do MySQL não escala bem para 200 GB por dia de logs."
+  ]
+ },
+ {
+  "id": "d51",
+  "lv": "dea",
+  "t": 8,
+  "k": "s",
+  "s": "Uma empresa roda jobs Spark e Hive em clusters do Amazon EMR e também consulta os mesmos dados com o Amazon Athena. Cada cluster EMR guarda o metastore do Hive localmente, e as tabelas criadas em um cluster não aparecem nos outros nem no Athena.\n\nQual solução resolve o problema?",
+  "o": [
+   "Configurar os clusters do EMR para usar o AWS Glue Data Catalog como metastore",
+   "Copiar o metastore de um cluster para os outros toda noite",
+   "Criar um banco Amazon RDS separado para cada cluster",
+   "Recriar as tabelas manualmente no Athena"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O Glue Data Catalog funciona como um metastore compatível com Hive, compartilhado entre clusters do EMR, o Athena e o Redshift Spectrum, com as mesmas definições de tabela.",
+  "w": [
+   "",
+   "Os metastores ficariam desatualizados entre as cópias, e o Athena continuaria sem ver as tabelas.",
+   "Manteria um metastore separado por cluster, o mesmo problema de hoje.",
+   "É trabalho manual e fica desatualizado a cada nova tabela ou partição."
+  ]
+ },
+ {
+  "id": "d52",
+  "lv": "dea",
+  "t": 8,
+  "k": "m",
+  "s": "No Amazon Redshift, a tabela fato de pedidos, com bilhões de linhas, é sempre unida à tabela de itens pela coluna order_id. As consultas também filtram as duas tabelas pela coluna order_date. O plano de execução mostra redistribuição de dados entre os nós nos joins e leitura de muitos blocos desnecessários.\n\nQuais ações MAIS melhoram o desempenho? (Escolha DUAS.)",
+  "o": [
+   "Definir order_id como chave de distribuição nas duas tabelas",
+   "Definir order_date como chave de ordenação nas duas tabelas",
+   "Definir o estilo de distribuição ALL na tabela fato",
+   "Mudar as duas tabelas para o estilo de distribuição EVEN",
+   "Desativar a compressão das colunas"
+  ],
+  "c": [
+   0,
+   1
+  ],
+  "e": "Com a mesma chave de distribuição nas duas tabelas, as linhas com o mesmo order_id ficam na mesma fatia e o join não precisa redistribuir dados. A sort key em order_date permite pular os blocos fora do período filtrado.",
+  "w": [
+   "",
+   "",
+   "Copiar uma tabela de bilhões de linhas para todos os nós desperdiça espaço e deixa as cargas lentas; o estilo ALL é para tabelas pequenas.",
+   "O EVEN espalha as linhas sem considerar o join, o que mantém a redistribuição.",
+   "Sem compressão, o Redshift lê mais dados do disco, o que piora o desempenho."
+  ]
+ },
+ {
+  "id": "d53",
+  "lv": "dea",
+  "t": 9,
+  "k": "s",
+  "s": "Uma empresa tem vários jobs Spark do AWS Glue que reprocessam dados históricos durante a noite. Esses jobs não têm prazo rígido e podem terminar a qualquer hora antes do início do expediente. A empresa quer reduzir o custo desses jobs sem reescrevê-los.\n\nQual solução atende a esses requisitos?",
+  "o": [
+   "Executar os jobs com a classe de execução Flex do AWS Glue",
+   "Aumentar o número de workers dos jobs",
+   "Migrar os jobs para um cluster do Amazon EMR sempre ligado",
+   "Mudar os jobs para o tipo de worker G.2X"
+  ],
+  "c": [
+   0
+  ],
+  "e": "A classe Flex roda os jobs em capacidade de computação ociosa, por um preço menor por DPU-hora. O início e a duração podem variar, o que serve para jobs sem urgência.",
+  "w": [
+   "",
+   "Pode acelerar os jobs, mas não reduz o preço da computação e pode aumentar o custo.",
+   "Um cluster sempre ligado gera custo mesmo sem jobs rodando, além de exigir mudanças e operação.",
+   "Workers maiores custam mais por hora e não reduzem o custo de jobs que não precisam de mais memória."
+  ]
+ },
+ {
+  "id": "d54",
+  "lv": "dea",
+  "t": 9,
+  "k": "s",
+  "s": "Um job do AWS Glue com Apache Spark processa um arquivo CSV de 20 MB por dia para limpar algumas colunas e gravar o resultado no Amazon S3. O job roda com 10 workers G.1X, e o custo parece alto para tão pouco dado.\n\nQual mudança reduz o custo com o MENOR esforço?",
+  "o": [
+   "Reescrever o job como um job Python shell do AWS Glue, usando pandas",
+   "Aumentar o número de workers para terminar mais rápido",
+   "Mover o job para um cluster do Amazon EMR",
+   "Converter o arquivo para Parquet antes de processar"
+  ],
+  "c": [
+   0
+  ],
+  "e": "Jobs Python shell rodam com uma fração de DPU e servem para volumes pequenos, sem o custo de iniciar um cluster Spark distribuído.",
+  "w": [
+   "",
+   "Mais workers aumentam o custo; o volume é pequeno demais para aproveitar o paralelismo.",
+   "Um cluster do EMR também é desproporcional para 20 MB e exige mais operação.",
+   "A conversão acrescenta uma etapa e não muda o fato de o Spark distribuído ser exagerado para esse volume."
+  ]
+ },
+ {
+  "id": "d55",
+  "lv": "dea",
+  "t": 9,
+  "k": "s",
+  "s": "Uma equipe precisa investigar por que uma função do AWS Lambda de um pipeline falhou várias vezes na última semana. Os logs estão no Amazon CloudWatch Logs, e a equipe quer filtrar mensagens de erro, agrupar por tipo de erro e contar as ocorrências, sem exportar os logs.\n\nQual solução atende a esse requisito?",
+  "o": [
+   "Usar o Amazon CloudWatch Logs Insights para consultar e agregar os logs",
+   "Exportar os logs para o Amazon S3 e criar um crawler do AWS Glue",
+   "Ativar o AWS X-Ray na função",
+   "Criar um painel do Amazon CloudWatch com a métrica de erros da função"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O Logs Insights consulta os logs direto no CloudWatch Logs, com uma linguagem de consulta que filtra, extrai campos, agrupa e conta registros.",
+  "w": [
+   "",
+   "Funciona, mas exige exportar os logs e montar um processo, o que a equipe quer evitar.",
+   "O X-Ray mostra rastros de requisições e latência entre serviços, não agrupa mensagens de erro dos logs.",
+   "A métrica mostra quantos erros ocorreram, mas não o tipo de erro registrado nos logs."
+  ]
+ },
+ {
+  "id": "d56",
+  "lv": "dea",
+  "t": 9,
+  "k": "s",
+  "s": "Em um cluster do Amazon Redshift, cargas de ETL de longa duração rodam o dia todo. Os analistas reclamam que consultas simples, que levam menos de um segundo, ficam presas na fila atrás dessas cargas.\n\nQual recurso MAIS ajuda a resolver o problema?",
+  "o": [
+   "Ativar a aceleração de consultas curtas (short query acceleration) no gerenciamento de carga de trabalho",
+   "Executar o comando VACUUM nas tabelas",
+   "Aumentar a retenção dos snapshots automáticos",
+   "Ativar o Enhanced VPC Routing"
+  ],
+  "c": [
+   0
+  ],
+  "e": "A short query acceleration identifica consultas curtas e as executa em uma área dedicada, para que não esperem atrás das consultas longas.",
+  "w": [
+   "",
+   "O VACUUM reorganiza tabelas e libera espaço, mas não muda a ordem da fila de consultas.",
+   "Os snapshots são para backup; não afetam a execução de consultas.",
+   "Muda o caminho de rede de COPY e UNLOAD; não tem relação com a fila de consultas."
+  ]
+ },
+ {
+  "id": "d57",
+  "lv": "dea",
+  "t": 9,
+  "k": "m",
+  "s": "Uma função do AWS Lambda consome um stream do Amazon Kinesis Data Streams com 4 shards. Durante as promoções, a métrica IteratorAge sobe para vários minutos, indicando que a função não acompanha o volume. Cada lote leva pouco tempo para ser processado e a função não registra erros.\n\nQuais ações ajudam a reduzir o atraso? (Escolha DUAS.)",
+  "o": [
+   "Aumentar o fator de paralelização (ParallelizationFactor) do mapeamento de origem de eventos",
+   "Aumentar o número de shards do stream",
+   "Aumentar o período de retenção do stream",
+   "Diminuir a memória da função",
+   "Ativar uma fila de destino para falhas no mapeamento de origem de eventos"
+  ],
+  "c": [
+   0,
+   1
+  ],
+  "e": "O fator de paralelização permite processar até 10 lotes ao mesmo tempo por shard, mantendo a ordem por chave de partição. Mais shards também aumentam o número de execuções simultâneas da função e a capacidade do stream.",
+  "w": [
+   "",
+   "",
+   "A retenção só define por quanto tempo os dados ficam disponíveis; não acelera o consumo.",
+   "Menos memória também reduz a CPU da função e tende a deixar o processamento mais lento.",
+   "O destino para falhas recebe informações de lotes com erro; não acelera o processamento, e a função não está com erros."
+  ]
+ },
+ {
+  "id": "d58",
+  "lv": "dea",
+  "t": 9,
+  "k": "s",
+  "s": "Uma tabela do Amazon Redshift recebe, todas as noites, milhões de exclusões e atualizações. Com o passar das semanas, as consultas ficaram mais lentas e a tabela ocupa mais espaço do que os dados atuais justificariam. As operações automáticas de manutenção não estão acompanhando o volume.\n\nQual ação resolve o problema?",
+  "o": [
+   "Executar VACUUM e ANALYZE na tabela depois das cargas noturnas",
+   "Executar o comando UNLOAD na tabela",
+   "Mudar a tabela para o estilo de distribuição ALL",
+   "Criar um snapshot manual do cluster"
+  ],
+  "c": [
+   0
+  ],
+  "e": "No Redshift, exclusões e atualizações deixam linhas marcadas como apagadas e desordenam a tabela. O VACUUM recupera o espaço e reordena as linhas, e o ANALYZE atualiza as estatísticas usadas pelo planejador de consultas.",
+  "w": [
+   "",
+   "O UNLOAD exporta dados para o S3; não reorganiza a tabela.",
+   "Copiaria a tabela para todos os nós, sem resolver as linhas apagadas nem a desordem.",
+   "Um snapshot é backup; não muda o desempenho."
+  ]
+ },
+ {
+  "id": "d59",
+  "lv": "dea",
+  "t": 10,
+  "k": "s",
+  "s": "Uma empresa exige que todo o tráfego dos comandos COPY e UNLOAD do Amazon Redshift com o Amazon S3 passe pela VPC, para ser controlado por políticas de VPC endpoint e registrado nos VPC Flow Logs.\n\nQual configuração atende a esse requisito?",
+  "o": [
+   "Ativar o Enhanced VPC Routing no cluster e usar um gateway VPC endpoint para o S3",
+   "Colocar o cluster em uma sub-rede pública",
+   "Ativar a criptografia do cluster com o AWS KMS",
+   "Criar um NAT gateway para o cluster"
+  ],
+  "c": [
+   0
+  ],
+  "e": "Com o Enhanced VPC Routing, o tráfego de COPY e UNLOAD entre o Redshift e o S3 passa obrigatoriamente pela VPC, onde é controlado por endpoints, políticas e registrado nos Flow Logs.",
+  "w": [
+   "",
+   "Uma sub-rede pública não força o tráfego a passar pela VPC; sem o Enhanced VPC Routing, o Redshift usa a rede interna da AWS.",
+   "A criptografia protege os dados em repouso, mas não muda o caminho do tráfego.",
+   "O NAT gateway não muda o caminho padrão do COPY e do UNLOAD, que só passa pela VPC com o Enhanced VPC Routing."
+  ]
+ },
+ {
+  "id": "d60",
+  "lv": "dea",
+  "t": 10,
+  "k": "s",
+  "s": "Jobs do AWS Glue se conectam a um banco Amazon RDS for PostgreSQL com usuário e senha guardados em texto no script. A segurança exige que a senha seja trocada automaticamente a cada 30 dias e que nenhum script tenha credenciais.\n\nQual solução atende a esses requisitos?",
+  "o": [
+   "Guardar as credenciais no AWS Secrets Manager com rotação automática e usar o segredo na conexão do Glue",
+   "Guardar a senha em uma variável de ambiente do job",
+   "Guardar a senha em um arquivo criptografado no Amazon S3",
+   "Guardar a senha como um parâmetro String no AWS Systems Manager Parameter Store"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O Secrets Manager guarda credenciais criptografadas, faz a rotação automática no banco RDS e pode ser usado pelas conexões do Glue, sem credenciais nos scripts.",
+  "w": [
+   "",
+   "A senha continua visível na configuração do job e sem rotação automática.",
+   "Tira a senha do script, mas exige código para ler o arquivo e não faz rotação.",
+   "Um parâmetro String não é criptografado e não tem rotação automática."
+  ]
+ },
+ {
+  "id": "d61",
+  "lv": "dea",
+  "t": 10,
+  "k": "s",
+  "s": "A conta A guarda dados no Amazon S3 criptografados com SSE-KMS usando uma chave gerenciada pelo cliente. Uma role da conta B recebeu permissão de leitura na política do bucket, mas recebe AccessDenied ao ler os objetos.\n\nO que precisa ser feito para resolver o problema?",
+  "o": [
+   "Permitir kms:Decrypt para a conta B na política da chave KMS da conta A e dar essa permissão à role na política do IAM da conta B",
+   "Trocar a criptografia dos objetos para SSE-S3 e apagar a chave KMS",
+   "Ativar o versionamento do bucket",
+   "Adicionar a role da conta B à lista de controle de acesso (ACL) de cada objeto"
+  ],
+  "c": [
+   0
+  ],
+  "e": "Com SSE-KMS, ler o objeto também exige permissão para usar a chave. No acesso entre contas, a política da chave precisa permitir a conta B, e a política do IAM da role precisa liberar kms:Decrypt nessa chave.",
+  "w": [
+   "",
+   "Mudaria o controle de criptografia sem necessidade e removeria o controle de acesso pela chave, que a empresa escolheu usar.",
+   "O versionamento não tem relação com permissões de leitura.",
+   "A permissão do S3 já existe; o que falta é a permissão para usar a chave KMS."
+  ]
+ },
+ {
+  "id": "d62",
+  "lv": "dea",
+  "t": 10,
+  "k": "s",
+  "s": "Um data lake usa o AWS Lake Formation. Os gerentes regionais devem consultar a tabela de vendas no Amazon Athena vendo apenas as linhas da própria região, enquanto a diretoria vê todas as linhas. A empresa não quer criar cópias da tabela para cada região.\n\nQual solução atende a esses requisitos?",
+  "o": [
+   "Criar filtros de dados do Lake Formation com filtro de linhas por região e conceder cada filtro ao grupo de gerentes correspondente",
+   "Criar uma tabela separada para cada região no Amazon S3",
+   "Criar uma política de bucket que limite o acesso por prefixo",
+   "Pedir aos gerentes que sempre incluam o filtro de região nas consultas"
+  ],
+  "c": [
+   0
+  ],
+  "e": "Os filtros de dados do Lake Formation aplicam segurança no nível de linha, e de coluna se necessário, sobre a mesma tabela. O Athena respeita esses filtros nas consultas.",
+  "w": [
+   "",
+   "Cria cópias que precisam ser mantidas sincronizadas, o que a empresa quer evitar.",
+   "Só funcionaria se os dados estivessem separados por prefixo, e mesmo assim o controle seria por arquivos, não por linhas da tabela.",
+   "Depende da boa vontade dos usuários e não impede o acesso às outras regiões."
+  ]
+ },
+ {
+  "id": "d63",
+  "lv": "dea",
+  "t": 10,
+  "k": "s",
+  "s": "Os auditores de uma empresa precisam saber quem leu ou apagou objetos específicos de um bucket do Amazon S3 com dados sensíveis, com usuário, horário e endereço IP de cada operação.\n\nQual solução atende a esse requisito?",
+  "o": [
+   "Ativar os eventos de dados do S3 em uma trilha do AWS CloudTrail para esse bucket",
+   "Usar apenas o histórico de eventos padrão do CloudTrail",
+   "Ativar o versionamento do bucket",
+   "Ativar as métricas de requisição do Amazon CloudWatch no bucket"
+  ],
+  "c": [
+   0
+  ],
+  "e": "Os eventos de dados do CloudTrail registram operações nos objetos, como GetObject e DeleteObject, com a identidade, o horário e o IP de origem. Eles precisam ser ativados na trilha, porque não vêm ligados por padrão.",
+  "w": [
+   "",
+   "O histórico padrão registra eventos de gerenciamento, como criar buckets, mas não leituras e exclusões de objetos.",
+   "Preserva versões anteriores, mas não registra quem fez cada operação.",
+   "As métricas mostram contagens de requisições, sem identificar quem fez cada uma."
+  ]
+ },
+ {
+  "id": "d64",
+  "lv": "dea",
+  "t": 10,
+  "k": "m",
+  "s": "Um data lake no Amazon S3 guarda dados financeiros. A política de segurança exige que todos os objetos sejam criptografados em repouso com chaves que a empresa controla e audita, e que nenhum acesso ao bucket aconteça sem criptografia em trânsito.\n\nQuais ações atendem a esses requisitos? (Escolha DUAS.)",
+  "o": [
+   "Configurar a criptografia padrão do bucket com SSE-KMS usando uma chave gerenciada pelo cliente",
+   "Adicionar à política do bucket uma regra que negue requisições quando aws:SecureTransport for false",
+   "Ativar o S3 Transfer Acceleration",
+   "Ativar o bloqueio de acesso público na conta",
+   "Ativar o versionamento do bucket"
+  ],
+  "c": [
+   0,
+   1
+  ],
+  "e": "A chave KMS gerenciada pelo cliente fica sob controle da empresa, com política própria e uso registrado no CloudTrail. A regra com aws:SecureTransport recusa qualquer acesso que não use HTTPS.",
+  "w": [
+   "",
+   "",
+   "Acelera uploads de longa distância; não garante criptografia.",
+   "Impede o acesso público, uma boa prática, mas não trata criptografia em repouso nem em trânsito.",
+   "Protege contra exclusões, mas não criptografa nada."
+  ]
+ },
+ {
+  "id": "d65",
+  "lv": "dea",
+  "t": 10,
+  "k": "s",
+  "s": "Dezenas de equipes acessam o mesmo bucket do Amazon S3 de um data lake, cada uma com permissões diferentes em prefixos diferentes. A política do bucket ficou enorme, difícil de manter e perto do limite de tamanho.\n\nQual solução simplifica o gerenciamento do acesso?",
+  "o": [
+   "Criar um S3 Access Point para cada equipe, com uma política própria limitada ao seu prefixo",
+   "Criar um bucket separado para cada equipe e copiar os dados",
+   "Usar ACLs de objeto para definir o acesso de cada equipe",
+   "Dar acesso total ao bucket para todas as equipes e confiar nas políticas do IAM"
+  ],
+  "c": [
+   0
+  ],
+  "e": "Os Access Points criam pontos de acesso com nome e política próprios para cada aplicação ou equipe, dividindo uma política enorme em políticas menores e independentes.",
+  "w": [
+   "",
+   "Duplica os dados e cria cópias para manter em sincronia.",
+   "As ACLs são um mecanismo antigo, difícil de gerenciar em escala, e a AWS recomenda deixá-las desativadas.",
+   "Remove o controle no bucket e aumenta o risco de uma equipe acessar dados de outra."
+  ]
  }
 ]
