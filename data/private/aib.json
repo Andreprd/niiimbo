@@ -461,5 +461,1049 @@
    "O tamanho do modelo não resolve a falta de integração e de responsável.",
    "Aumenta os riscos sem resolver as causas."
   ]
+ },
+ {
+  "id": "b21",
+  "lv": "aib",
+  "t": 38,
+  "k": "s",
+  "s": "Uma diretora de marketing quer uma ferramenta que escreva rascunhos de textos para campanhas, enquanto o diretor financeiro quer prever o faturamento do próximo trimestre com base no histórico.\n\nQual afirmação descreve melhor as duas necessidades?",
+  "o": [
+   "O marketing precisa de IA generativa, que cria conteúdo novo, e o financeiro precisa de IA preditiva, que estima valores a partir de dados históricos",
+   "As duas precisam de IA generativa",
+   "As duas precisam apenas de planilhas com fórmulas fixas",
+   "O marketing precisa de IA preditiva e o financeiro de IA generativa"
+  ],
+  "c": [
+   0
+  ],
+  "e": "A IA generativa cria conteúdo, como textos e imagens. A IA preditiva, baseada em machine learning tradicional, estima resultados como valores futuros a partir de padrões nos dados.",
+  "w": [
+   "",
+   "Prever faturamento é uma tarefa típica de modelos preditivos.",
+   "Fórmulas fixas não aprendem padrões nem geram textos.",
+   "A relação está invertida."
+  ]
+ },
+ {
+  "id": "b22",
+  "lv": "aib",
+  "t": 38,
+  "k": "s",
+  "s": "Uma empresa quer automatizar o cálculo de comissões de vendedores. A regra é fixa: 5% sobre vendas até R$ 100 mil e 7% acima disso.\n\nQual é a recomendação MAIS adequada?",
+  "o": [
+   "Usar uma automação baseada em regras, porque o resultado é determinístico e precisa ser exato",
+   "Usar um modelo de IA generativa para calcular as comissões",
+   "Treinar um modelo de machine learning com o histórico de comissões",
+   "Contratar uma consultoria para criar um modelo próprio de IA"
+  ],
+  "c": [
+   0
+  ],
+  "e": "Quando a lógica é clara e fixa, uma automação por regras é mais barata, exata e fácil de auditar. A IA faz sentido quando é preciso aprender padrões ou lidar com dados não estruturados.",
+  "w": [
+   "",
+   "A IA generativa pode errar cálculos e adiciona custo sem benefício.",
+   "Não há padrão a aprender; a regra já é conhecida.",
+   "Gasto desnecessário para uma regra simples."
+  ]
+ },
+ {
+  "id": "b23",
+  "lv": "aib",
+  "t": 38,
+  "k": "s",
+  "s": "Um projeto de IA para prever cancelamento de clientes teve resultados ruins. A análise mostrou que os dados de clientes estavam incompletos, duplicados e com cadastros desatualizados.\n\nQual lição de negócio esse caso ilustra?",
+  "o": [
+   "A qualidade dos dados limita diretamente a qualidade dos resultados da IA",
+   "Modelos maiores sempre compensam dados ruins",
+   "A IA funciona melhor quando há menos dados",
+   "O problema foi a escolha do fornecedor de nuvem"
+  ],
+  "c": [
+   0
+  ],
+  "e": "Modelos aprendem com os dados que recebem. Dados incompletos ou errados levam a resultados ruins, por isso a preparação e a governança dos dados são essenciais.",
+  "w": [
+   "",
+   "Modelos maiores não corrigem dados errados.",
+   "Dados de qualidade em quantidade adequada ajudam o modelo.",
+   "O problema estava nos dados."
+  ]
+ },
+ {
+  "id": "b24",
+  "lv": "aib",
+  "t": 38,
+  "k": "s",
+  "s": "Um executivo ouve falar de \"IA agêntica\" e pergunta qual é a diferença em relação a um chatbot comum.\n\nQual explicação é a MAIS adequada?",
+  "o": [
+   "Um agente de IA pode planejar etapas e executar ações em sistemas, usando ferramentas, para atingir um objetivo, e não apenas responder perguntas",
+   "Um agente de IA é um chatbot com uma interface mais bonita",
+   "Um agente de IA não usa modelos de linguagem",
+   "Um agente de IA só funciona sem acesso a sistemas da empresa"
+  ],
+  "c": [
+   0
+  ],
+  "e": "Agentes combinam modelos de IA com ferramentas e permissões para dividir uma tarefa em etapas e agir, como consultar sistemas, preencher formulários ou abrir chamados.",
+  "w": [
+   "",
+   "A diferença é a capacidade de agir, não a interface.",
+   "Agentes costumam usar modelos de linguagem para raciocinar.",
+   "Agentes justamente acessam sistemas por meio de ferramentas."
+  ]
+ },
+ {
+  "id": "b25",
+  "lv": "aib",
+  "t": 38,
+  "k": "s",
+  "s": "Uma seguradora quer usar IA generativa para redigir as respostas finais de negativa de sinistros enviadas aos clientes.\n\nConsiderando que os modelos geram respostas probabilísticas, qual é a prática MAIS adequada?",
+  "o": [
+   "Manter a revisão humana das respostas antes do envio, por ser uma comunicação de alto impacto",
+   "Enviar as respostas automaticamente sem revisão para ganhar velocidade",
+   "Proibir qualquer uso de IA na área de sinistros",
+   "Usar a IA só depois que ela garantir 100% de acerto"
+  ],
+  "c": [
+   0
+  ],
+  "e": "Como os modelos podem errar, decisões e comunicações de alto impacto devem ter revisão humana. A IA acelera o rascunho, e a pessoa garante a qualidade.",
+  "w": [
+   "",
+   "Aumenta o risco de erros graves com os clientes.",
+   "Perderia ganhos de produtividade que podem ser obtidos com controles.",
+   "Nenhum modelo garante 100% de acerto."
+  ]
+ },
+ {
+  "id": "b26",
+  "lv": "aib",
+  "t": 38,
+  "k": "s",
+  "s": "Uma empresa de manutenção quer que técnicos enviem uma foto de um equipamento com uma pergunta escrita, como \"que peça é esta e como trocar?\", e recebam a resposta em texto.\n\nQual capacidade de IA é necessária?",
+  "o": [
+   "Um modelo multimodal, que entende imagem e texto na mesma solicitação",
+   "Um modelo apenas de texto",
+   "Um modelo de previsão de séries temporais",
+   "Uma automação por regras"
+  ],
+  "c": [
+   0
+  ],
+  "e": "Modelos multimodais processam diferentes tipos de dados, como imagens e texto, permitindo responder perguntas sobre uma foto.",
+  "w": [
+   "",
+   "Não entende a foto.",
+   "Prevê valores ao longo do tempo.",
+   "Regras não interpretam imagens."
+  ]
+ },
+ {
+  "id": "b27",
+  "lv": "aib",
+  "t": 38,
+  "k": "s",
+  "s": "Uma empresa quer um assistente de IA para os funcionários consultarem políticas internas. Um gerente propõe treinar um modelo de linguagem próprio do zero.\n\nQual é a recomendação MAIS adequada?",
+  "o": [
+   "Começar com um serviço gerenciado ou com modelos de fundação existentes, conectando os documentos da empresa, porque treinar do zero é muito caro e raramente necessário",
+   "Treinar do zero para ter controle total",
+   "Esperar alguns anos até os modelos ficarem mais baratos",
+   "Contratar uma equipe de pesquisa para criar uma nova arquitetura de modelo"
+  ],
+  "c": [
+   0
+  ],
+  "e": "Treinar um modelo de fundação do zero exige enormes volumes de dados, especialistas e custo. Para a maioria dos casos, usar modelos existentes com os dados da empresa entrega valor mais rápido.",
+  "w": [
+   "",
+   "O custo e o prazo não se justificam para esse caso de uso.",
+   "Perderia valor que já pode ser obtido hoje.",
+   "Desproporcional para o problema."
+  ]
+ },
+ {
+  "id": "b28",
+  "lv": "aib",
+  "t": 38,
+  "k": "s",
+  "s": "Uma empresa tem a maior parte do conhecimento em contratos, e-mails, manuais e transcrições de reuniões, e pouco em tabelas estruturadas.\n\nPor que a IA generativa é especialmente útil nesse cenário?",
+  "o": [
+   "Porque consegue entender, resumir e extrair informações de dados não estruturados, como textos longos",
+   "Porque só funciona com tabelas numéricas",
+   "Porque dispensa qualquer cuidado com a segurança dos documentos",
+   "Porque substitui a necessidade de armazenar os documentos"
+  ],
+  "c": [
+   0
+  ],
+  "e": "Modelos de linguagem lidam bem com textos não estruturados, extraindo valor de conteúdo que antes exigia leitura manual.",
+  "w": [
+   "",
+   "É justamente o contrário: ela se destaca em texto.",
+   "Documentos sensíveis continuam exigindo controles de acesso e proteção.",
+   "Os documentos continuam sendo a fonte das informações."
+  ]
+ },
+ {
+  "id": "b29",
+  "lv": "aib",
+  "t": 38,
+  "k": "s",
+  "s": "Uma empresa está escolhendo um modelo de IA para responder clientes no chat do site. O modelo mais preciso é também o mais caro e o mais lento.\n\nQual abordagem é a MAIS adequada?",
+  "o": [
+   "Avaliar o equilíbrio entre qualidade, custo e tempo de resposta para o caso de uso, testando opções com dados reais",
+   "Escolher sempre o modelo mais caro",
+   "Escolher sempre o modelo mais barato",
+   "Escolher o modelo com mais parâmetros sem testar"
+  ],
+  "c": [
+   0
+  ],
+  "e": "A escolha depende do caso de uso: muitas vezes um modelo menor atende com qualidade suficiente, menor custo e respostas mais rápidas.",
+  "w": [
+   "",
+   "Pode gerar custo e lentidão sem necessidade.",
+   "Pode não atender à qualidade exigida.",
+   "Tamanho não garante o melhor resultado para o caso."
+  ]
+ },
+ {
+  "id": "b30",
+  "lv": "aib",
+  "t": 38,
+  "k": "m",
+  "s": "Uma empresa quer decidir se vale a pena levar para toda a organização um assistente de IA para a equipe jurídica.\n\nQuais práticas ajudam a tomar essa decisão com base em evidências? (Escolha DUAS.)",
+  "o": [
+   "Avaliar a qualidade das respostas com um conjunto de casos reais revisados por especialistas",
+   "Fazer um piloto controlado medindo o tempo e a qualidade antes e depois do uso",
+   "Decidir pela opinião de um único fornecedor",
+   "Implantar para todos e avaliar depois de um ano",
+   "Usar apenas a quantidade de acessos como medida de sucesso"
+  ],
+  "c": [
+   0,
+   1
+  ],
+  "e": "Avaliações com casos reais e pilotos com métricas de antes e depois mostram se a solução entrega valor e qualidade antes de investir em escala.",
+  "w": [
+   "",
+   "",
+   "Falta uma avaliação independente.",
+   "Aumenta o risco e o custo de corrigir problemas.",
+   "Acessos não mostram se houve ganho de qualidade ou de tempo."
+  ]
+ },
+ {
+  "id": "b31",
+  "lv": "aib",
+  "t": 38,
+  "k": "s",
+  "s": "Uma fábrica quer identificar automaticamente peças com defeito em uma esteira, usando câmeras.\n\nQual tipo de IA é o MAIS adequado?",
+  "o": [
+   "Visão computacional",
+   "Processamento de linguagem natural",
+   "Previsão de séries temporais",
+   "Sistemas de recomendação"
+  ],
+  "c": [
+   0
+  ],
+  "e": "A visão computacional analisa imagens e vídeos para detectar objetos, padrões e defeitos.",
+  "w": [
+   "",
+   "Trata de textos.",
+   "Trata de valores ao longo do tempo.",
+   "Sugere itens a usuários."
+  ]
+ },
+ {
+  "id": "b32",
+  "lv": "aib",
+  "t": 39,
+  "k": "s",
+  "s": "Uma empresa quer montar seu portfólio de iniciativas de IA para os próximos dois anos.\n\nQual abordagem é a MAIS equilibrada?",
+  "o": [
+   "Combinar projetos de ganho rápido, com valor visível em poucos meses, com algumas apostas maiores de longo prazo",
+   "Investir só em um grande projeto transformador",
+   "Fazer apenas projetos pequenos, sem visão de longo prazo",
+   "Esperar que os concorrentes mostrem os resultados primeiro"
+  ],
+  "c": [
+   0
+  ],
+  "e": "Um portfólio equilibrado gera resultados rápidos, que criam confiança e financiamento, enquanto constrói capacidades para iniciativas maiores.",
+  "w": [
+   "",
+   "Concentra o risco e demora a mostrar valor.",
+   "Pode gerar valor pontual, mas sem transformação.",
+   "Pode deixar a empresa para trás."
+  ]
+ },
+ {
+  "id": "b33",
+  "lv": "aib",
+  "t": 39,
+  "k": "s",
+  "s": "Um assistente de IA vai economizar 2.000 horas de trabalho por mês, ao custo de R$ 50 por hora. O custo de uso da solução é de R$ 30.000 por mês, e a implantação custará R$ 420.000.\n\nEm quanto tempo o investimento inicial se paga?",
+  "o": [
+   "6 meses",
+   "4,2 meses",
+   "14 meses",
+   "3 meses"
+  ],
+  "c": [
+   0
+  ],
+  "e": "A economia é de 2.000 × R$ 50 = R$ 100.000 por mês. Descontando o custo de uso de R$ 30.000, o ganho líquido é de R$ 70.000 por mês. R$ 420.000 ÷ R$ 70.000 = 6 meses.",
+  "w": [
+   "",
+   "Considera só a economia bruta de R$ 100.000, sem descontar o custo mensal da solução.",
+   "Divide o investimento só pelo custo mensal de uso.",
+   "Não corresponde aos valores informados."
+  ]
+ },
+ {
+  "id": "b34",
+  "lv": "aib",
+  "t": 39,
+  "k": "s",
+  "s": "Uma empresa vai usar IA para apoiar sua central de atendimento e precisa definir os indicadores de sucesso do projeto.\n\nQual conjunto de indicadores é o MAIS adequado?",
+  "o": [
+   "Tempo médio de atendimento, resolução no primeiro contato e satisfação do cliente, comparados com a linha de base",
+   "Quantidade de prompts enviados ao modelo",
+   "Número de parâmetros do modelo escolhido",
+   "Quantidade de reuniões feitas pelo projeto"
+  ],
+  "c": [
+   0
+  ],
+  "e": "Os indicadores devem refletir os resultados de negócio que a IA deve melhorar, comparados com a situação anterior.",
+  "w": [
+   "",
+   "Mede o uso técnico, não o resultado para o negócio.",
+   "Não indica valor para o cliente.",
+   "Mede esforço, não resultado."
+  ]
+ },
+ {
+  "id": "b35",
+  "lv": "aib",
+  "t": 39,
+  "k": "s",
+  "s": "Um business case de IA considerou apenas o custo de uso do modelo. O diretor financeiro pede o custo total de propriedade.\n\nQuais custos também devem ser incluídos?",
+  "o": [
+   "Integração com sistemas, preparação de dados, segurança, monitoramento, manutenção e gestão da mudança com as equipes",
+   "Apenas o custo de licença do software",
+   "Apenas o salário dos cientistas de dados",
+   "Nenhum outro custo, porque serviços gerenciados não têm custos indiretos"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O custo total de propriedade inclui todos os custos ao longo da vida da solução, não só o uso do modelo.",
+  "w": [
+   "",
+   "Ignora integração, dados e operação.",
+   "Ignora tecnologia, integração e operação.",
+   "Serviços gerenciados reduzem trabalho, mas não eliminam custos de integração, operação e mudança."
+  ]
+ },
+ {
+  "id": "b36",
+  "lv": "aib",
+  "t": 39,
+  "k": "s",
+  "s": "Uma empresa teme ficar presa a um único modelo de IA, já que novos modelos surgem a cada poucos meses com melhor desempenho e preço.\n\nQual decisão de estratégia reduz esse risco?",
+  "o": [
+   "Usar uma plataforma que dê acesso a vários modelos por uma interface comum, permitindo trocar de modelo com pouco esforço",
+   "Escolher um único modelo e integrá-lo diretamente em todos os sistemas",
+   "Adiar qualquer uso de IA até que o mercado se estabilize",
+   "Desenvolver um modelo próprio do zero"
+  ],
+  "c": [
+   0
+  ],
+  "e": "Plataformas com acesso a vários modelos, como o Amazon Bedrock, permitem testar e trocar modelos conforme surgem opções melhores, reduzindo a dependência.",
+  "w": [
+   "",
+   "Aumenta a dependência e o custo de troca.",
+   "Perde valor e aprendizado.",
+   "Caro e lento, sem eliminar o risco de ficar desatualizado."
+  ]
+ },
+ {
+  "id": "b37",
+  "lv": "aib",
+  "t": 39,
+  "k": "s",
+  "s": "Os concorrentes de uma empresa têm acesso aos mesmos modelos de IA do mercado.\n\nO que tende a ser a principal fonte de diferenciação para a empresa?",
+  "o": [
+   "Os dados próprios e o conhecimento do negócio, combinados com a forma como a IA é integrada aos processos",
+   "Usar o modelo mais caro do mercado",
+   "Ter mais licenças de software que os concorrentes",
+   "Manter a estratégia de IA em segredo, sem envolver as áreas"
+  ],
+  "c": [
+   0
+  ],
+  "e": "Como os modelos estão disponíveis para todos, a vantagem costuma vir dos dados exclusivos, do contexto do negócio e da integração da IA aos fluxos de trabalho.",
+  "w": [
+   "",
+   "Os concorrentes também podem comprar o mesmo modelo.",
+   "Licenças não geram vantagem por si só.",
+   "Sem envolver as áreas, a IA dificilmente gera valor."
+  ]
+ },
+ {
+  "id": "b38",
+  "lv": "aib",
+  "t": 39,
+  "k": "s",
+  "s": "Um piloto de IA atingiu as metas em uma unidade. A diretoria quer decidir se leva a solução para as outras 20 unidades.\n\nO que deve ser confirmado antes da expansão?",
+  "o": [
+   "Que as metas foram atingidas de forma consistente e que existe prontidão operacional, como suporte, monitoramento, custos previstos e capacitação",
+   "Apenas que os usuários do piloto gostaram da ferramenta",
+   "Que o fornecedor recomenda a expansão",
+   "Nada, porque um piloto bem-sucedido garante o sucesso em escala"
+  ],
+  "c": [
+   0
+  ],
+  "e": "Escalar exige resultados consistentes e uma operação preparada para suportar mais usuários, custos e riscos.",
+  "w": [
+   "",
+   "A percepção é importante, mas não basta.",
+   "Falta uma avaliação própria.",
+   "Escalar traz novos desafios de operação e de adoção."
+  ]
+ },
+ {
+  "id": "b39",
+  "lv": "aib",
+  "t": 39,
+  "k": "s",
+  "s": "Várias iniciativas de IA de uma empresa estão travadas por falta de decisão sobre orçamento e prioridades entre as áreas.\n\nQual fator é o MAIS importante para destravar essas decisões?",
+  "o": [
+   "Um patrocinador executivo com autoridade para priorizar e alinhar as áreas aos objetivos do negócio",
+   "Mais ferramentas de IA",
+   "Um modelo de IA mais avançado",
+   "Mais reuniões técnicas entre desenvolvedores"
+  ],
+  "c": [
+   0
+  ],
+  "e": "Iniciativas de IA atravessam várias áreas. Um patrocinador executivo alinha prioridades, orçamento e objetivos.",
+  "w": [
+   "",
+   "Ferramentas não resolvem a falta de decisão.",
+   "O problema não é técnico.",
+   "Sem liderança, as decisões continuam travadas."
+  ]
+ },
+ {
+  "id": "b40",
+  "lv": "aib",
+  "t": 39,
+  "k": "s",
+  "s": "Uma empresa média, sem equipe de ciência de dados, quer entregar o primeiro resultado com IA generativa em poucas semanas.\n\nQual abordagem dá o MENOR tempo até o valor?",
+  "o": [
+   "Começar com um serviço gerenciado de IA pronto para uso, aplicado a um caso de uso bem definido",
+   "Montar primeiro uma equipe grande de pesquisa",
+   "Construir uma infraestrutura própria de GPUs",
+   "Treinar um modelo próprio do zero"
+  ],
+  "c": [
+   0
+  ],
+  "e": "Serviços gerenciados prontos reduzem o esforço técnico e permitem entregar valor rapidamente.",
+  "w": [
+   "",
+   "Leva meses e não é necessário para começar.",
+   "Caro, demorado e desnecessário para o primeiro caso.",
+   "Muito caro e demorado."
+  ]
+ },
+ {
+  "id": "b41",
+  "lv": "aib",
+  "t": 39,
+  "k": "s",
+  "s": "Uma empresa quer escolher onde aplicar IA generativa primeiro.\n\nQual característica indica um bom caso de uso inicial?",
+  "o": [
+   "Uma tarefa frequente, de alto volume, baseada em texto e com resultado fácil de verificar",
+   "Uma decisão rara, de altíssimo risco e sem forma de verificar o resultado",
+   "Um cálculo fixo e exato",
+   "Uma tarefa sem dados nem documentação disponíveis"
+  ],
+  "c": [
+   0
+  ],
+  "e": "Tarefas repetitivas, de alto volume e baseadas em linguagem tendem a ter alto retorno, e resultados verificáveis reduzem o risco.",
+  "w": [
+   "",
+   "Risco alto e baixa verificação não são bons pontos de partida.",
+   "Regras resolvem melhor.",
+   "Sem dados ou conhecimento, a IA não tem o que usar."
+  ]
+ },
+ {
+  "id": "b42",
+  "lv": "aib",
+  "t": 39,
+  "k": "s",
+  "s": "Um assistente de IA reduziu pela metade o tempo para redigir respostas a clientes. A diretoria quer garantir que o ganho de velocidade não esteja escondendo uma piora de qualidade.\n\nQual prática é a MAIS adequada?",
+  "o": [
+   "Acompanhar, junto com o tempo, indicadores de qualidade, como taxa de correções, reclamações e satisfação",
+   "Medir apenas o tempo",
+   "Medir apenas o número de respostas geradas",
+   "Parar de medir depois do primeiro mês"
+  ],
+  "c": [
+   0
+  ],
+  "e": "Indicadores de qualidade, acompanhados junto com os de produtividade, mostram se a velocidade veio acompanhada de bons resultados.",
+  "w": [
+   "",
+   "Não mostra a qualidade.",
+   "Mostra volume, não qualidade.",
+   "Problemas podem aparecer com o tempo."
+  ]
+ },
+ {
+  "id": "b43",
+  "lv": "aib",
+  "t": 39,
+  "k": "s",
+  "s": "Diferentes áreas propõem projetos de IA sem conexão entre si, e a diretoria não sabe como eles ajudam a estratégia da empresa.\n\nQual ação resolve esse problema?",
+  "o": [
+   "Criar um roadmap de IA ligado aos objetivos estratégicos da empresa, com critérios claros de priorização",
+   "Aprovar todos os projetos propostos",
+   "Proibir novos projetos de IA",
+   "Deixar cada área decidir sozinha"
+  ],
+  "c": [
+   0
+  ],
+  "e": "Um roadmap conectado à estratégia garante que os investimentos em IA apoiem as metas do negócio.",
+  "w": [
+   "",
+   "Dispersa recursos sem foco.",
+   "Perde oportunidades.",
+   "Mantém a falta de alinhamento."
+  ]
+ },
+ {
+  "id": "b44",
+  "lv": "aib",
+  "t": 40,
+  "k": "m",
+  "s": "Um banco vai usar IA para apoiar decisões de limite de crédito, que afetam diretamente a vida financeira dos clientes.\n\nQuais práticas de IA responsável são as MAIS adequadas? (Escolha DUAS.)",
+  "o": [
+   "Manter um analista humano revisando as decisões de maior impacto",
+   "Monitorar continuamente os resultados por grupo de clientes para detectar vieses",
+   "Esconder dos clientes que a IA é usada",
+   "Desligar o monitoramento depois do lançamento",
+   "Usar a IA para decidir tudo sem revisão"
+  ],
+  "c": [
+   0,
+   1
+  ],
+  "e": "Decisões de alto impacto exigem supervisão humana e monitoramento contínuo de justiça entre os grupos de clientes.",
+  "w": [
+   "",
+   "",
+   "Reduz a transparência.",
+   "Problemas podem surgir depois.",
+   "Aumenta o risco em decisões sensíveis."
+  ]
+ },
+ {
+  "id": "b45",
+  "lv": "aib",
+  "t": 40,
+  "k": "s",
+  "s": "Uma empresa vai colocar um assistente virtual de IA no atendimento ao cliente.\n\nQual prática de transparência é a MAIS adequada?",
+  "o": [
+   "Informar aos clientes que estão falando com uma IA e oferecer a opção de atendimento humano",
+   "Apresentar a IA como se fosse um atendente humano",
+   "Esconder o uso de IA para não assustar os clientes",
+   "Não oferecer nenhuma forma de contato humano"
+  ],
+  "c": [
+   0
+  ],
+  "e": "A transparência sobre o uso de IA e a possibilidade de falar com uma pessoa aumentam a confiança e reduzem riscos.",
+  "w": [
+   "",
+   "Engana o cliente.",
+   "Reduz a confiança.",
+   "Deixa clientes sem saída em casos complexos."
+  ]
+ },
+ {
+  "id": "b46",
+  "lv": "aib",
+  "t": 40,
+  "k": "s",
+  "s": "Uma equipe quer enviar ao modelo de IA o cadastro completo dos clientes, com CPF, endereço e renda, para gerar resumos de atendimento que só precisam do histórico das conversas.\n\nQual princípio deve orientar essa decisão?",
+  "o": [
+   "Minimização de dados: usar apenas os dados necessários para o objetivo",
+   "Quanto mais dados, melhor, sempre",
+   "Dados pessoais podem ser usados livremente em IA",
+   "A privacidade só importa depois do lançamento"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O princípio da minimização, presente em leis de proteção de dados como a LGPD, recomenda tratar só os dados necessários para a finalidade.",
+  "w": [
+   "",
+   "Aumenta o risco sem benefício.",
+   "Leis de proteção de dados continuam valendo.",
+   "A privacidade deve ser considerada desde o início."
+  ]
+ },
+ {
+  "id": "b47",
+  "lv": "aib",
+  "t": 40,
+  "k": "s",
+  "s": "O marketing quer publicar imagens e textos gerados por IA em campanhas.\n\nQual cuidado é o MAIS adequado em relação à propriedade intelectual?",
+  "o": [
+   "Revisar o conteúdo antes de publicar e verificar os termos do provedor sobre propriedade intelectual e proteção contra reclamações",
+   "Publicar tudo sem revisão, porque conteúdo gerado por IA nunca tem riscos",
+   "Pedir à IA que copie o estilo de marcas concorrentes",
+   "Proibir qualquer uso de IA no marketing"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O conteúdo gerado pode, em alguns casos, se parecer com obras protegidas. A revisão e o entendimento dos termos do provedor reduzem os riscos.",
+  "w": [
+   "",
+   "Há riscos que precisam ser gerenciados.",
+   "Aumenta o risco de violação.",
+   "Perde benefícios que podem ser obtidos com controles."
+  ]
+ },
+ {
+  "id": "b48",
+  "lv": "aib",
+  "t": 40,
+  "k": "s",
+  "s": "Uma empresa tem dezenas de casos de uso de IA, desde resumir reuniões internas até apoiar diagnósticos de saúde de clientes.\n\nQual abordagem de governança é a MAIS adequada?",
+  "o": [
+   "Classificar os casos de uso por nível de risco e aplicar controles proporcionais, mais rígidos nos de alto risco",
+   "Aplicar o mesmo controle máximo para todos os casos",
+   "Não aplicar controles a nenhum caso",
+   "Deixar cada área decidir sem critério comum"
+  ],
+  "c": [
+   0
+  ],
+  "e": "Uma abordagem baseada em risco concentra os controles onde o impacto é maior, sem travar usos de baixo risco.",
+  "w": [
+   "",
+   "Burocratiza os casos simples e trava a inovação.",
+   "Expõe a empresa a riscos sérios.",
+   "Gera inconsistência."
+  ]
+ },
+ {
+  "id": "b49",
+  "lv": "aib",
+  "t": 40,
+  "k": "s",
+  "s": "Um modelo de IA que aprovava devoluções funcionou bem no lançamento, mas meses depois o comportamento dos clientes mudou e os resultados pioraram sem que ninguém percebesse.\n\nQual prática teria evitado o problema?",
+  "o": [
+   "Monitorar continuamente o desempenho e os resultados do modelo em produção, com alertas e revisões periódicas",
+   "Testar o modelo só antes do lançamento",
+   "Trocar de modelo todo mês, sem avaliar",
+   "Desligar a IA ao primeiro erro"
+  ],
+  "c": [
+   0
+  ],
+  "e": "Os dados e o comportamento mudam com o tempo. O monitoramento contínuo detecta quedas de desempenho e permite agir.",
+  "w": [
+   "",
+   "Não detecta mudanças depois do lançamento.",
+   "Gera instabilidade sem garantia de melhora.",
+   "Perde valor; o ideal é monitorar e corrigir."
+  ]
+ },
+ {
+  "id": "b50",
+  "lv": "aib",
+  "t": 40,
+  "k": "s",
+  "s": "Durante uma auditoria, ninguém soube dizer quem era responsável por um sistema de IA que gerava respostas a clientes.\n\nQual prática de governança resolve esse problema?",
+  "o": [
+   "Definir um responsável de negócio para cada sistema de IA, com papéis claros de aprovação, monitoramento e resposta a problemas",
+   "Deixar a responsabilidade com o fornecedor do modelo",
+   "Considerar que a IA é responsável pelas próprias decisões",
+   "Dividir a responsabilidade igualmente entre todos os funcionários"
+  ],
+  "c": [
+   0
+  ],
+  "e": "Cada sistema de IA precisa de responsáveis definidos, que respondam pelos resultados e pelas decisões sobre ele.",
+  "w": [
+   "",
+   "A empresa continua responsável pelo uso que faz.",
+   "Sistemas não assumem responsabilidade.",
+   "Responsabilidade difusa equivale a nenhuma responsabilidade."
+  ]
+ },
+ {
+  "id": "b51",
+  "lv": "aib",
+  "t": 40,
+  "k": "s",
+  "s": "Uma empresa vai oferecer produtos com IA na União Europeia e precisa entender o cenário regulatório.\n\nQual afirmação descreve corretamente a abordagem de regulações como a Lei de IA da União Europeia?",
+  "o": [
+   "Elas classificam os usos de IA por nível de risco, com exigências maiores para os usos de alto risco",
+   "Elas proíbem qualquer uso de IA",
+   "Elas só se aplicam a empresas de tecnologia",
+   "Elas tratam todos os usos de IA da mesma forma"
+  ],
+  "c": [
+   0
+  ],
+  "e": "A Lei de IA da União Europeia segue uma abordagem baseada em risco, com proibições para alguns usos e exigências maiores para os de alto risco.",
+  "w": [
+   "",
+   "A maioria dos usos é permitida.",
+   "Aplica-se conforme o uso, não ao setor da empresa.",
+   "As exigências variam conforme o risco."
+  ]
+ },
+ {
+  "id": "b52",
+  "lv": "aib",
+  "t": 40,
+  "k": "s",
+  "s": "A empresa vai contratar uma solução de IA de um fornecedor externo para analisar currículos.\n\nO que deve fazer parte da avaliação do fornecedor?",
+  "o": [
+   "Como os dados são usados e protegidos, se há testes de viés, quais controles de segurança existem e como funciona o suporte",
+   "Apenas o preço da licença",
+   "Apenas a quantidade de clientes do fornecedor",
+   "Apenas a aparência da interface"
+  ],
+  "c": [
+   0
+  ],
+  "e": "Ao contratar IA de terceiros, a empresa continua responsável pelos resultados e precisa avaliar dados, viés, segurança e suporte.",
+  "w": [
+   "",
+   "Ignora riscos importantes.",
+   "Não garante adequação nem segurança.",
+   "Não avalia os riscos."
+  ]
+ },
+ {
+  "id": "b53",
+  "lv": "aib",
+  "t": 40,
+  "k": "s",
+  "s": "Um assistente de IA enviou a vários clientes uma informação errada sobre preços. A empresa percebeu que não tinha um processo definido para esse tipo de situação.\n\nQual prática deveria existir?",
+  "o": [
+   "Um plano de resposta a incidentes de IA, com forma de desligar ou limitar a solução, comunicação aos afetados e análise da causa",
+   "Esperar que o problema se resolva sozinho",
+   "Apagar os registros para evitar exposição",
+   "Culpar o fornecedor do modelo e manter a solução no ar"
+  ],
+  "c": [
+   0
+  ],
+  "e": "Sistemas de IA podem falhar. Um plano de resposta define como conter, comunicar, corrigir e aprender com o incidente.",
+  "w": [
+   "",
+   "Aumenta o dano.",
+   "Destrói evidências e prejudica a confiança.",
+   "Não contém o problema."
+  ]
+ },
+ {
+  "id": "b54",
+  "lv": "aib",
+  "t": 40,
+  "k": "s",
+  "s": "Um auditor pede a documentação de um modelo de IA usado em decisões de crédito: objetivo, dados usados, limitações conhecidas e resultados de testes.\n\nQual prática atende a esse pedido?",
+  "o": [
+   "Manter uma documentação padronizada de cada modelo, como um model card, atualizada a cada versão",
+   "Explicar oralmente quando o auditor perguntar",
+   "Mostrar apenas o código-fonte",
+   "Informar que o fornecedor tem a documentação"
+  ],
+  "c": [
+   0
+  ],
+  "e": "Documentações padronizadas, como model cards, registram finalidade, dados, limitações e avaliações, facilitando auditorias e decisões.",
+  "w": [
+   "",
+   "Não deixa registro.",
+   "O código não explica finalidade, limitações e testes.",
+   "A empresa precisa ter a documentação dos seus usos."
+  ]
+ },
+ {
+  "id": "b55",
+  "lv": "aib",
+  "t": 41,
+  "k": "s",
+  "s": "Uma empresa colocou um assistente de IA no processo de compras, mas o processo continua com as mesmas etapas e aprovações de antes, e o ganho foi pequeno.\n\nQual é a recomendação MAIS adequada?",
+  "o": [
+   "Redesenhar o processo considerando o que a IA permite, eliminando etapas desnecessárias, em vez de apenas adicionar a IA ao fluxo antigo",
+   "Trocar o modelo de IA por um maior",
+   "Desligar a IA",
+   "Adicionar mais etapas de aprovação"
+  ],
+  "c": [
+   0
+  ],
+  "e": "Os maiores ganhos costumam vir de repensar o processo com a IA, não só de automatizar uma etapa de um fluxo antigo.",
+  "w": [
+   "",
+   "O problema está no processo.",
+   "Perde o potencial de ganho.",
+   "Reduz ainda mais o ganho."
+  ]
+ },
+ {
+  "id": "b56",
+  "lv": "aib",
+  "t": 41,
+  "k": "s",
+  "s": "Antes de investir em vários projetos de IA, a empresa descobriu que ninguém sabe quais dados existem, onde estão e quem é responsável por eles.\n\nQual ação de prontidão é a MAIS importante?",
+  "o": [
+   "Organizar os dados com um catálogo, donos definidos e regras de qualidade e acesso",
+   "Comprar mais licenças de IA",
+   "Começar os projetos e resolver os dados depois",
+   "Apagar os dados antigos"
+  ],
+  "c": [
+   0
+  ],
+  "e": "Dados organizados, com responsáveis e regras de qualidade, são a base para projetos de IA bem-sucedidos.",
+  "w": [
+   "",
+   "Não resolve a falta de dados organizados.",
+   "Os projetos tendem a travar.",
+   "Pode perder dados valiosos."
+  ]
+ },
+ {
+  "id": "b57",
+  "lv": "aib",
+  "t": 41,
+  "k": "s",
+  "s": "Uma empresa quer acelerar a adoção da IA nas áreas e criar uma rede de apoio entre os funcionários.\n\nQual iniciativa ajuda nesse objetivo?",
+  "o": [
+   "Formar uma rede de embaixadores de IA nas áreas, que ajudam os colegas e compartilham boas práticas",
+   "Proibir o uso de IA até todos fazerem um curso longo",
+   "Deixar a adoção a cargo apenas da área de TI",
+   "Enviar um único e-mail anunciando a ferramenta"
+  ],
+  "c": [
+   0
+  ],
+  "e": "Embaixadores nas áreas aproximam a IA do dia a dia, tiram dúvidas e espalham exemplos práticos de uso.",
+  "w": [
+   "",
+   "Atrasa a adoção.",
+   "A TI sozinha não conhece todos os processos das áreas.",
+   "Comunicação isolada raramente gera adoção."
+  ]
+ },
+ {
+  "id": "b58",
+  "lv": "aib",
+  "t": 41,
+  "k": "s",
+  "s": "As áreas de negócio reclamam que os projetos de IA demoram porque dependem de uma fila única na TI, enquanto a TI teme perder o controle de segurança e de custos.\n\nQual modelo operacional equilibra autonomia e controle?",
+  "o": [
+   "Uma plataforma central com padrões e controles, usada por equipes multifuncionais nas áreas para construir as próprias soluções",
+   "Centralizar todo projeto na TI, sem exceção",
+   "Deixar cada área contratar o que quiser, sem padrões",
+   "Suspender os projetos de IA"
+  ],
+  "c": [
+   0
+  ],
+  "e": "Uma plataforma central com controles permite que as áreas avancem com autonomia, enquanto segurança, custos e padrões ficam garantidos.",
+  "w": [
+   "",
+   "Mantém o gargalo.",
+   "Gera riscos e duplicidade.",
+   "Perde valor."
+  ]
+ },
+ {
+  "id": "b59",
+  "lv": "aib",
+  "t": 41,
+  "k": "m",
+  "s": "Uma empresa lançou um assistente de IA para todos os funcionários e quer saber se a adoção está gerando valor.\n\nQuais indicadores são os MAIS úteis? (Escolha DUAS.)",
+  "o": [
+   "Uso recorrente da ferramenta por área e por função",
+   "Resultados de negócio ligados ao uso, como tempo economizado e qualidade das entregas",
+   "Número de licenças compradas",
+   "Quantidade de anúncios internos sobre a ferramenta",
+   "Tamanho do modelo usado"
+  ],
+  "c": [
+   0,
+   1
+  ],
+  "e": "O uso recorrente mostra a adoção real, e os resultados de negócio mostram se ela está gerando valor.",
+  "w": [
+   "",
+   "",
+   "Licenças compradas não indicam uso.",
+   "Comunicação não indica resultado.",
+   "Não indica valor para o negócio."
+  ]
+ },
+ {
+  "id": "b60",
+  "lv": "aib",
+  "t": 41,
+  "k": "s",
+  "s": "Os gestores de uma empresa têm medo de testar novas ideias de IA porque qualquer falha é vista como um problema grave.\n\nQual mudança cultural favorece a inovação com segurança?",
+  "o": [
+   "Incentivar experimentos pequenos e rápidos, com limites claros de risco e aprendizado compartilhado sobre o que funcionou ou não",
+   "Punir qualquer experimento que não dê certo",
+   "Liberar qualquer experimento, sem limites de risco",
+   "Aprovar experimentos só depois de um ano de análise"
+  ],
+  "c": [
+   0
+  ],
+  "e": "Experimentos controlados permitem aprender rápido com baixo risco, e compartilhar os aprendizados evita repetir erros.",
+  "w": [
+   "",
+   "Impede a inovação.",
+   "Expõe a empresa a riscos.",
+   "Perde o ritmo de aprendizado."
+  ]
+ },
+ {
+  "id": "b61",
+  "lv": "aib",
+  "t": 41,
+  "k": "s",
+  "s": "A diretoria aprovou o investimento em IA, mas os funcionários percebem pouco envolvimento dos líderes no dia a dia.\n\nQual atitude da liderança MAIS contribui para a transformação?",
+  "o": [
+   "Comunicar uma visão clara, usar as ferramentas no próprio trabalho e reconhecer as equipes que geram resultados",
+   "Delegar todo o assunto à área de tecnologia",
+   "Falar de IA só na reunião anual",
+   "Exigir resultados sem oferecer apoio"
+  ],
+  "c": [
+   0
+  ],
+  "e": "Líderes que mostram a visão, dão o exemplo e reconhecem os resultados aceleram a adoção.",
+  "w": [
+   "",
+   "A transformação é de negócio, não só de tecnologia.",
+   "Pouco para sustentar a mudança.",
+   "Sem apoio, as equipes têm dificuldade de adotar."
+  ]
+ },
+ {
+  "id": "b62",
+  "lv": "aib",
+  "t": 41,
+  "k": "s",
+  "s": "A automação com IA vai mudar parte das atividades de uma equipe de análise de documentos.\n\nQual abordagem é a MAIS adequada para as pessoas afetadas?",
+  "o": [
+   "Redesenhar as funções e oferecer capacitação para atividades de maior valor, como revisão de casos complexos e melhoria da solução",
+   "Não comunicar nada até a implantação",
+   "Manter as funções exatamente como estão",
+   "Deixar cada funcionário descobrir sozinho como se adaptar"
+  ],
+  "c": [
+   0
+  ],
+  "e": "Um plano para as pessoas, com novas funções e capacitação, reduz a resistência e aproveita o conhecimento da equipe.",
+  "w": [
+   "",
+   "Gera insegurança e resistência.",
+   "Ignora as mudanças no trabalho.",
+   "Aumenta a insegurança."
+  ]
+ },
+ {
+  "id": "b63",
+  "lv": "aib",
+  "t": 41,
+  "k": "s",
+  "s": "Uma empresa quer usar IA em larga escala, mas seus dados estão espalhados em sistemas antigos on-premises, sem integração.\n\nQual investimento de base é o MAIS importante?",
+  "o": [
+   "Uma plataforma de dados moderna, normalmente na nuvem, que integre e disponibilize os dados com segurança",
+   "Comprar o modelo de IA mais caro do mercado",
+   "Contratar mais pessoas para copiar dados manualmente",
+   "Desligar os sistemas antigos sem plano"
+  ],
+  "c": [
+   0
+  ],
+  "e": "Uma base de dados integrada e segura permite que as soluções de IA acessem as informações de que precisam e escalem.",
+  "w": [
+   "",
+   "Sem dados integrados, o modelo não ajuda.",
+   "Não escala e é sujeito a erros.",
+   "Coloca a operação em risco."
+  ]
+ },
+ {
+  "id": "b64",
+  "lv": "aib",
+  "t": 41,
+  "k": "s",
+  "s": "Várias equipes usam IA generativa, mas cada uma cria seus prompts do zero, com resultados muito diferentes.\n\nQual prática ajuda a escalar o bom uso?",
+  "o": [
+   "Criar uma biblioteca compartilhada de prompts e boas práticas aprovados, com exemplos por tipo de tarefa",
+   "Proibir o uso de prompts",
+   "Deixar cada pessoa descobrir sozinha",
+   "Usar sempre o mesmo prompt para todas as tarefas"
+  ],
+  "c": [
+   0
+  ],
+  "e": "Uma biblioteca de prompts e práticas reaproveita o que funciona, melhora a consistência e acelera a curva de aprendizado.",
+  "w": [
+   "",
+   "Prompts são a forma de usar a IA generativa.",
+   "Gera desperdício e resultados inconsistentes.",
+   "Tarefas diferentes precisam de instruções diferentes."
+  ]
+ },
+ {
+  "id": "b65",
+  "lv": "aib",
+  "t": 41,
+  "k": "s",
+  "s": "Os usuários de um assistente de IA encontram respostas ruins, mas não têm como avisar a equipe responsável.\n\nQual prática melhora a solução ao longo do tempo?",
+  "o": [
+   "Criar um canal de feedback simples na própria ferramenta e um processo para analisar e aplicar as melhorias",
+   "Ignorar as respostas ruins",
+   "Esperar a próxima versão do modelo",
+   "Pedir aos usuários que parem de usar"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O feedback dos usuários mostra os problemas reais, e um processo de análise transforma esse feedback em melhorias.",
+  "w": [
+   "",
+   "Os problemas continuam.",
+   "Nem todo problema é resolvido por um modelo novo.",
+   "Perde valor."
+  ]
  }
 ]

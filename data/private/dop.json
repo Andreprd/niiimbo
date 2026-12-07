@@ -694,5 +694,819 @@
    "Não protege contra falha de Região.",
    "Não substitui a API nem os dados em outra Região."
   ]
+ },
+ {
+  "id": "x31",
+  "lv": "dop",
+  "t": 15,
+  "k": "s",
+  "s": "Uma empresa usa um pipeline do AWS CodePipeline (tipo V2) conectado ao GitHub. O pipeline de produção deve rodar só quando alguém criar uma tag de versão no formato v*, e não a cada push na branch principal.\n\nQual solução atende a esse requisito?",
+  "o": [
+   "Configurar um gatilho do pipeline com filtro de tags Git que inclua o padrão v*",
+   "Criar uma função do AWS Lambda que verifique o repositório a cada minuto",
+   "Desativar a detecção de mudanças e iniciar o pipeline manualmente",
+   "Criar um pipeline por tag"
+  ],
+  "c": [
+   0
+  ],
+  "e": "Pipelines V2 aceitam gatilhos com filtros de branch, caminhos de arquivo e tags Git, iniciando a execução só quando o evento atende ao filtro.",
+  "w": [
+   "",
+   "Exige código e polling, que o recurso nativo dispensa.",
+   "Depende de ação manual.",
+   "Seria impossível de manter."
+  ]
+ },
+ {
+  "id": "x32",
+  "lv": "dop",
+  "t": 15,
+  "k": "s",
+  "s": "Uma equipe quer ver no console da AWS os resultados dos testes unitários e a cobertura de código de cada build, com o histórico de falhas por teste.\n\nQual solução atende a esse requisito?",
+  "o": [
+   "Configurar grupos de relatórios (report groups) no buildspec do AWS CodeBuild com os arquivos de resultado dos testes, como JUnit XML",
+   "Enviar os logs do build para o Amazon S3 e lê-los manualmente",
+   "Usar o AWS CodeDeploy para executar os testes",
+   "Criar um painel do CloudWatch com a duração do build"
+  ],
+  "c": [
+   0
+  ],
+  "e": "Os relatórios de teste do CodeBuild leem arquivos de resultado e de cobertura gerados no build e mostram o histórico de testes e tendências no console.",
+  "w": [
+   "",
+   "Não oferece a visualização e o histórico por teste.",
+   "O CodeDeploy implanta aplicações; não é a ferramenta de relatórios de testes.",
+   "A duração não mostra quais testes falharam."
+  ]
+ },
+ {
+  "id": "x33",
+  "lv": "dop",
+  "t": 15,
+  "k": "s",
+  "s": "Uma equipe implanta funções do AWS Lambda com o AWS CodeDeploy usando uma configuração linear. Antes que qualquer tráfego vá para a nova versão, ela quer executar testes automáticos contra essa versão e cancelar a implantação se eles falharem.\n\nQual solução atende a esse requisito?",
+  "o": [
+   "Configurar um hook BeforeAllowTraffic no AppSpec com uma função do Lambda que testa a nova versão e informa o resultado ao CodeDeploy",
+   "Configurar um hook ApplicationStop",
+   "Executar os testes depois que 100% do tráfego estiver na nova versão",
+   "Adicionar uma aprovação manual depois da implantação"
+  ],
+  "c": [
+   0
+  ],
+  "e": "Nas implantações de Lambda, o hook BeforeAllowTraffic roda antes de qualquer tráfego ir para a nova versão. Se a função de teste informar falha, a implantação é interrompida.",
+  "w": [
+   "",
+   "É um hook de implantações em EC2 e servidores, não de Lambda.",
+   "Os usuários já teriam sido afetados.",
+   "Uma aprovação manual depois da implantação não impede o tráfego para uma versão com falha."
+  ]
+ },
+ {
+  "id": "x34",
+  "lv": "dop",
+  "t": 15,
+  "k": "s",
+  "s": "Em um repositório do Amazon ECR, um desenvolvedor sobrescreveu por engano a imagem com a tag 1.4.2, que estava em produção. A empresa quer impedir que uma tag existente seja reaproveitada para outra imagem.\n\nQual solução atende a esse requisito?",
+  "o": [
+   "Ativar a imutabilidade de tags no repositório do ECR",
+   "Ativar a varredura de imagens no push",
+   "Criar uma regra de ciclo de vida que exclua imagens antigas",
+   "Ativar a replicação entre Regiões"
+  ],
+  "c": [
+   0
+  ],
+  "e": "Com a imutabilidade de tags, o ECR recusa um push que tente reaproveitar uma tag existente, garantindo que cada tag aponte sempre para a mesma imagem.",
+  "w": [
+   "",
+   "A varredura encontra vulnerabilidades, mas não impede a sobrescrita.",
+   "Excluiria imagens, mas não impede a sobrescrita.",
+   "Replicaria também as sobrescritas."
+  ]
+ },
+ {
+  "id": "x35",
+  "lv": "dop",
+  "t": 15,
+  "k": "s",
+  "s": "Uma aplicação é implantada com o AWS CodeDeploy em instâncias do EC2. A equipe quer que, se a taxa de erros 5XX do Application Load Balancer subir durante a implantação, ela seja interrompida e a versão anterior volte automaticamente.\n\nQual configuração atende a esse requisito?",
+  "o": [
+   "Associar à implantação um alarme do CloudWatch sobre os erros 5XX e ativar o rollback automático quando o alarme disparar",
+   "Criar um painel do CloudWatch e acompanhar a implantação",
+   "Aumentar o tamanho do lote da implantação",
+   "Usar a configuração CodeDeployDefault.AllAtOnce"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O CodeDeploy pode monitorar alarmes do CloudWatch durante a implantação e, com o rollback automático ativado, interromper e voltar para a última versão estável quando um alarme dispara.",
+  "w": [
+   "",
+   "Depende de alguém percebendo e agindo.",
+   "Aumentaria o impacto de uma versão com problema.",
+   "Atualizaria todas as instâncias de uma vez, aumentando o risco."
+  ]
+ },
+ {
+  "id": "x36",
+  "lv": "dop",
+  "t": 15,
+  "k": "s",
+  "s": "Um pipeline do CodePipeline implanta o mesmo template do AWS CloudFormation em homologação e em produção, mas cada ambiente precisa de parâmetros diferentes, como o tamanho das instâncias.\n\nQual abordagem atende a esse requisito sem duplicar o template?",
+  "o": [
+   "Usar arquivos de configuração de template (template configuration) diferentes por estágio na ação de implantação do CloudFormation",
+   "Criar um template diferente para cada ambiente",
+   "Editar o template manualmente antes de cada implantação",
+   "Usar o mesmo valor de parâmetro em todos os ambientes"
+  ],
+  "c": [
+   0
+  ],
+  "e": "A ação de implantação do CloudFormation no CodePipeline aceita um arquivo de configuração por estágio, com os valores de parâmetros e tags de cada ambiente.",
+  "w": [
+   "",
+   "Duplica o código e facilita divergências entre os ambientes.",
+   "É manual e propenso a erros.",
+   "Não atende às diferenças entre os ambientes."
+  ]
+ },
+ {
+  "id": "x37",
+  "lv": "dop",
+  "t": 15,
+  "k": "m",
+  "s": "A segurança exige que só funções do AWS Lambda com código assinado por um processo aprovado possam ser implantadas em produção, e que qualquer pacote alterado depois da assinatura seja rejeitado.\n\nQuais ações atendem a esses requisitos? (Escolha DUAS.)",
+  "o": [
+   "Criar um perfil de assinatura no AWS Signer e assinar os pacotes no pipeline",
+   "Criar uma configuração de assinatura de código no Lambda que exija assinaturas válidas desse perfil e anexá-la às funções",
+   "Ativar o AWS X-Ray nas funções",
+   "Guardar os pacotes em um bucket do S3 com versionamento",
+   "Aumentar o timeout das funções"
+  ],
+  "c": [
+   0,
+   1
+  ],
+  "e": "O AWS Signer assina os pacotes de código, e a configuração de assinatura de código do Lambda aceita apenas pacotes assinados pelos perfis permitidos e não alterados.",
+  "w": [
+   "",
+   "",
+   "O X-Ray rastreia requisições; não valida o código implantado.",
+   "O versionamento não garante que o código foi aprovado nem que não foi alterado.",
+   "Não tem relação com a integridade do código."
+  ]
+ },
+ {
+  "id": "x38",
+  "lv": "dop",
+  "t": 15,
+  "k": "s",
+  "s": "Uma equipe quer que cada pull request crie um ambiente temporário completo, rode testes de integração nele e o destrua logo depois, para não acumular custo.\n\nQual abordagem atende a esse requisito?",
+  "o": [
+   "No pipeline do pull request, criar uma stack do CloudFormation com nome único, executar os testes e excluir a stack ao final, mesmo em caso de falha",
+   "Manter um único ambiente de testes compartilhado por todos os pull requests",
+   "Testar diretamente em produção",
+   "Criar os ambientes manualmente quando houver tempo"
+  ],
+  "c": [
+   0
+  ],
+  "e": "Ambientes efêmeros criados por infraestrutura como código isolam os testes de cada pull request e são destruídos ao final, evitando custo e conflitos.",
+  "w": [
+   "",
+   "Os testes de um pull request interferem nos de outro.",
+   "Coloca os clientes em risco.",
+   "É lento e não garante a consistência dos ambientes."
+  ]
+ },
+ {
+  "id": "x39",
+  "lv": "dop",
+  "t": 21,
+  "k": "s",
+  "s": "Uma stack do AWS CloudFormation contém o banco Amazon RDS de produção. A empresa quer impedir que qualquer atualização da stack substitua ou altere esse banco, mas permitir atualizações nos demais recursos.\n\nQual solução atende a esse requisito?",
+  "o": [
+   "Definir uma stack policy que negue Update:* para o recurso do banco",
+   "Ativar a proteção contra encerramento da stack",
+   "Usar a detecção de drift antes de cada atualização",
+   "Adicionar uma saída (output) com o endpoint do banco"
+  ],
+  "c": [
+   0
+  ],
+  "e": "A stack policy define quais recursos podem ser atualizados. Negando as atualizações do banco, a stack continua atualizável para o restante.",
+  "w": [
+   "",
+   "Impede só a exclusão da stack, não as atualizações dos recursos.",
+   "Mostra diferenças, mas não impede atualizações.",
+   "Não protege o recurso."
+  ]
+ },
+ {
+  "id": "x40",
+  "lv": "dop",
+  "t": 21,
+  "k": "s",
+  "s": "Várias equipes copiam e colam o mesmo bloco de recursos do AWS CloudFormation para criar buckets padronizados com criptografia, logs e ciclo de vida. Alterações no padrão precisam ser repetidas em dezenas de templates.\n\nQual abordagem resolve o problema?",
+  "o": [
+   "Criar um módulo do CloudFormation, ou uma stack aninhada, com o bucket padrão e reutilizá-lo nos templates",
+   "Pedir às equipes que copiem o bloco de um arquivo compartilhado",
+   "Usar a detecção de drift para encontrar diferenças",
+   "Criar todos os buckets em um único template gigante"
+  ],
+  "c": [
+   0
+  ],
+  "e": "Módulos e stacks aninhadas encapsulam um conjunto de recursos padronizados que pode ser reutilizado e atualizado em um só lugar.",
+  "w": [
+   "",
+   "Continua sendo cópia, com o mesmo problema de manutenção.",
+   "Encontra diferenças, mas não padroniza a criação.",
+   "Mistura recursos de equipes diferentes e dificulta a manutenção."
+  ]
+ },
+ {
+  "id": "x41",
+  "lv": "dop",
+  "t": 21,
+  "k": "s",
+  "s": "Uma equipe define a infraestrutura com o AWS CDK e quer um pipeline que, além de implantar a aplicação, atualize automaticamente a si mesmo quando o código do pipeline mudar.\n\nQual solução atende a esse requisito?",
+  "o": [
+   "Usar o CDK Pipelines, que cria um pipeline autoatualizável (self-mutating)",
+   "Criar o pipeline manualmente no console",
+   "Usar o AWS Elastic Beanstalk",
+   "Criar um cron em uma instância do EC2 que rode cdk deploy"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O CDK Pipelines define o pipeline no próprio código do CDK. Quando a definição muda, o pipeline se atualiza antes de implantar a aplicação.",
+  "w": [
+   "",
+   "Alterações no pipeline exigiriam ajustes manuais.",
+   "O Beanstalk implanta aplicações; não gerencia pipelines do CDK.",
+   "Não é um pipeline e depende de um servidor."
+  ]
+ },
+ {
+  "id": "x42",
+  "lv": "dop",
+  "t": 21,
+  "k": "s",
+  "s": "Uma empresa quer aplicar o mesmo conjunto de regras do AWS Config e de remediações, empacotado como uma unidade, em todas as contas da organização.\n\nQual solução atende a esse requisito?",
+  "o": [
+   "Implantar um pacote de conformidade (conformance pack) do AWS Config na organização",
+   "Criar as regras manualmente em cada conta",
+   "Usar o AWS Trusted Advisor",
+   "Criar uma SCP com as regras do Config"
+  ],
+  "c": [
+   0
+  ],
+  "e": "Os pacotes de conformidade agrupam regras e remediações do Config e podem ser implantados em todas as contas da organização a partir de uma conta central.",
+  "w": [
+   "",
+   "Daria muito trabalho e geraria diferenças entre as contas.",
+   "Dá recomendações, mas não aplica regras personalizadas.",
+   "SCPs limitam permissões; não avaliam configurações."
+  ]
+ },
+ {
+  "id": "x43",
+  "lv": "dop",
+  "t": 21,
+  "k": "s",
+  "s": "Uma empresa quer que todas as instâncias do EC2 de todas as contas e Regiões da organização recebam patches automaticamente, com uma configuração central e sem montar janelas de manutenção conta por conta.\n\nQual solução atende a esse requisito?",
+  "o": [
+   "Criar uma política de patch pelo Quick Setup do AWS Systems Manager para a organização",
+   "Executar o Patch Manager manualmente em cada conta",
+   "Atualizar a AMI uma vez por ano",
+   "Instalar os patches pelo user data"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O Quick Setup permite criar políticas de patch para a organização inteira, configurando o Patch Manager em todas as contas e Regiões escolhidas.",
+  "w": [
+   "",
+   "Seria manual e inconsistente.",
+   "Deixaria as instâncias sem patches durante o ano.",
+   "O user data roda só na inicialização."
+  ]
+ },
+ {
+  "id": "x44",
+  "lv": "dop",
+  "t": 21,
+  "k": "s",
+  "s": "Um template do AWS CloudFormation cria um banco Amazon RDS e precisa usar a senha guardada no AWS Secrets Manager, sem que ela apareça no template, nos parâmetros ou na saída da stack.\n\nQual abordagem atende a esse requisito?",
+  "o": [
+   "Usar uma referência dinâmica do Secrets Manager no template, no formato {{resolve:secretsmanager:...}}",
+   "Passar a senha como parâmetro com valor padrão",
+   "Escrever a senha no template e restringir o acesso ao repositório",
+   "Colocar a senha em uma saída da stack"
+  ],
+  "c": [
+   0
+  ],
+  "e": "As referências dinâmicas fazem o CloudFormation buscar o segredo no momento da implantação, sem exibir o valor no template nem na stack.",
+  "w": [
+   "",
+   "O valor padrão fica no template.",
+   "A senha continuaria no código.",
+   "Exporia a senha a quem pode ver a stack."
+  ]
+ },
+ {
+  "id": "x45",
+  "lv": "dop",
+  "t": 20,
+  "k": "s",
+  "s": "Uma empresa usa o Amazon Aurora Global Database com o primário em us-east-1 e precisa fazer um exercício de recuperação de desastres trocando o primário para us-west-2 sem perder dados, e depois voltar.\n\nQual operação atende a esse requisito?",
+  "o": [
+   "Fazer um switchover gerenciado (planejado) do Aurora Global Database",
+   "Excluir o cluster primário e promover o secundário",
+   "Restaurar um snapshot em us-west-2",
+   "Criar uma réplica de leitura do RDS em us-west-2"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O switchover gerenciado troca o primário de Região de forma planejada, sincronizando os dados antes, sem perda de dados, e pode ser repetido para voltar.",
+  "w": [
+   "",
+   "Destrói o cluster de origem e não é um exercício controlado.",
+   "Pode perder dados e leva mais tempo.",
+   "Não se aplica a um cluster Aurora Global Database."
+  ]
+ },
+ {
+  "id": "x46",
+  "lv": "dop",
+  "t": 20,
+  "k": "s",
+  "s": "Antes de uma nova instância receber tráfego em um grupo do Auto Scaling, um script precisa baixar configurações e registrar a instância em um sistema externo, o que leva alguns minutos.\n\nQual recurso atende a esse requisito?",
+  "o": [
+   "Um lifecycle hook de inicialização (launch) no grupo do Auto Scaling, concluído pelo script com complete-lifecycle-action",
+   "Aumentar o cooldown do grupo",
+   "Usar uma ação agendada",
+   "Desativar as verificações de integridade"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O lifecycle hook de inicialização mantém a instância em espera até o script concluir e sinalizar, e só então ela entra em serviço.",
+  "w": [
+   "",
+   "O cooldown controla o intervalo entre ações de escala, não a preparação de cada instância.",
+   "Não está ligado à preparação de cada instância.",
+   "Deixaria instâncias com problema recebendo tráfego."
+  ]
+ },
+ {
+  "id": "x47",
+  "lv": "dop",
+  "t": 20,
+  "k": "s",
+  "s": "Durante as implantações, algumas requisições longas são interrompidas quando as instâncias antigas são removidas do Application Load Balancer.\n\nQual configuração reduz esse problema?",
+  "o": [
+   "Ajustar o atraso de cancelamento de registro (deregistration delay) do grupo de destino para um valor maior que a duração das requisições",
+   "Diminuir o intervalo das verificações de integridade",
+   "Ativar sticky sessions",
+   "Reduzir o timeout de inatividade do ALB"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O deregistration delay mantém as conexões em andamento por um tempo depois que o destino é removido, permitindo que as requisições terminem.",
+  "w": [
+   "",
+   "Detecta falhas mais rápido, mas não protege as requisições em andamento.",
+   "Não evita a interrupção quando a instância sai.",
+   "Interromperia as conexões ainda mais cedo."
+  ]
+ },
+ {
+  "id": "x48",
+  "lv": "dop",
+  "t": 20,
+  "k": "s",
+  "s": "Um cluster do Amazon ECS usa instâncias do EC2. Às vezes as tarefas ficam pendentes por falta de capacidade, porque o grupo do Auto Scaling não acompanha o número de tarefas.\n\nQual solução atende a esse requisito?",
+  "o": [
+   "Usar um provedor de capacidade (capacity provider) do ECS com escalonamento gerenciado ligado ao grupo do Auto Scaling",
+   "Aumentar manualmente o tamanho do grupo toda semana",
+   "Reduzir a memória das tarefas",
+   "Desativar o escalonamento do serviço do ECS"
+  ],
+  "c": [
+   0
+  ],
+  "e": "Com o escalonamento gerenciado, o ECS ajusta o grupo do Auto Scaling conforme a capacidade necessária para as tarefas, evitando tarefas pendentes.",
+  "w": [
+   "",
+   "É manual e não acompanha a variação.",
+   "Pode fazer as tarefas falharem por falta de memória.",
+   "Impediria o serviço de acompanhar a carga."
+  ]
+ },
+ {
+  "id": "x49",
+  "lv": "dop",
+  "t": 20,
+  "k": "s",
+  "s": "Uma integração com bug fez milhares de mensagens irem para a fila de mensagens mortas (DLQ) de uma fila do Amazon SQS. O bug foi corrigido, e a equipe quer reprocessar essas mensagens.\n\nQual solução atende a esse requisito com o MENOR esforço?",
+  "o": [
+   "Usar o redrive da DLQ para mover as mensagens de volta para a fila de origem",
+   "Apagar as mensagens e pedir aos clientes que reenviem",
+   "Escrever um script que leia a DLQ e publique cada mensagem novamente",
+   "Aumentar o período de retenção da fila de origem"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O SQS oferece o redrive da DLQ, que move as mensagens de volta para a fila de origem, ou para outra fila, sem código.",
+  "w": [
+   "",
+   "Perderia dados e afetaria os clientes.",
+   "Funciona, mas exige código que o recurso nativo dispensa.",
+   "Não move as mensagens que já estão na DLQ."
+  ]
+ },
+ {
+  "id": "x50",
+  "lv": "dop",
+  "t": 20,
+  "k": "m",
+  "s": "Um site estático é servido pelo Amazon CloudFront a partir de um bucket do S3 em us-east-1. A empresa quer que, se o bucket principal ficar indisponível, o CloudFront passe a buscar os arquivos em outra Região automaticamente.\n\nQuais ações atendem a esse requisito? (Escolha DUAS.)",
+  "o": [
+   "Replicar o bucket para outra Região com a replicação entre Regiões do S3",
+   "Criar um grupo de origens (origin group) no CloudFront com o bucket principal e o réplica, com failover por códigos de erro",
+   "Ativar o S3 Transfer Acceleration",
+   "Criar uma segunda distribuição do CloudFront",
+   "Aumentar o TTL do cache para um ano"
+  ],
+  "c": [
+   0,
+   1
+  ],
+  "e": "A replicação mantém uma cópia dos arquivos em outra Região, e o grupo de origens faz o CloudFront tentar a origem secundária quando a principal responde com erro ou não responde.",
+  "w": [
+   "",
+   "",
+   "Acelera uploads; não oferece failover.",
+   "Exigiria trocar o DNS e não faz failover automático entre origens.",
+   "Ajuda só com o que já está em cache e atrasa atualizações."
+  ]
+ },
+ {
+  "id": "x51",
+  "lv": "dop",
+  "t": 19,
+  "k": "s",
+  "s": "Uma API recebe milhões de requisições por hora. A equipe quer descobrir rapidamente quais endereços IP e quais clientes geram mais erros 4XX, analisando os logs em tempo real.\n\nQual solução atende a esse requisito?",
+  "o": [
+   "Criar regras do Amazon CloudWatch Contributor Insights sobre os logs da API",
+   "Exportar os logs para o S3 e analisá-los uma vez por semana",
+   "Criar um alarme sobre o total de erros 4XX",
+   "Ativar o AWS CloudTrail"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O Contributor Insights analisa logs estruturados e mostra os principais contribuintes de uma métrica, como os IPs com mais erros, em tempo real.",
+  "w": [
+   "",
+   "Não é em tempo real.",
+   "Mostra o total, mas não quem gera os erros.",
+   "Registra chamadas de API da AWS, não as requisições da aplicação."
+  ]
+ },
+ {
+  "id": "x52",
+  "lv": "dop",
+  "t": 19,
+  "k": "s",
+  "s": "Uma empresa roda dezenas de serviços no Amazon ECS e no Amazon EKS e quer métricas de CPU, memória, rede e reinícios por cluster, serviço, tarefa e pod, com painéis prontos.\n\nQual solução atende a esse requisito?",
+  "o": [
+   "Ativar o CloudWatch Container Insights",
+   "Instalar o CloudWatch agent apenas para métricas de disco",
+   "Usar o AWS Config",
+   "Usar o AWS Trusted Advisor"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O Container Insights coleta métricas e logs de ECS e EKS por cluster, serviço, tarefa e pod, com painéis prontos no CloudWatch.",
+  "w": [
+   "",
+   "Não traz as métricas por contêiner.",
+   "Registra configurações, não métricas de desempenho.",
+   "Dá recomendações gerais."
+  ]
+ },
+ {
+  "id": "x53",
+  "lv": "dop",
+  "t": 19,
+  "k": "s",
+  "s": "Usuários reclamam que a página de checkout de um site está lenta em alguns navegadores e países, mas as métricas do servidor estão normais.\n\nQual solução ajuda a medir a experiência real dos usuários no navegador?",
+  "o": [
+   "Adicionar o CloudWatch RUM (Real User Monitoring) ao site",
+   "Criar um alarme sobre a CPU dos servidores",
+   "Ativar os logs de acesso do Application Load Balancer",
+   "Aumentar o número de instâncias"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O CloudWatch RUM coleta dados dos navegadores dos usuários reais, como tempo de carregamento e erros de JavaScript, por navegador, dispositivo e país.",
+  "w": [
+   "",
+   "As métricas do servidor já estão normais.",
+   "Mostram o tempo no servidor, não no navegador.",
+   "Não ajuda a entender o problema no navegador."
+  ]
+ },
+ {
+  "id": "x54",
+  "lv": "dop",
+  "t": 19,
+  "k": "s",
+  "s": "Uma equipe quer ver, por função do AWS Lambda, o uso de memória, o tempo de CPU e o tempo de inicialização, para ajustar a configuração das funções.\n\nQual solução atende a esse requisito?",
+  "o": [
+   "Ativar o CloudWatch Lambda Insights nas funções",
+   "Usar apenas a métrica Invocations",
+   "Ativar o AWS Config",
+   "Usar o AWS Budgets"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O Lambda Insights coleta métricas detalhadas de cada função, como memória, CPU e inicialização, por meio de uma extensão do Lambda.",
+  "w": [
+   "",
+   "Mostra só a quantidade de invocações.",
+   "Registra configurações, não o uso de recursos.",
+   "Controla gastos."
+  ]
+ },
+ {
+  "id": "x55",
+  "lv": "dop",
+  "t": 19,
+  "k": "s",
+  "s": "Uma equipe já usa Prometheus e Grafana para monitorar clusters Kubernetes on-premises e está migrando para o Amazon EKS. Ela quer manter as mesmas consultas e painéis sem gerenciar servidores de monitoramento.\n\nQual solução atende a esses requisitos?",
+  "o": [
+   "Usar o Amazon Managed Service for Prometheus com o Amazon Managed Grafana",
+   "Reescrever todos os painéis no CloudWatch",
+   "Instalar Prometheus e Grafana em instâncias do EC2",
+   "Usar o AWS CloudTrail"
+  ],
+  "c": [
+   0
+  ],
+  "e": "Os serviços gerenciados de Prometheus e Grafana são compatíveis com as consultas e os painéis existentes e eliminam a operação dos servidores.",
+  "w": [
+   "",
+   "Exigiria refazer todo o trabalho.",
+   "Manteria a operação dos servidores.",
+   "O CloudTrail registra chamadas de API."
+  ]
+ },
+ {
+  "id": "x56",
+  "lv": "dop",
+  "t": 24,
+  "k": "s",
+  "s": "Instâncias de um grupo do Auto Scaling às vezes ficam com a aplicação travada, mas a instância continua respondendo às verificações do EC2. O Application Load Balancer marca essas instâncias como não íntegras, mas elas continuam no grupo.\n\nQual mudança faz o grupo substituir essas instâncias automaticamente?",
+  "o": [
+   "Mudar o tipo de verificação de integridade do grupo do Auto Scaling para incluir as verificações do ELB",
+   "Aumentar o número máximo de instâncias",
+   "Reduzir o cooldown",
+   "Ativar o detailed monitoring"
+  ],
+  "c": [
+   0
+  ],
+  "e": "Com as verificações do ELB ativadas no grupo, o Auto Scaling considera a saúde reportada pelo balanceador e substitui as instâncias com a aplicação travada.",
+  "w": [
+   "",
+   "Mais instâncias não removem as travadas.",
+   "Não muda o critério de saúde.",
+   "Só aumenta a frequência das métricas."
+  ]
+ },
+ {
+  "id": "x57",
+  "lv": "dop",
+  "t": 24,
+  "k": "s",
+  "s": "Uma fila do Amazon SQS acumula mensagens quando os consumidores param de processar por causa de um erro, e a equipe só percebe horas depois.\n\nQual alarme detecta esse problema mais cedo?",
+  "o": [
+   "Um alarme do CloudWatch sobre a métrica ApproximateAgeOfOldestMessage da fila",
+   "Um alarme sobre a métrica NumberOfMessagesSent",
+   "Um alarme sobre o tamanho das mensagens",
+   "Um alarme sobre a CPU dos produtores"
+  ],
+  "c": [
+   0
+  ],
+  "e": "A idade da mensagem mais antiga cresce quando o processamento para ou fica lento, mesmo que o volume de entrada seja normal.",
+  "w": [
+   "",
+   "Mede a entrada de mensagens, não o processamento.",
+   "Não indica atraso no processamento.",
+   "Os produtores estão funcionando; o problema está nos consumidores."
+  ]
+ },
+ {
+  "id": "x58",
+  "lv": "dop",
+  "t": 24,
+  "k": "s",
+  "s": "Um barramento do Amazon EventBridge entrega eventos de pedidos a um serviço que ficou fora do ar por 3 horas. Os eventos desse período não foram processados, e a equipe quer reenviá-los depois da correção.\n\nQual recurso permite isso, se configurado antes do incidente?",
+  "o": [
+   "Um arquivo (archive) do EventBridge para os eventos do barramento, com replay do período afetado",
+   "O AWS CloudTrail",
+   "Um tópico do Amazon SNS",
+   "Uma regra agendada a cada minuto"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O archive guarda os eventos do barramento, e o replay os reenvia, para um período escolhido, às regras do barramento.",
+  "w": [
+   "",
+   "O CloudTrail registra chamadas de API da AWS, não os eventos da aplicação.",
+   "Não guarda eventos para reenvio.",
+   "Não recupera os eventos perdidos."
+  ]
+ },
+ {
+  "id": "x59",
+  "lv": "dop",
+  "t": 24,
+  "k": "s",
+  "s": "Um serviço em instâncias do Amazon EC2 às vezes para de responder, e a solução conhecida é reiniciá-lo. A equipe quer automatizar essa correção quando um alarme específico disparar, com registro de cada execução.\n\nQual solução atende a esse requisito?",
+  "o": [
+   "Usar uma regra do Amazon EventBridge para a mudança de estado do alarme que inicie um runbook do AWS Systems Manager Automation para reiniciar o serviço",
+   "Pedir à equipe de plantão que acesse a instância por SSH",
+   "Substituir todas as instâncias a cada alarme",
+   "Desativar o alarme"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O EventBridge reage à mudança de estado do alarme e inicia um runbook do Systems Manager Automation, que reinicia o serviço e registra cada execução.",
+  "w": [
+   "",
+   "É manual e lento.",
+   "É desproporcional para um problema resolvido com um reinício.",
+   "Esconderia o problema."
+  ]
+ },
+ {
+  "id": "x60",
+  "lv": "dop",
+  "t": 24,
+  "k": "s",
+  "s": "A equipe quer receber em um canal do Slack um aviso sempre que uma execução do AWS CodePipeline falhar, com um link para a execução.\n\nQual solução atende a esse requisito com o MENOR esforço?",
+  "o": [
+   "Configurar notificações do pipeline com o Amazon Q Developer em aplicativos de chat (antigo AWS Chatbot) e o canal do Slack",
+   "Criar uma função do Lambda que consulte o pipeline a cada minuto",
+   "Pedir à equipe que olhe o console do pipeline",
+   "Enviar os logs do CodeBuild para o S3"
+  ],
+  "c": [
+   0
+  ],
+  "e": "As notificações do CodePipeline podem ser enviadas a canais do Slack pelo Amazon Q Developer em aplicativos de chat, sem código.",
+  "w": [
+   "",
+   "Exige código e polling.",
+   "Depende de alguém olhando.",
+   "Não avisa a equipe."
+  ]
+ },
+ {
+  "id": "x61",
+  "lv": "dop",
+  "t": 22,
+  "k": "s",
+  "s": "Uma role do IAM de uma aplicação tem permissões amplas criadas no início do projeto. A segurança quer reduzi-la só ao que a aplicação realmente usou nos últimos 90 dias.\n\nQual recurso ajuda a criar essa política?",
+  "o": [
+   "A geração de políticas do IAM Access Analyzer baseada na atividade do AWS CloudTrail",
+   "O AWS Trusted Advisor",
+   "O Amazon Inspector",
+   "O AWS Config"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O Access Analyzer analisa os eventos do CloudTrail e gera uma política com as ações e os serviços realmente usados pela role.",
+  "w": [
+   "",
+   "Dá recomendações gerais, mas não gera políticas baseadas no uso.",
+   "Procura vulnerabilidades de software.",
+   "Registra configurações, não gera políticas."
+  ]
+ },
+ {
+  "id": "x62",
+  "lv": "dop",
+  "t": 22,
+  "k": "s",
+  "s": "A segurança quer garantir que ninguém nas contas-membro da organização consiga desativar o Amazon GuardDuty ou tirar a conta da organização, nem mesmo administradores.\n\nQual solução atende a esse requisito?",
+  "o": [
+   "Uma SCP que negue ações como guardduty:DeleteDetector, guardduty:DisassociateFromMasterAccount e organizations:LeaveOrganization",
+   "Uma política do IAM em cada usuário",
+   "Um alarme do CloudWatch para quando o GuardDuty for desativado",
+   "O AWS Trusted Advisor"
+  ],
+  "c": [
+   0
+  ],
+  "e": "Uma SCP limita as ações de todas as identidades das contas afetadas, inclusive administradores, e impede essas mudanças.",
+  "w": [
+   "",
+   "Administradores podem remover políticas do IAM.",
+   "Só avisa depois do fato.",
+   "Não impede ações."
+  ]
+ },
+ {
+  "id": "x63",
+  "lv": "dop",
+  "t": 22,
+  "k": "m",
+  "s": "Uma auditoria exige que os logs do AWS CloudTrail não possam ser apagados nem alterados por 7 anos, nem mesmo por administradores, e que seja possível comprovar a integridade deles.\n\nQuais ações atendem a esses requisitos? (Escolha DUAS.)",
+  "o": [
+   "Guardar os logs em um bucket do S3 com Object Lock no modo de conformidade (compliance) e retenção de 7 anos",
+   "Ativar a validação de integridade dos arquivos de log na trilha",
+   "Ativar o S3 Transfer Acceleration",
+   "Guardar os logs só no histórico de eventos",
+   "Ativar o versionamento sem Object Lock"
+  ],
+  "c": [
+   0,
+   1
+  ],
+  "e": "O Object Lock no modo de conformidade impede apagar ou alterar os objetos durante a retenção, inclusive pelo root. A validação de integridade permite comprovar que os logs não foram modificados.",
+  "w": [
+   "",
+   "",
+   "Acelera uploads; não protege os logs.",
+   "O histórico guarda só 90 dias.",
+   "Ainda permite apagar versões com as permissões certas."
+  ]
+ },
+ {
+  "id": "x64",
+  "lv": "dop",
+  "t": 22,
+  "k": "s",
+  "s": "Instâncias em sub-redes privadas acessam o Amazon S3 por um gateway VPC endpoint. A segurança quer impedir que alguém use esse caminho para copiar dados para buckets de fora da organização.\n\nQual solução atende a esse requisito?",
+  "o": [
+   "Adicionar uma política ao VPC endpoint que permita acesso apenas a buckets da organização, por exemplo com a condição aws:ResourceOrgID",
+   "Remover o VPC endpoint",
+   "Ativar a criptografia padrão nos buckets",
+   "Ativar o S3 Transfer Acceleration"
+  ],
+  "c": [
+   0
+  ],
+  "e": "As políticas de VPC endpoint limitam quais recursos podem ser acessados por aquele endpoint, bloqueando o envio de dados para buckets de terceiros.",
+  "w": [
+   "",
+   "O tráfego poderia sair por outro caminho, e a aplicação perderia o acesso privado.",
+   "Não impede a cópia para buckets externos.",
+   "Não restringe os buckets acessados."
+  ]
+ },
+ {
+  "id": "x65",
+  "lv": "dop",
+  "t": 22,
+  "k": "s",
+  "s": "O GuardDuty gerou um achado de credenciais de uma role usadas de um IP incomum. A equipe de segurança precisa investigar o que essa role fez, de onde e quais recursos acessou, com visualizações das relações entre esses eventos.\n\nQual serviço atende a esse requisito?",
+  "o": [
+   "Amazon Detective",
+   "Amazon Inspector",
+   "AWS Trusted Advisor",
+   "Amazon Macie"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O Detective organiza dados de CloudTrail, VPC Flow Logs e GuardDuty em gráficos de comportamento, facilitando a investigação da causa e do alcance de um incidente.",
+  "w": [
+   "",
+   "Procura vulnerabilidades de software.",
+   "Dá recomendações de boas práticas.",
+   "Descobre dados sensíveis no S3."
+  ]
  }
 ]

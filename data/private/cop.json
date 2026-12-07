@@ -691,5 +691,842 @@
    "Não reduz o volume de dados.",
    "Metric filters não são o principal custo e são úteis para alertas."
   ]
+ },
+ {
+  "id": "o31",
+  "lv": "cop",
+  "t": 19,
+  "k": "s",
+  "s": "Uma aplicação tem alarmes separados de CPU alta, latência alta e erros 5XX. Picos curtos de CPU disparam páginas para a equipe de plantão à noite, mesmo sem impacto nos clientes. A equipe quer ser acionada só quando a latência E os erros estiverem altos ao mesmo tempo.\n\nQual solução atende a esse requisito?",
+  "o": [
+   "Criar um alarme composto do Amazon CloudWatch que combine os alarmes de latência e de erros com AND e enviar a notificação só a partir dele",
+   "Aumentar o limite do alarme de CPU",
+   "Criar um painel do CloudWatch com as três métricas",
+   "Reduzir o período de avaliação de todos os alarmes"
+  ],
+  "c": [
+   0
+  ],
+  "e": "Alarmes compostos combinam o estado de outros alarmes com regras como AND e OR. Assim, a notificação só sai quando a condição combinada indica impacto real, reduzindo o ruído.",
+  "w": [
+   "",
+   "Reduz parte dos alarmes de CPU, mas não cria a condição combinada de latência e erros.",
+   "Um painel ajuda a visualizar, mas não controla quando a equipe é acionada.",
+   "Deixaria os alarmes ainda mais sensíveis, gerando mais ruído."
+  ]
+ },
+ {
+  "id": "o32",
+  "lv": "cop",
+  "t": 19,
+  "k": "s",
+  "s": "O número de pedidos de uma loja varia muito ao longo do dia e da semana. Um alarme com limite fixo dispara à toa nos horários de pico e não percebe quedas anormais de madrugada.\n\nQual solução atende a esse cenário?",
+  "o": [
+   "Criar um alarme do Amazon CloudWatch com detecção de anomalias na métrica de pedidos",
+   "Criar dois alarmes com limites fixos diferentes para o dia e a noite",
+   "Usar um painel do CloudWatch para acompanhar a métrica manualmente",
+   "Aumentar a resolução da métrica para 1 segundo"
+  ],
+  "c": [
+   0
+  ],
+  "e": "A detecção de anomalias aprende o padrão da métrica, inclusive a sazonalidade diária e semanal, e cria uma faixa de valores esperados. O alarme dispara quando a métrica sai dessa faixa.",
+  "w": [
+   "",
+   "Ajuda um pouco, mas não acompanha as variações entre dias da semana e exige manutenção manual.",
+   "Depende de alguém olhando o tempo todo.",
+   "Mais resolução não resolve o problema de um limite fixo para um padrão variável."
+  ]
+ },
+ {
+  "id": "o33",
+  "lv": "cop",
+  "t": 19,
+  "k": "s",
+  "s": "Uma empresa quer verificar a cada 5 minutos se o fluxo de login e de checkout do seu site funciona, simulando um usuário real, e receber um alerta se alguma etapa falhar ou ficar lenta, mesmo de madrugada quando não há clientes.\n\nQual solução atende a esse requisito?",
+  "o": [
+   "Criar canários do Amazon CloudWatch Synthetics que executem scripts do fluxo e alarmes sobre os resultados",
+   "Criar um alarme sobre a métrica de requisições do Application Load Balancer",
+   "Ativar os logs de acesso do Application Load Balancer",
+   "Usar o AWS X-Ray com amostragem padrão"
+  ],
+  "c": [
+   0
+  ],
+  "e": "Os canários do CloudWatch Synthetics executam scripts agendados que simulam usuários, verificando disponibilidade, latência e etapas do fluxo mesmo sem tráfego real.",
+  "w": [
+   "",
+   "Sem clientes de madrugada não há requisições, então o alarme não detectaria a falha.",
+   "Os logs mostram requisições reais; não geram testes quando não há usuários.",
+   "O X-Ray rastreia requisições reais; não simula usuários."
+  ]
+ },
+ {
+  "id": "o34",
+  "lv": "cop",
+  "t": 19,
+  "k": "s",
+  "s": "Uma empresa precisa guardar os logs de aplicação por 7 anos para auditoria, mas consulta só os dos últimos 30 dias. Manter tudo no Amazon CloudWatch Logs ficou caro. Os logs devem ser enviados continuamente para um armazenamento mais barato.\n\nQual solução atende a esses requisitos?",
+  "o": [
+   "Criar um filtro de assinatura no grupo de logs que envie os eventos ao Amazon Data Firehose com destino no Amazon S3, e definir retenção de 30 dias no CloudWatch Logs",
+   "Aumentar a retenção do grupo de logs para 7 anos",
+   "Criar um metric filter para cada tipo de log",
+   "Copiar os logs manualmente para o S3 uma vez por ano"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O filtro de assinatura envia os logs continuamente ao Firehose, que os entrega no S3, onde podem ir para classes mais baratas com regras de ciclo de vida. A retenção de 30 dias reduz o custo no CloudWatch Logs.",
+  "w": [
+   "",
+   "Mantém o custo alto de guardar 7 anos de logs no CloudWatch Logs.",
+   "Gera métricas a partir dos logs, mas não os guarda em outro lugar.",
+   "É manual, sujeito a falhas e não é contínuo."
+  ]
+ },
+ {
+  "id": "o35",
+  "lv": "cop",
+  "t": 19,
+  "k": "s",
+  "s": "A CPU de um banco Amazon RDS for PostgreSQL fica em 95% em alguns horários, e a equipe precisa descobrir quais consultas SQL estão causando a carga.\n\nQual recurso atende a esse requisito com o MENOR esforço?",
+  "o": [
+   "Usar o Amazon CloudWatch Database Insights, que incorporou o Performance Insights, para ver a carga do banco por consulta SQL",
+   "Ativar o Multi-AZ no banco",
+   "Criar um alarme sobre a métrica CPUUtilization",
+   "Aumentar o armazenamento alocado do banco"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O Database Insights, que incorporou o Performance Insights, mostra a carga do banco por consulta SQL, eventos de espera e usuários, facilitando identificar o que consome os recursos.",
+  "w": [
+   "",
+   "O Multi-AZ aumenta a disponibilidade, mas não mostra quais consultas pesam.",
+   "O alarme avisa que a CPU está alta, mas não mostra a causa.",
+   "Mais armazenamento não ajuda a identificar as consultas."
+  ]
+ },
+ {
+  "id": "o36",
+  "lv": "cop",
+  "t": 19,
+  "k": "s",
+  "s": "Uma empresa já foi impedida de escalar porque atingiu o limite de vCPUs sob demanda da conta. A equipe de operações quer ser avisada antes que isso aconteça de novo.\n\nQual solução atende a esse requisito?",
+  "o": [
+   "Usar o Service Quotas para criar um alarme do Amazon CloudWatch quando o uso da cota chegar a 80% do limite",
+   "Verificar o número de instâncias manualmente toda semana",
+   "Ativar o AWS CloudTrail",
+   "Criar um orçamento no AWS Budgets"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O Service Quotas mostra o uso das cotas e permite criar alarmes do CloudWatch para avisar quando o uso se aproxima do limite. Pelo mesmo console é possível pedir aumentos.",
+  "w": [
+   "",
+   "É manual e pode deixar passar picos de uso.",
+   "O CloudTrail registra chamadas de API; não avisa sobre a proximidade dos limites.",
+   "O Budgets acompanha gastos, não cotas de serviço."
+  ]
+ },
+ {
+  "id": "o37",
+  "lv": "cop",
+  "t": 19,
+  "k": "s",
+  "s": "A equipe de operações precisa executar o mesmo script de limpeza de disco em 300 instâncias do Amazon EC2 marcadas com a tag Ambiente=Producao, sem acessar cada uma por SSH, e ver o resultado de cada execução.\n\nQual solução atende a esse requisito?",
+  "o": [
+   "Usar o Run Command do AWS Systems Manager com o destino definido pela tag",
+   "Criar uma função do AWS Lambda que acesse cada instância por SSH",
+   "Atualizar o user data das instâncias e reiniciá-las",
+   "Criar uma nova AMI com o script e substituir as instâncias"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O Run Command executa comandos e scripts em grupos de instâncias selecionadas por tags, sem SSH, com controle de concorrência e registro do resultado de cada instância.",
+  "w": [
+   "",
+   "Exige gerenciar chaves e acesso SSH, o que o Run Command evita.",
+   "O user data roda só na primeira inicialização, por padrão, e reiniciar 300 instâncias é desnecessário.",
+   "Substituir as instâncias é desproporcional para uma limpeza de disco."
+  ]
+ },
+ {
+  "id": "o38",
+  "lv": "cop",
+  "t": 19,
+  "k": "s",
+  "s": "A equipe de operações quer receber um e-mail sempre que qualquer instância do Amazon EC2 de produção for parada ou encerrada.\n\nQual solução atende a esse requisito com o MENOR esforço?",
+  "o": [
+   "Criar uma regra do Amazon EventBridge para o evento EC2 Instance State-change Notification com os estados stopped e terminated, e um tópico do Amazon SNS como destino",
+   "Criar uma função do AWS Lambda que verifique o estado das instâncias a cada minuto",
+   "Criar um alarme sobre a métrica CPUUtilization",
+   "Consultar o AWS CloudTrail diariamente"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O EC2 publica eventos de mudança de estado no EventBridge. Uma regra filtra os estados desejados e envia a notificação a um tópico do SNS com assinatura de e-mail.",
+  "w": [
+   "",
+   "Funciona, mas exige código, agendamento e chamadas constantes à API.",
+   "A ausência de CPU não indica de forma confiável que a instância foi parada.",
+   "É manual e não avisa na hora."
+  ]
+ },
+ {
+  "id": "o39",
+  "lv": "cop",
+  "t": 20,
+  "k": "s",
+  "s": "Uma API roda em um grupo do Auto Scaling atrás de um Application Load Balancer. Cada instância atende bem até 1.000 requisições por minuto, e a carga varia ao longo do dia.\n\nQual política de escalabilidade mantém a carga por instância perto desse valor com o MENOR esforço?",
+  "o": [
+   "Uma política de target tracking com a métrica ALBRequestCountPerTarget e alvo de 1.000",
+   "Uma política simples baseada na métrica NetworkIn",
+   "Ações agendadas a cada hora",
+   "Ajustar a capacidade desejada manualmente"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O target tracking ajusta o número de instâncias automaticamente para manter a métrica no valor alvo. A métrica ALBRequestCountPerTarget mede as requisições por instância.",
+  "w": [
+   "",
+   "Exige definir limites e passos manualmente, e o tráfego de rede não reflete diretamente as requisições por instância.",
+   "A carga varia ao longo do dia, e ações fixas não acompanham as mudanças reais.",
+   "É manual e lento para reagir."
+  ]
+ },
+ {
+  "id": "o40",
+  "lv": "cop",
+  "t": 20,
+  "k": "s",
+  "s": "Um sistema interno recebe um pico de acessos todos os dias úteis às 8h, quando os funcionários começam a trabalhar. As instâncias levam 10 minutos para ficar prontas, e as políticas dinâmicas reagem tarde demais.\n\nQual solução atende a esse cenário?",
+  "o": [
+   "Criar uma ação agendada no grupo do Auto Scaling que aumente a capacidade às 7h40 nos dias úteis",
+   "Aumentar o período de avaliação da política de target tracking",
+   "Reduzir o número máximo de instâncias",
+   "Trocar a política dinâmica por uma política simples"
+  ],
+  "c": [
+   0
+  ],
+  "e": "Quando o pico é previsível, uma ação agendada aumenta a capacidade antes dele, compensando o tempo de inicialização das instâncias.",
+  "w": [
+   "",
+   "Deixaria a reação ainda mais lenta.",
+   "Limitaria a capacidade justamente no pico.",
+   "Continua reagindo só depois que a carga sobe."
+  ]
+ },
+ {
+  "id": "o41",
+  "lv": "cop",
+  "t": 20,
+  "k": "s",
+  "s": "Uma empresa usa o Amazon RDS for MySQL em us-east-1 e precisa de um plano de recuperação de desastres em us-west-2 com RPO de minutos e um processo simples para assumir a operação.\n\nQual solução atende a esses requisitos?",
+  "o": [
+   "Criar uma réplica de leitura entre Regiões em us-west-2 e promovê-la a banco independente em caso de desastre",
+   "Ativar o Multi-AZ no banco em us-east-1",
+   "Fazer snapshots manuais uma vez por semana",
+   "Aumentar a retenção dos backups automáticos para 35 dias"
+  ],
+  "c": [
+   0
+  ],
+  "e": "A réplica entre Regiões recebe as alterações de forma assíncrona, normalmente com atraso de segundos a minutos, e pode ser promovida a banco principal na outra Região.",
+  "w": [
+   "",
+   "O Multi-AZ protege contra a falha de uma zona, mas não de uma Região inteira.",
+   "Geraria um RPO de até uma semana.",
+   "Os backups ficam na mesma Região e não oferecem RPO de minutos em outra."
+  ]
+ },
+ {
+  "id": "o42",
+  "lv": "cop",
+  "t": 20,
+  "k": "m",
+  "s": "Uma empresa quer que todos os objetos novos de um bucket do Amazon S3 em sa-east-1 sejam copiados automaticamente para um bucket em us-east-1, para recuperação de desastres.\n\nQuais configurações são necessárias? (Escolha DUAS.)",
+  "o": [
+   "Ativar o versionamento nos buckets de origem e de destino",
+   "Criar uma regra de replicação entre Regiões (CRR) no bucket de origem, com uma role do IAM que permita a replicação",
+   "Ativar o S3 Transfer Acceleration no bucket de origem",
+   "Criar uma regra de ciclo de vida que mova os objetos para o bucket de destino",
+   "Ativar os logs de acesso ao servidor no bucket de destino"
+  ],
+  "c": [
+   0,
+   1
+  ],
+  "e": "A replicação do S3 exige versionamento nos dois buckets e uma regra de replicação com uma role que dê permissão ao S3 para copiar os objetos.",
+  "w": [
+   "",
+   "",
+   "Acelera uploads de longa distância; não replica objetos.",
+   "Regras de ciclo de vida mudam a classe ou excluem objetos; não copiam para outro bucket.",
+   "Os logs registram acessos; não fazem parte da replicação."
+  ]
+ },
+ {
+  "id": "o43",
+  "lv": "cop",
+  "t": 20,
+  "k": "s",
+  "s": "Um script com erro apagou e alterou milhares de itens de uma tabela do Amazon DynamoDB há 2 horas. A empresa precisa recuperar os dados como estavam um minuto antes do problema.\n\nQual recurso permite essa recuperação, se estiver ativado?",
+  "o": [
+   "A recuperação para um ponto no tempo (PITR) do DynamoDB, restaurando para uma nova tabela",
+   "O DynamoDB Streams",
+   "O TTL da tabela",
+   "Um índice secundário global"
+  ],
+  "c": [
+   0
+  ],
+  "e": "Com o PITR ativado, é possível restaurar a tabela para qualquer segundo dentro do período de retenção, de até 35 dias. A restauração cria uma nova tabela.",
+  "w": [
+   "",
+   "O Streams guarda alterações por apenas 24 horas e não restaura a tabela.",
+   "O TTL exclui itens expirados; não recupera dados.",
+   "Índices refletem os dados da tabela; também foram afetados."
+  ]
+ },
+ {
+  "id": "o44",
+  "lv": "cop",
+  "t": 20,
+  "k": "s",
+  "s": "As instâncias de um grupo do Auto Scaling levam 15 minutos para inicializar por causa da instalação de dependências e do aquecimento de cache. Durante picos repentinos, os usuários sofrem com lentidão até as novas instâncias ficarem prontas.\n\nQual recurso reduz o tempo para adicionar capacidade?",
+  "o": [
+   "Um warm pool no grupo do Auto Scaling, com instâncias pré-inicializadas e paradas",
+   "Aumentar o health check grace period",
+   "Usar instâncias Spot",
+   "Reduzir o cooldown padrão do grupo"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O warm pool mantém instâncias já inicializadas, geralmente paradas, que entram em serviço bem mais rápido que instâncias novas.",
+  "w": [
+   "",
+   "Só define quanto tempo esperar antes de checar a saúde; não acelera a inicialização.",
+   "Reduz o custo, mas não o tempo de inicialização.",
+   "Pode permitir novas ações de escala mais cedo, mas cada instância continua levando 15 minutos para ficar pronta."
+  ]
+ },
+ {
+  "id": "o45",
+  "lv": "cop",
+  "t": 20,
+  "k": "s",
+  "s": "Depois de um ataque de ransomware em outra empresa do grupo, a diretoria exige que nenhum backup possa ser apagado ou ter a retenção reduzida antes do prazo, nem mesmo por administradores ou pelo usuário root.\n\nQual solução atende a esse requisito?",
+  "o": [
+   "Ativar o AWS Backup Vault Lock no modo de conformidade (compliance) no cofre de backups",
+   "Criar uma política do IAM que negue a exclusão de backups",
+   "Ativar o versionamento nos buckets do S3",
+   "Copiar os backups para outra Região"
+  ],
+  "c": [
+   0
+  ],
+  "e": "No modo de conformidade, o Vault Lock torna o cofre imutável depois do período de carência: ninguém, nem o root, consegue apagar os pontos de recuperação ou reduzir a retenção.",
+  "w": [
+   "",
+   "Um administrador pode alterar ou remover a política, e ela não se aplica ao usuário root.",
+   "Só protege objetos do S3 e ainda permite apagar versões com as permissões certas.",
+   "Melhora a resiliência, mas as cópias ainda poderiam ser apagadas."
+  ]
+ },
+ {
+  "id": "o46",
+  "lv": "cop",
+  "t": 21,
+  "k": "s",
+  "s": "Uma empresa precisa criar a mesma configuração de segurança, com regras do AWS Config e alarmes, em todas as 80 contas do AWS Organizations e em duas Regiões. Contas novas devem receber a configuração automaticamente.\n\nQual solução atende a esses requisitos?",
+  "o": [
+   "Usar o AWS CloudFormation StackSets com permissões gerenciadas pelo serviço e implantação automática nas unidades organizacionais",
+   "Executar o template do CloudFormation manualmente em cada conta",
+   "Usar o AWS CDK localmente para cada conta",
+   "Usar o AWS Elastic Beanstalk"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O StackSets implanta stacks em várias contas e Regiões. Integrado ao Organizations, ele implanta automaticamente nas contas novas das unidades organizacionais escolhidas.",
+  "w": [
+   "",
+   "Daria muito trabalho manual e não cobriria as contas novas automaticamente.",
+   "Continua sendo uma implantação por conta, sem automação para contas novas.",
+   "O Beanstalk implanta aplicações; não distribui configurações entre contas."
+  ]
+ },
+ {
+  "id": "o47",
+  "lv": "cop",
+  "t": 21,
+  "k": "s",
+  "s": "Uma stack do AWS CloudFormation cria uma instância do Amazon EC2 que instala a aplicação pelo user data. A stack fica como CREATE_COMPLETE antes de a aplicação estar pronta, e outras etapas falham ao tentar usá-la.\n\nQual solução atende a esse requisito?",
+  "o": [
+   "Adicionar uma CreationPolicy à instância e enviar o cfn-signal ao final do user data",
+   "Aumentar o timeout da stack",
+   "Usar DependsOn em todos os recursos",
+   "Criar uma saída (output) com o ID da instância"
+  ],
+  "c": [
+   0
+  ],
+  "e": "Com uma CreationPolicy, o CloudFormation espera um sinal de sucesso, enviado pelo cfn-signal ao final da configuração, antes de marcar o recurso como criado.",
+  "w": [
+   "",
+   "O timeout não faz a stack esperar a aplicação ficar pronta.",
+   "O DependsOn define a ordem de criação, mas considera o recurso pronto assim que a instância é criada.",
+   "Uma saída não muda o momento em que o recurso é considerado pronto."
+  ]
+ },
+ {
+  "id": "o48",
+  "lv": "cop",
+  "t": 21,
+  "k": "s",
+  "s": "Vários templates do AWS CloudFormation precisam usar o ID da AMI padrão da empresa, que muda todo mês. A equipe quer atualizar o valor em um único lugar.\n\nQual abordagem atende a esse requisito?",
+  "o": [
+   "Guardar o ID no AWS Systems Manager Parameter Store e usá-lo nos templates por meio de uma referência dinâmica ou de um parâmetro do tipo SSM",
+   "Escrever o ID diretamente em cada template e atualizar todos todo mês",
+   "Guardar o ID em uma variável de ambiente das instâncias",
+   "Usar a detecção de drift para atualizar o ID"
+  ],
+  "c": [
+   0
+  ],
+  "e": "Os templates podem ler valores do Parameter Store, por exemplo com parâmetros do tipo AWS::SSM::Parameter::Value ou referências dinâmicas. Atualizar o parâmetro basta para as próximas atualizações das stacks.",
+  "w": [
+   "",
+   "Exige editar todos os templates a cada mudança.",
+   "O CloudFormation precisa do ID na criação; variáveis das instâncias não ajudam.",
+   "A detecção de drift só compara configurações; não atualiza valores."
+  ]
+ },
+ {
+  "id": "o49",
+  "lv": "cop",
+  "t": 21,
+  "k": "s",
+  "s": "A segurança exige que o CloudWatch agent esteja sempre instalado e configurado em todas as instâncias de produção. Se alguém removê-lo, ele deve ser reinstalado automaticamente.\n\nQual solução atende a esse requisito?",
+  "o": [
+   "Criar uma associação do AWS Systems Manager State Manager que aplique a configuração do agente periodicamente",
+   "Instalar o agente pelo user data na criação das instâncias",
+   "Executar um Run Command manualmente toda semana",
+   "Criar um alarme quando o agente parar de enviar métricas"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O State Manager aplica e reaplica uma configuração em intervalos definidos, mantendo as instâncias no estado desejado.",
+  "w": [
+   "",
+   "Instala só na criação; não corrige remoções posteriores.",
+   "É manual e deixa as instâncias fora do padrão até a próxima execução.",
+   "Avisa, mas não corrige automaticamente."
+  ]
+ },
+ {
+  "id": "o50",
+  "lv": "cop",
+  "t": 21,
+  "k": "s",
+  "s": "Um grupo do Auto Scaling usa um launch template. A equipe criou uma nova versão do template com uma AMI atualizada e quer substituir as instâncias existentes aos poucos, mantendo pelo menos 90% da capacidade saudável.\n\nQual recurso atende a esse requisito?",
+  "o": [
+   "A atualização de instâncias (instance refresh) do Auto Scaling com porcentagem mínima saudável de 90%",
+   "Encerrar todas as instâncias manualmente",
+   "Aumentar a capacidade desejada para o dobro",
+   "Criar um novo grupo do Auto Scaling e apagar o antigo de uma vez"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O instance refresh substitui as instâncias em etapas, respeitando a porcentagem mínima saudável, e pode fazer rollback se houver falhas.",
+  "w": [
+   "",
+   "Derrubaria a capacidade e causaria indisponibilidade.",
+   "As instâncias novas usariam a nova versão, mas as antigas continuariam rodando.",
+   "Arriscado e sem controle de capacidade saudável durante a troca."
+  ]
+ },
+ {
+  "id": "o51",
+  "lv": "cop",
+  "t": 21,
+  "k": "s",
+  "s": "Uma empresa precisa adicionar uma tag de classificação a 50 milhões de objetos existentes em um bucket do Amazon S3, com relatório de conclusão, sem escrever um programa próprio para percorrer os objetos.\n\nQual solução atende a esse requisito?",
+  "o": [
+   "Usar o S3 Batch Operations com um manifesto do S3 Inventory e a operação de substituir tags",
+   "Usar a AWS CLI em um laço na máquina de um administrador",
+   "Criar uma regra de ciclo de vida",
+   "Ativar o versionamento do bucket"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O S3 Batch Operations executa uma operação, como alterar tags ou copiar objetos, em bilhões de objetos listados em um manifesto, com novas tentativas e relatório de conclusão.",
+  "w": [
+   "",
+   "Levaria muito tempo e exige tratar falhas manualmente.",
+   "Regras de ciclo de vida mudam a classe ou excluem objetos; não adicionam tags.",
+   "O versionamento não adiciona tags."
+  ]
+ },
+ {
+  "id": "o52",
+  "lv": "cop",
+  "t": 21,
+  "k": "s",
+  "s": "Os ambientes de desenvolvimento de uma empresa ficam ligados 24 horas, mas só são usados das 8h às 20h nos dias úteis. A empresa quer desligar e ligar as instâncias do Amazon EC2 automaticamente nesses horários.\n\nQual solução atende a esse requisito com o MENOR esforço?",
+  "o": [
+   "Criar agendamentos no Amazon EventBridge Scheduler que chamem StopInstances e StartInstances para as instâncias de desenvolvimento",
+   "Comprar Reserved Instances para os ambientes",
+   "Pedir aos desenvolvedores que desliguem as instâncias ao final do dia",
+   "Trocar as instâncias por instâncias maiores"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O EventBridge Scheduler chama diretamente as APIs do EC2 em horários definidos, sem servidores ou código, desligando e ligando as instâncias automaticamente.",
+  "w": [
+   "",
+   "Reduz o preço por hora, mas continua pagando por horas ociosas.",
+   "Depende de ação manual e costuma falhar.",
+   "Aumenta o custo."
+  ]
+ },
+ {
+  "id": "o53",
+  "lv": "cop",
+  "t": 22,
+  "k": "s",
+  "s": "A segurança quer que qualquer bucket do Amazon S3 que ficar com acesso público de leitura seja corrigido automaticamente, sem esperar a ação de alguém.\n\nQual solução atende a esse requisito?",
+  "o": [
+   "Usar uma regra gerenciada do AWS Config que detecte buckets com leitura pública e uma remediação automática com um runbook do Systems Manager Automation",
+   "Revisar os buckets manualmente toda semana",
+   "Ativar o Amazon Macie",
+   "Criar um alarme do CloudWatch sobre o número de objetos"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O AWS Config avalia a configuração dos buckets, e a remediação automática executa um runbook do Systems Manager que corrige o recurso fora do padrão.",
+  "w": [
+   "",
+   "É manual e deixa os buckets expostos até a próxima revisão.",
+   "O Macie identifica dados sensíveis e pode apontar buckets públicos, mas não corrige a configuração automaticamente.",
+   "O número de objetos não indica se o bucket está público."
+  ]
+ },
+ {
+  "id": "o54",
+  "lv": "cop",
+  "t": 22,
+  "k": "s",
+  "s": "O Amazon GuardDuty gera achados quando detecta uma instância do Amazon EC2 se comunicando com servidores de mineração de criptomoedas. A segurança quer isolar a instância automaticamente assim que o achado aparecer.\n\nQual solução atende a esse requisito?",
+  "o": [
+   "Criar uma regra do Amazon EventBridge para os achados do GuardDuty que acione uma função do AWS Lambda para trocar o security group da instância por um de isolamento",
+   "Desativar o GuardDuty para evitar falsos positivos",
+   "Exportar os achados para o S3 e analisá-los no fim do mês",
+   "Criar uma regra no AWS WAF"
+  ],
+  "c": [
+   0
+  ],
+  "e": "Os achados do GuardDuty são publicados no EventBridge, que pode acionar uma função ou um runbook para aplicar um security group sem regras e isolar a instância.",
+  "w": [
+   "",
+   "Deixaria a ameaça sem detecção.",
+   "Não isola a instância na hora.",
+   "O WAF protege aplicações web; não isola instâncias."
+  ]
+ },
+ {
+  "id": "o55",
+  "lv": "cop",
+  "t": 22,
+  "k": "s",
+  "s": "Uma empresa tem 40 contas e quer uma visão central da postura de segurança, com verificações automáticas contra o padrão AWS Foundational Security Best Practices e os achados do GuardDuty e do Inspector juntos.\n\nQual serviço atende a esse requisito?",
+  "o": [
+   "AWS Security Hub com uma conta de administrador delegado no AWS Organizations",
+   "AWS Trusted Advisor em cada conta",
+   "AWS Config sem agregador",
+   "Amazon CloudWatch Logs Insights"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O Security Hub agrega achados de vários serviços e contas, executa verificações contra padrões como o AWS Foundational Security Best Practices e centraliza a visão em um administrador delegado.",
+  "w": [
+   "",
+   "Daria recomendações isoladas por conta, sem centralizar os achados de segurança.",
+   "Sem agregador, cada conta fica separada, e o Config sozinho não junta os achados do GuardDuty e do Inspector.",
+   "Consulta logs; não avalia a postura de segurança."
+  ]
+ },
+ {
+  "id": "o56",
+  "lv": "cop",
+  "t": 22,
+  "k": "s",
+  "s": "A política de segurança exige que as chaves gerenciadas pelo cliente no AWS KMS tenham o material criptográfico trocado regularmente, sem precisar recriptografar os dados nem mudar as aplicações.\n\nQual solução atende a esse requisito?",
+  "o": [
+   "Ativar a rotação automática nas chaves gerenciadas pelo cliente",
+   "Criar uma nova chave todo ano e recriptografar todos os dados",
+   "Desativar as chaves antigas manualmente",
+   "Usar chaves gerenciadas pela AWS em todos os casos"
+  ],
+  "c": [
+   0
+  ],
+  "e": "Com a rotação automática, o KMS gera novo material criptográfico periodicamente e mantém o anterior para descriptografar os dados antigos, sem mudança no ID da chave nem nas aplicações.",
+  "w": [
+   "",
+   "Funciona, mas exige recriptografar os dados e atualizar as aplicações, o que a política quer evitar.",
+   "Impediria a descriptografia dos dados protegidos por elas.",
+   "As chaves gerenciadas pela AWS têm rotação própria, mas a empresa perde o controle sobre as políticas e o uso."
+  ]
+ },
+ {
+  "id": "o57",
+  "lv": "cop",
+  "t": 22,
+  "k": "s",
+  "s": "Depois de um vazamento em outra empresa, a diretoria exige que nenhum bucket do Amazon S3 da conta, atual ou futuro, possa ser tornado público, independentemente das políticas de cada bucket.\n\nQual solução atende a esse requisito?",
+  "o": [
+   "Ativar o bloqueio de acesso público (Block Public Access) do S3 no nível da conta",
+   "Ativar a criptografia padrão em todos os buckets",
+   "Revisar as políticas de bucket mensalmente",
+   "Ativar o versionamento em todos os buckets"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O Block Public Access no nível da conta se sobrepõe às políticas e ACLs de todos os buckets, atuais e futuros, impedindo o acesso público.",
+  "w": [
+   "",
+   "Criptografia não impede que um bucket seja público.",
+   "É manual e não impede que um bucket fique público entre as revisões.",
+   "O versionamento não controla o acesso."
+  ]
+ },
+ {
+  "id": "o58",
+  "lv": "cop",
+  "t": 22,
+  "k": "m",
+  "s": "Uma empresa com 50 contas no AWS Organizations precisa registrar a atividade de API de todas as contas, inclusive as novas, e comprovar em auditorias que os arquivos de log não foram alterados.\n\nQuais ações atendem a esses requisitos? (Escolha DUAS.)",
+  "o": [
+   "Criar uma trilha de organização (organization trail) do AWS CloudTrail na conta de gerenciamento",
+   "Ativar a validação de integridade dos arquivos de log na trilha",
+   "Criar uma trilha separada manualmente em cada conta",
+   "Ativar o VPC Flow Logs em todas as VPCs",
+   "Guardar os logs só no histórico de eventos de 90 dias"
+  ],
+  "c": [
+   0,
+   1
+  ],
+  "e": "A trilha de organização registra todas as contas, inclusive as novas, em um só lugar. A validação de integridade gera arquivos de resumo assinados que comprovam se os logs foram alterados ou excluídos.",
+  "w": [
+   "",
+   "",
+   "Dá muito trabalho e não cobre as contas novas automaticamente.",
+   "Registra tráfego de rede, não chamadas de API.",
+   "O histórico de eventos guarda só 90 dias e não serve para comprovar a integridade."
+  ]
+ },
+ {
+  "id": "o59",
+  "lv": "cop",
+  "t": 22,
+  "k": "s",
+  "s": "Um site atrás de um Application Load Balancer está recebendo milhares de requisições por minuto de poucos endereços IP, tentando adivinhar senhas na página de login.\n\nQual solução bloqueia esse comportamento automaticamente?",
+  "o": [
+   "Associar ao ALB uma web ACL do AWS WAF com uma regra baseada em taxa (rate-based) para o caminho de login",
+   "Aumentar o número de instâncias do grupo do Auto Scaling",
+   "Bloquear os IPs manualmente nos security groups",
+   "Ativar os logs de acesso do ALB"
+  ],
+  "c": [
+   0
+  ],
+  "e": "Uma regra baseada em taxa do WAF conta as requisições por IP em uma janela de tempo e bloqueia automaticamente quem passar do limite, podendo ser limitada ao caminho de login.",
+  "w": [
+   "",
+   "Absorve a carga, mas não impede o ataque.",
+   "Security groups não têm regras de negação, e o bloqueio manual não acompanha IPs novos.",
+   "Os logs registram as requisições, mas não bloqueiam nada."
+  ]
+ },
+ {
+  "id": "o60",
+  "lv": "cop",
+  "t": 23,
+  "k": "s",
+  "s": "Uma aplicação em uma instância do Amazon EC2 não recebe conexões de outra VPC conectada por peering. A equipe suspeita de security groups ou network ACLs e quer ver se o tráfego está sendo rejeitado.\n\nQual recurso fornece essa informação?",
+  "o": [
+   "VPC Flow Logs, procurando registros com a ação REJECT",
+   "AWS CloudTrail",
+   "Amazon CloudWatch Synthetics",
+   "AWS Trusted Advisor"
+  ],
+  "c": [
+   0
+  ],
+  "e": "Os VPC Flow Logs registram o tráfego IP das interfaces de rede, inclusive se foi aceito ou rejeitado por security groups e network ACLs.",
+  "w": [
+   "",
+   "O CloudTrail registra chamadas de API, não pacotes de rede.",
+   "Os canários testam endpoints, mas não mostram por que o tráfego foi rejeitado.",
+   "O Trusted Advisor dá recomendações gerais, sem detalhar o tráfego."
+  ]
+ },
+ {
+  "id": "o61",
+  "lv": "cop",
+  "t": 23,
+  "k": "s",
+  "s": "Servidores on-premises precisam resolver nomes de uma zona hospedada privada do Amazon Route 53 associada a uma VPC, e as instâncias na VPC precisam resolver nomes do domínio corporativo on-premises. Há uma VPN entre os ambientes.\n\nQual solução atende a esses requisitos?",
+  "o": [
+   "Criar endpoints de entrada e de saída do Amazon Route 53 Resolver e regras de encaminhamento para o domínio on-premises",
+   "Tornar a zona hospedada pública",
+   "Instalar um servidor DNS em cada servidor on-premises",
+   "Criar um VPC peering com o data center"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O endpoint de entrada recebe consultas do on-premises para os nomes da VPC, e o endpoint de saída, com regras de encaminhamento, envia ao DNS corporativo as consultas do domínio on-premises.",
+  "w": [
+   "",
+   "Exporia nomes internos na internet e não resolveria os nomes on-premises a partir da VPC.",
+   "Não integra a resolução entre os dois ambientes.",
+   "O peering conecta VPCs; não conecta um data center."
+  ]
+ },
+ {
+  "id": "o62",
+  "lv": "cop",
+  "t": 23,
+  "k": "s",
+  "s": "Um site estático está em um bucket do Amazon S3 com o Amazon CloudFront na frente. A segurança exige que os arquivos só possam ser acessados pelo CloudFront, nunca diretamente pela URL do bucket.\n\nQual solução atende a esse requisito?",
+  "o": [
+   "Configurar o controle de acesso à origem (OAC) na distribuição e uma política de bucket que permita leitura só para o CloudFront dessa distribuição",
+   "Tornar o bucket público e esconder a URL",
+   "Ativar o S3 Transfer Acceleration",
+   "Ativar o versionamento do bucket"
+  ],
+  "c": [
+   0
+  ],
+  "e": "Com o OAC, o CloudFront assina as requisições ao S3, e a política de bucket permite leitura apenas para o serviço do CloudFront com a condição do ARN da distribuição. O bucket fica privado.",
+  "w": [
+   "",
+   "A URL pública continuaria acessível a qualquer pessoa que a descobrisse.",
+   "Acelera uploads; não restringe o acesso.",
+   "O versionamento não controla o acesso."
+  ]
+ },
+ {
+  "id": "o63",
+  "lv": "cop",
+  "t": 23,
+  "k": "s",
+  "s": "Uma instância do Amazon EC2 não consegue se conectar a um banco Amazon RDS na mesma VPC. A equipe quer descobrir qual componente de rede está bloqueando o caminho, sem enviar pacotes de teste.\n\nQual ferramenta atende a esse requisito?",
+  "o": [
+   "VPC Reachability Analyzer",
+   "AWS X-Ray",
+   "Amazon Inspector",
+   "AWS Config"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O Reachability Analyzer analisa a configuração de rede entre uma origem e um destino e aponta o componente que bloqueia o caminho, como uma regra de security group ou de network ACL.",
+  "w": [
+   "",
+   "O X-Ray rastreia requisições de aplicações, não a configuração de rede.",
+   "O Inspector encontra vulnerabilidades e exposição, mas não diagnostica um caminho específico entre dois recursos.",
+   "O Config registra configurações, mas não analisa o caminho entre dois recursos."
+  ]
+ },
+ {
+  "id": "o64",
+  "lv": "cop",
+  "t": 23,
+  "k": "s",
+  "s": "Uma empresa oferece um serviço interno em instâncias atrás de um Network Load Balancer. Dezenas de VPCs de outras contas precisam acessá-lo de forma privada. Os blocos CIDR dessas VPCs se sobrepõem, e a empresa não quer expor as próprias redes.\n\nQual solução atende a esses requisitos?",
+  "o": [
+   "Criar um VPC endpoint service (AWS PrivateLink) com o NLB e permitir que as outras contas criem interface endpoints",
+   "Criar VPC peering com cada VPC",
+   "Expor o serviço na internet com um IP público",
+   "Conectar todas as VPCs a um transit gateway com roteamento completo"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O PrivateLink expõe só o serviço por meio de interface endpoints nas VPCs consumidoras, funciona com CIDRs sobrepostos e não dá acesso ao restante da rede.",
+  "w": [
+   "",
+   "O peering não funciona com CIDRs sobrepostos e expõe a rede inteira entre as VPCs.",
+   "O acesso deixaria de ser privado.",
+   "Com CIDRs sobrepostos, o roteamento entre as VPCs fica inviável, e as redes ficariam expostas."
+  ]
+ },
+ {
+  "id": "o65",
+  "lv": "cop",
+  "t": 23,
+  "k": "s",
+  "s": "Depois de publicar uma nova versão do arquivo app.js no bucket de origem, os usuários continuam recebendo a versão antiga pelo Amazon CloudFront por várias horas.\n\nQual ação faz os usuários receberem a nova versão imediatamente?",
+  "o": [
+   "Criar uma invalidação no CloudFront para o caminho do arquivo, ou passar a usar nomes de arquivo com versão",
+   "Reiniciar a distribuição do CloudFront",
+   "Ativar o versionamento do bucket",
+   "Mudar a classe do objeto para S3 Standard-IA"
+  ],
+  "c": [
+   0
+  ],
+  "e": "A invalidação remove o objeto do cache dos locais de borda, e a próxima requisição busca a nova versão na origem. Nomes de arquivo com versão evitam o problema sem precisar invalidar.",
+  "w": [
+   "",
+   "Não existe reinício de distribuição que limpe o cache.",
+   "O versionamento do S3 não afeta o cache do CloudFront.",
+   "A classe de armazenamento não afeta o cache."
+  ]
+ },
+ {
+  "id": "o66",
+  "lv": "cop",
+  "t": 23,
+  "k": "m",
+  "s": "As instâncias em sub-redes privadas de três zonas de disponibilidade acessam a internet por um único NAT gateway na zona A. Quando a zona A teve problemas, as instâncias das outras zonas também perderam o acesso.\n\nQuais ações tornam a saída para a internet resistente à falha de uma zona? (Escolha DUAS.)",
+  "o": [
+   "Criar um NAT gateway em uma sub-rede pública de cada zona de disponibilidade",
+   "Configurar a tabela de rotas das sub-redes privadas de cada zona para usar o NAT gateway da mesma zona",
+   "Aumentar o tamanho do NAT gateway existente",
+   "Colocar as instâncias em sub-redes públicas",
+   "Criar um segundo internet gateway na VPC"
+  ],
+  "c": [
+   0,
+   1
+  ],
+  "e": "Com um NAT gateway por zona e rotas apontando para o NAT da própria zona, a falha de uma zona não afeta a saída das outras, e ainda se evita tráfego entre zonas.",
+  "w": [
+   "",
+   "",
+   "O NAT gateway escala automaticamente, mas continua preso a uma única zona.",
+   "Exporia as instâncias na internet, o contrário do objetivo.",
+   "Uma VPC só pode ter um internet gateway, e o problema está no NAT."
+  ]
  }
 ]

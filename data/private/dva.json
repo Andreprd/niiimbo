@@ -691,5 +691,819 @@
    "Um pacote maior deixa a inicialização ainda mais lenta.",
    "Trata falhas de invocações assíncronas, não latência."
   ]
+ },
+ {
+  "id": "v31",
+  "lv": "dva",
+  "t": 14,
+  "k": "s",
+  "s": "Uma tabela do Amazon DynamoDB de pedidos tem customerId como chave de partição e orderDate como chave de classificação. A aplicação precisa buscar os pedidos de um cliente feitos no último mês. Hoje ela usa Scan com um filtro por customerId e orderDate, e a operação está lenta e cara.\n\nQual mudança resolve o problema?",
+  "o": [
+   "Usar Query com uma KeyConditionExpression com customerId e um intervalo em orderDate",
+   "Continuar usando Scan, mas com um FilterExpression mais específico",
+   "Usar GetItem em um laço para cada data do mês",
+   "Usar Scan paralelo com vários segmentos"
+  ],
+  "c": [
+   0
+  ],
+  "e": "A Query lê só os itens da partição do cliente e pode limitar o intervalo da chave de classificação, consumindo capacidade apenas pelos itens lidos.",
+  "w": [
+   "",
+   "O FilterExpression é aplicado depois da leitura; o Scan continua lendo e cobrando a tabela inteira.",
+   "GetItem exige a chave completa, e a aplicação não sabe as datas exatas de cada pedido.",
+   "Fica mais rápido, mas continua lendo a tabela inteira e consumindo ainda mais capacidade de uma vez."
+  ]
+ },
+ {
+  "id": "v32",
+  "lv": "dva",
+  "t": 14,
+  "k": "s",
+  "s": "Logo depois de gravar o saldo de uma conta no Amazon DynamoDB, uma aplicação lê o mesmo item e às vezes recebe o valor antigo. O requisito é sempre ler o valor mais recente na leitura da tabela.\n\nQual mudança atende a esse requisito?",
+  "o": [
+   "Usar leitura fortemente consistente, definindo ConsistentRead como true no GetItem",
+   "Ler o item por um índice secundário global",
+   "Ativar o DynamoDB Streams",
+   "Usar o DynamoDB Accelerator (DAX) para as leituras"
+  ],
+  "c": [
+   0
+  ],
+  "e": "Por padrão, as leituras do DynamoDB são eventualmente consistentes. Com ConsistentRead igual a true, a leitura na tabela retorna sempre o dado mais recente, consumindo o dobro de capacidade de leitura.",
+  "w": [
+   "",
+   "Índices secundários globais só oferecem leituras eventualmente consistentes.",
+   "O Streams captura as alterações; não muda a consistência das leituras.",
+   "O DAX não armazena em cache leituras fortemente consistentes; elas são repassadas ao DynamoDB."
+  ]
+ },
+ {
+  "id": "v33",
+  "lv": "dva",
+  "t": 14,
+  "k": "s",
+  "s": "Uma rotina precisa gravar 10 mil itens novos em uma tabela do Amazon DynamoDB o mais rápido possível. Hoje ela chama PutItem um item por vez.\n\nQual abordagem reduz o número de chamadas à API?",
+  "o": [
+   "Usar BatchWriteItem com até 25 itens por chamada e reenviar os UnprocessedItems com backoff",
+   "Usar TransactWriteItems com todos os 10 mil itens em uma única chamada",
+   "Usar UpdateItem para cada item",
+   "Usar Scan para inserir os itens"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O BatchWriteItem grava até 25 itens por chamada. Os itens não processados voltam em UnprocessedItems e devem ser reenviados com backoff exponencial.",
+  "w": [
+   "",
+   "Transações têm limite de itens por chamada, bem abaixo de 10 mil, e custam o dobro de capacidade.",
+   "Continua sendo uma chamada por item.",
+   "O Scan só lê dados; não insere itens."
+  ]
+ },
+ {
+  "id": "v34",
+  "lv": "dva",
+  "t": 14,
+  "k": "s",
+  "s": "Em um app de pagamentos, uma transferência precisa debitar o saldo de uma conta e creditar outra, em itens diferentes do Amazon DynamoDB. As duas operações devem acontecer juntas ou nenhuma deve acontecer.\n\nQual operação atende a esse requisito?",
+  "o": [
+   "TransactWriteItems com as duas atualizações e condições de saldo",
+   "BatchWriteItem com as duas atualizações",
+   "Dois UpdateItem em sequência",
+   "PutItem com a opção ReturnValues"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O TransactWriteItems executa várias gravações de forma atômica: ou todas são aplicadas, ou nenhuma, e cada uma pode ter uma condição, como saldo suficiente.",
+  "w": [
+   "",
+   "O BatchWriteItem não é atômico: uma gravação pode funcionar e a outra falhar. Ele também não suporta atualizações, só inclusões e exclusões.",
+   "Se a segunda chamada falhar, o débito fica feito sem o crédito correspondente.",
+   "O ReturnValues só devolve os atributos do item; não garante atomicidade entre itens."
+  ]
+ },
+ {
+  "id": "v35",
+  "lv": "dva",
+  "t": 14,
+  "k": "s",
+  "s": "Sempre que um item da tabela de pedidos do Amazon DynamoDB muda de status, uma função do AWS Lambda deve enviar uma notificação ao cliente com os valores antigo e novo do status.\n\nQual solução atende a esse requisito?",
+  "o": [
+   "Ativar o DynamoDB Streams com o tipo de visão NEW_AND_OLD_IMAGES e usar o stream como origem de eventos da função",
+   "Agendar a função para fazer Scan na tabela a cada minuto",
+   "Usar o AWS CloudTrail para detectar as mudanças nos itens",
+   "Ativar o TTL da tabela"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O DynamoDB Streams registra as alterações nos itens, e a visão NEW_AND_OLD_IMAGES traz os valores antes e depois. O Lambda lê o stream e é acionado a cada alteração.",
+  "w": [
+   "",
+   "Gera atraso e custo alto, e a função não saberia o valor anterior do status.",
+   "O CloudTrail não registra o conteúdo das alterações nos itens como fonte de eventos para a aplicação.",
+   "O TTL exclui itens expirados; não detecta mudanças de status."
+  ]
+ },
+ {
+  "id": "v36",
+  "lv": "dva",
+  "t": 14,
+  "k": "s",
+  "s": "Um app envia arquivos de 3 GB para o Amazon S3. Os uploads falham com frequência em redes instáveis, e todo o arquivo precisa ser reenviado.\n\nQual abordagem resolve o problema?",
+  "o": [
+   "Usar o upload multipart, enviando o arquivo em partes que podem ser reenviadas individualmente e em paralelo",
+   "Usar uma única requisição PutObject com timeout maior",
+   "Compactar o arquivo e enviá-lo com PutObject",
+   "Ativar o versionamento no bucket"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O upload multipart divide o arquivo em partes enviadas de forma independente. Se uma parte falha, só ela é reenviada, e as partes podem ir em paralelo. A AWS recomenda o multipart para objetos acima de 100 MB.",
+  "w": [
+   "",
+   "Continua reenviando o arquivo inteiro a cada falha.",
+   "Reduz um pouco o tamanho, mas qualquer falha ainda exige reenviar tudo.",
+   "O versionamento guarda versões dos objetos; não ajuda nos uploads interrompidos."
+  ]
+ },
+ {
+  "id": "v37",
+  "lv": "dva",
+  "t": 14,
+  "k": "s",
+  "s": "Uma aplicação publica todos os eventos de pedido em um tópico do Amazon SNS. A fila do SQS da equipe de fraude deve receber só os pedidos com valor acima de R$ 5.000, enquanto as outras filas recebem tudo.\n\nQual é a solução com o MENOR esforço de desenvolvimento?",
+  "o": [
+   "Configurar uma política de filtro na assinatura da fila de fraude usando um atributo de mensagem com o valor do pedido",
+   "Criar um tópico separado só para a fila de fraude e publicar duas vezes",
+   "Fazer a equipe de fraude descartar as mensagens de valor baixo no consumidor",
+   "Usar uma fila FIFO para a equipe de fraude"
+  ],
+  "c": [
+   0
+  ],
+  "e": "As políticas de filtro do SNS são definidas por assinatura e fazem com que cada assinante receba só as mensagens que atendem aos critérios, sem mudar o publicador.",
+  "w": [
+   "",
+   "Exige mudar o publicador e manter dois tópicos.",
+   "A fila recebe e cobra por mensagens desnecessárias, e o consumidor precisa de lógica extra.",
+   "FIFO garante ordem, mas não filtra mensagens."
+  ]
+ },
+ {
+  "id": "v38",
+  "lv": "dva",
+  "t": 14,
+  "k": "s",
+  "s": "Um sistema de corretora processa ordens de compra e venda. As ordens de um mesmo cliente precisam ser processadas na ordem em que chegaram, mas ordens de clientes diferentes podem ser processadas em paralelo. Mensagens duplicadas não podem ser processadas.\n\nQual configuração atende a esses requisitos?",
+  "o": [
+   "Fila FIFO do Amazon SQS com o ID do cliente como MessageGroupId e desduplicação ativada",
+   "Fila padrão do SQS com long polling",
+   "Fila FIFO do SQS com o mesmo MessageGroupId para todas as mensagens",
+   "Tópico padrão do Amazon SNS com várias assinaturas"
+  ],
+  "c": [
+   0
+  ],
+  "e": "Em uma fila FIFO, a ordem é garantida dentro de cada MessageGroupId, e grupos diferentes podem ser processados em paralelo. A desduplicação evita processar a mesma mensagem duas vezes.",
+  "w": [
+   "",
+   "A fila padrão não garante ordem e pode entregar duplicatas.",
+   "Garante a ordem, mas impede o paralelismo entre clientes, porque todas as mensagens ficam em um único grupo.",
+   "Um tópico padrão não garante ordem nem desduplicação."
+  ]
+ },
+ {
+  "id": "v39",
+  "lv": "dva",
+  "t": 14,
+  "k": "s",
+  "s": "Dez funções do AWS Lambda usam as mesmas bibliotecas de validação e o mesmo SDK de um parceiro. Hoje cada função empacota uma cópia, e atualizar as bibliotecas exige alterar os dez pacotes.\n\nQual é a forma recomendada de compartilhar essas bibliotecas?",
+  "o": [
+   "Publicar as bibliotecas em uma camada do Lambda (Lambda layer) e associá-la às funções",
+   "Guardar as bibliotecas no Amazon S3 e baixá-las a cada invocação",
+   "Copiar as bibliotecas para variáveis de ambiente",
+   "Juntar as dez funções em uma só"
+  ],
+  "c": [
+   0
+  ],
+  "e": "As camadas do Lambda empacotam bibliotecas e dependências separadamente, podendo ser usadas por várias funções e versionadas de forma independente.",
+  "w": [
+   "",
+   "Baixar a cada invocação aumenta a latência e o custo.",
+   "Variáveis de ambiente guardam configurações pequenas, não bibliotecas.",
+   "Juntar as funções mistura responsabilidades e dificulta a manutenção e as permissões."
+  ]
+ },
+ {
+  "id": "v40",
+  "lv": "dva",
+  "t": 14,
+  "k": "s",
+  "s": "Uma API REST do Amazon API Gateway usa integração de proxy com o AWS Lambda. A função executa sem erros, mas os clientes recebem o erro 502 Bad Gateway.\n\nQual é a causa MAIS provável?",
+  "o": [
+   "A função não está retornando a resposta no formato esperado, com statusCode, headers e body como string",
+   "O API Gateway está sem cache ativado",
+   "A função está com memória demais",
+   "O estágio da API não tem variáveis de estágio"
+  ],
+  "c": [
+   0
+  ],
+  "e": "Na integração de proxy, o Lambda precisa devolver um objeto com statusCode, headers e body, sendo o body uma string. Fora desse formato, o API Gateway responde com 502.",
+  "w": [
+   "",
+   "O cache é opcional e não causa erro 502.",
+   "Excesso de memória não causa erro de formato da resposta.",
+   "Variáveis de estágio são opcionais."
+  ]
+ },
+ {
+  "id": "v41",
+  "lv": "dva",
+  "t": 14,
+  "k": "s",
+  "s": "Vários microsserviços publicam eventos em um barramento do Amazon EventBridge. Um novo serviço de auditoria deve receber só os eventos do tipo \"PedidoCancelado\" vindos do serviço de vendas.\n\nQual solução atende a esse requisito?",
+  "o": [
+   "Criar uma regra no barramento com um padrão de evento que filtre source e detail-type e tenha o serviço de auditoria como destino",
+   "Fazer o serviço de auditoria receber todos os eventos e descartar os outros",
+   "Criar uma fila do SQS e pedir a cada serviço que publique nela",
+   "Ativar o AWS CloudTrail no barramento"
+  ],
+  "c": [
+   0
+  ],
+  "e": "As regras do EventBridge usam padrões de evento para selecionar eventos por campos como source e detail-type e encaminhar só os escolhidos a cada destino.",
+  "w": [
+   "",
+   "Gera tráfego e processamento desnecessários e coloca a filtragem no código.",
+   "Exige mudar todos os publicadores e não filtra os eventos.",
+   "O CloudTrail registra chamadas de API; não roteia eventos da aplicação."
+  ]
+ },
+ {
+  "id": "v42",
+  "lv": "dva",
+  "t": 14,
+  "k": "s",
+  "s": "Uma API lista os produtos de uma tabela do Amazon DynamoDB com Query, mas retorna só parte dos itens quando a categoria tem muitos produtos.\n\nComo a aplicação deve obter os itens restantes?",
+  "o": [
+   "Repetir a Query passando o LastEvaluatedKey da resposta anterior como ExclusiveStartKey até ele não vir mais",
+   "Aumentar a capacidade de leitura da tabela",
+   "Trocar a Query por um Scan",
+   "Usar ConsistentRead igual a true"
+  ],
+  "c": [
+   0
+  ],
+  "e": "Cada Query retorna até 1 MB de dados. Quando há mais itens, a resposta traz o LastEvaluatedKey, que deve ser usado como ExclusiveStartKey na próxima chamada para continuar a leitura.",
+  "w": [
+   "",
+   "O limite de 1 MB por resposta não depende da capacidade da tabela.",
+   "O Scan tem o mesmo limite por resposta e ainda lê a tabela inteira.",
+   "A consistência não muda o tamanho máximo da resposta."
+  ]
+ },
+ {
+  "id": "v43",
+  "lv": "dva",
+  "t": 14,
+  "k": "m",
+  "s": "Uma aplicação lê perfis de usuários de um banco Amazon RDS e quer usar o Amazon ElastiCache para reduzir a carga. Os perfis mudam pouco, e a equipe aceita dados um pouco desatualizados por alguns minutos. A empresa quer guardar em cache só os perfis que realmente forem consultados.\n\nQuais práticas atendem a esses requisitos? (Escolha DUAS.)",
+  "o": [
+   "Usar lazy loading: buscar no cache e, se não encontrar, ler do banco e gravar no cache",
+   "Definir um TTL nos itens do cache para que expirem depois de alguns minutos",
+   "Usar write-through gravando no cache todos os perfis da base na inicialização",
+   "Desativar a expiração dos itens do cache",
+   "Ler sempre do banco e só depois consultar o cache"
+  ],
+  "c": [
+   0,
+   1
+  ],
+  "e": "O lazy loading coloca no cache apenas os dados consultados, e o TTL limita por quanto tempo um dado pode ficar desatualizado.",
+  "w": [
+   "",
+   "",
+   "Carregaria todos os perfis, inclusive os que nunca são consultados, ocupando memória sem necessidade.",
+   "Sem expiração, os dados podem ficar desatualizados indefinidamente.",
+   "Não reduz a carga no banco, que continua recebendo todas as leituras."
+  ]
+ },
+ {
+  "id": "v44",
+  "lv": "dva",
+  "t": 1,
+  "k": "s",
+  "s": "Uma aplicação no Amazon ECS acessa um banco Amazon RDS for MySQL. A segurança exige que a senha do banco não fique no código nem em variáveis de ambiente em texto, e que seja trocada automaticamente a cada 30 dias.\n\nQual solução atende a esses requisitos?",
+  "o": [
+   "Guardar a senha no AWS Secrets Manager com rotação automática e ler o segredo em tempo de execução",
+   "Guardar a senha em um parâmetro String do Parameter Store",
+   "Guardar a senha em um arquivo criptografado dentro da imagem do contêiner",
+   "Usar a senha do usuário administrador do banco em todas as aplicações"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O Secrets Manager guarda segredos criptografados e faz a rotação automática integrada com o RDS. A aplicação lê o valor atual pela API.",
+  "w": [
+   "",
+   "Um parâmetro String não é criptografado e não tem rotação automática.",
+   "A senha ficaria na imagem e exigiria uma nova imagem a cada troca.",
+   "Aumenta o risco e vai contra o privilégio mínimo."
+  ]
+ },
+ {
+  "id": "v45",
+  "lv": "dva",
+  "t": 1,
+  "k": "s",
+  "s": "Uma função do AWS Lambda precisa criptografar e descriptografar pequenos tokens de 200 bytes com uma chave do AWS KMS, sem guardar a chave em nenhum lugar.\n\nQual abordagem é a MAIS simples?",
+  "o": [
+   "Chamar as APIs Encrypt e Decrypt do KMS diretamente com os tokens",
+   "Baixar a chave do KMS e criptografar localmente",
+   "Usar envelope encryption com GenerateDataKey para cada token",
+   "Guardar os tokens em um bucket do S3 sem criptografia"
+  ],
+  "c": [
+   0
+  ],
+  "e": "As APIs Encrypt e Decrypt do KMS aceitam diretamente dados de até 4 KB, então tokens pequenos podem ser criptografados sem gerenciar chaves de dados.",
+  "w": [
+   "",
+   "As chaves do KMS não saem do serviço; não é possível baixá-las.",
+   "Funciona, mas é mais complexa do que o necessário para dados de até 4 KB; o envelope encryption é indicado para dados maiores.",
+   "Deixa os tokens sem proteção."
+  ]
+ },
+ {
+  "id": "v46",
+  "lv": "dva",
+  "t": 1,
+  "k": "s",
+  "s": "Uma aplicação na conta A precisa ler itens de uma tabela do Amazon DynamoDB na conta B. A empresa não quer criar usuários nem chaves de acesso de longo prazo.\n\nQual solução atende a esse requisito?",
+  "o": [
+   "Criar na conta B uma role com acesso à tabela e confiança na conta A, e fazer a aplicação chamar sts:AssumeRole para obter credenciais temporárias",
+   "Criar um usuário do IAM na conta B e guardar a chave de acesso na aplicação",
+   "Tornar a tabela pública",
+   "Copiar a tabela para a conta A todos os dias"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O AssumeRole do AWS STS entrega credenciais temporárias de uma role na outra conta, sem chaves de longo prazo. A política de confiança da role define quem pode assumi-la.",
+  "w": [
+   "",
+   "Cria chaves de longo prazo, o que a empresa quer evitar.",
+   "Tabelas do DynamoDB não são públicas, e isso violaria a segurança.",
+   "Gera cópias desatualizadas e trabalho extra."
+  ]
+ },
+ {
+  "id": "v47",
+  "lv": "dva",
+  "t": 1,
+  "k": "s",
+  "s": "Um front-end em JavaScript hospedado em https://app.exemplo.com chama uma API do Amazon API Gateway em outro domínio. O navegador bloqueia as respostas com um erro de política de origem.\n\nO que o desenvolvedor deve fazer?",
+  "o": [
+   "Ativar o CORS na API, permitindo a origem https://app.exemplo.com e os métodos e cabeçalhos usados",
+   "Desativar o HTTPS na API",
+   "Aumentar o timeout da integração",
+   "Ativar o cache do estágio"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O navegador só aceita respostas de outro domínio quando a API devolve os cabeçalhos CORS, como Access-Control-Allow-Origin, inclusive na requisição de pré-verificação OPTIONS.",
+  "w": [
+   "",
+   "O HTTPS não é a causa do bloqueio, e desativá-lo reduz a segurança.",
+   "O erro é de política do navegador, não de tempo de resposta.",
+   "O cache não adiciona os cabeçalhos CORS."
+  ]
+ },
+ {
+  "id": "v48",
+  "lv": "dva",
+  "t": 1,
+  "k": "s",
+  "s": "Um app quer permitir que os usuários façam login com conta do Google ou com e-mail e senha, recebendo tokens JWT para chamar a API da empresa.\n\nQual solução atende a esse requisito com o MENOR esforço?",
+  "o": [
+   "Usar um user pool do Amazon Cognito com o Google configurado como provedor de identidade",
+   "Criar um usuário do IAM para cada usuário do app",
+   "Guardar e-mails e senhas em uma tabela do DynamoDB e gerar os tokens manualmente",
+   "Usar o AWS IAM Identity Center para os usuários do app"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O user pool do Cognito gerencia cadastro e login, inclusive com provedores sociais como o Google, e emite tokens JWT para a aplicação.",
+  "w": [
+   "",
+   "Usuários do IAM são para acesso à AWS, não para usuários finais de um app.",
+   "Exige construir e manter toda a autenticação, com risco de segurança.",
+   "O Identity Center é para funcionários acessarem contas e aplicações, não para clientes de um app."
+  ]
+ },
+ {
+  "id": "v49",
+  "lv": "dva",
+  "t": 1,
+  "k": "m",
+  "s": "Uma empresa disponibiliza uma API REST no Amazon API Gateway para parceiros. Cada parceiro deve se identificar e ter um limite de requisições por segundo e uma cota mensal próprios.\n\nQuais recursos atendem a esses requisitos? (Escolha DUAS.)",
+  "o": [
+   "Chaves de API (API keys) para cada parceiro",
+   "Planos de uso (usage plans) com limites de throttling e cotas, associados às chaves",
+   "Ativar o cache do estágio",
+   "Ativar o CORS",
+   "Usar variáveis de estágio"
+  ],
+  "c": [
+   0,
+   1
+  ],
+  "e": "Os planos de uso definem limites de taxa e cotas, e as chaves de API identificam cada parceiro e o associam ao plano.",
+  "w": [
+   "",
+   "",
+   "O cache reduz chamadas ao back-end, mas não limita cada parceiro.",
+   "O CORS trata de chamadas de navegadores entre domínios.",
+   "Variáveis de estágio configuram valores por estágio, não limites por cliente."
+  ]
+ },
+ {
+  "id": "v50",
+  "lv": "dva",
+  "t": 1,
+  "k": "s",
+  "s": "Uma função do AWS Lambda deve ser acionada quando novos objetos chegam a um bucket do Amazon S3. Ao configurar a notificação, o S3 retorna um erro de permissão para invocar a função.\n\nO que está faltando?",
+  "o": [
+   "Uma permissão na política baseada em recursos da função que permita ao serviço s3.amazonaws.com invocá-la, limitada ao ARN do bucket",
+   "Uma permissão s3:GetObject na execution role da função",
+   "Ativar o versionamento do bucket",
+   "Aumentar o timeout da função"
+  ],
+  "c": [
+   0
+  ],
+  "e": "Para que o S3 invoque a função, a política baseada em recursos do Lambda precisa conceder lambda:InvokeFunction ao principal do S3, de preferência com uma condição de origem para o bucket.",
+  "w": [
+   "",
+   "A execution role define o que a função pode fazer, não quem pode invocá-la. Essa permissão será necessária para ler o objeto, mas não resolve o erro de invocação.",
+   "O versionamento não tem relação com a permissão de invocar a função.",
+   "O timeout não afeta a permissão de invocação."
+  ]
+ },
+ {
+  "id": "v51",
+  "lv": "dva",
+  "t": 1,
+  "k": "s",
+  "s": "Um usuário do IAM tem uma política que permite s3:* em todos os buckets. Ele também pertence a um grupo com uma política que nega s3:DeleteObject no bucket financeiro.\n\nO que acontece quando ele tenta apagar um objeto do bucket financeiro?",
+  "o": [
+   "A ação é negada, porque uma negação explícita sempre prevalece sobre qualquer permissão",
+   "A ação é permitida, porque a política do usuário é mais específica que a do grupo",
+   "A ação é permitida, porque o usuário tem s3:*",
+   "O resultado depende da ordem em que as políticas foram anexadas"
+  ],
+  "c": [
+   0
+  ],
+  "e": "Na avaliação de políticas do IAM, uma negação explícita em qualquer política aplicável sempre vence, independentemente das permissões.",
+  "w": [
+   "",
+   "Não existe precedência por especificidade entre políticas do usuário e do grupo; a negação explícita vence.",
+   "A permissão ampla não supera uma negação explícita.",
+   "A ordem de anexação não influencia a avaliação."
+  ]
+ },
+ {
+  "id": "v52",
+  "lv": "dva",
+  "t": 15,
+  "k": "s",
+  "s": "Um projeto usa o AWS CodeBuild para instalar dependências, rodar testes e gerar o pacote da aplicação. O desenvolvedor precisa definir esses comandos no repositório.\n\nOnde esses comandos devem ser definidos?",
+  "o": [
+   "No arquivo buildspec.yml, nas fases install, pre_build, build e post_build",
+   "No arquivo appspec.yml",
+   "No template do AWS CloudFormation",
+   "Nas variáveis de ambiente da função do Lambda"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O buildspec.yml define os comandos do CodeBuild organizados em fases, além dos artefatos gerados e das variáveis.",
+  "w": [
+   "",
+   "O appspec.yml é usado pelo CodeDeploy para definir a implantação, não o build.",
+   "O CloudFormation define infraestrutura, não os comandos do build.",
+   "Não tem relação com o build."
+  ]
+ },
+ {
+  "id": "v53",
+  "lv": "dva",
+  "t": 15,
+  "k": "s",
+  "s": "Um desenvolvedor usa o AWS CodeDeploy para implantar uma aplicação em instâncias do Amazon EC2. Antes de copiar os novos arquivos, ele precisa parar o serviço antigo, e depois da instalação precisa rodar um script que valida se a aplicação respondeu.\n\nOnde ele configura esses scripts?",
+  "o": [
+   "Nos hooks do arquivo appspec.yml, como ApplicationStop, AfterInstall e ValidateService",
+   "No arquivo buildspec.yml",
+   "No user data das instâncias",
+   "Em uma regra do Amazon EventBridge"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O appspec.yml do CodeDeploy define os arquivos a copiar e os hooks de ciclo de vida, que executam scripts em momentos como antes e depois da instalação e na validação.",
+  "w": [
+   "",
+   "O buildspec é usado pelo CodeBuild na compilação.",
+   "O user data roda na inicialização da instância, não em cada implantação.",
+   "Uma regra do EventBridge não executa scripts nas etapas de implantação do CodeDeploy."
+  ]
+ },
+ {
+  "id": "v54",
+  "lv": "dva",
+  "t": 15,
+  "k": "s",
+  "s": "Uma aplicação roda no AWS Elastic Beanstalk. A equipe quer implantar uma nova versão em um ambiente separado, testá-lo e, quando aprovado, trocar o tráfego de uma vez, podendo voltar rapidamente se houver problema.\n\nQual abordagem atende a esses requisitos?",
+  "o": [
+   "Fazer uma implantação blue/green, criando um novo ambiente e usando a troca de URLs de ambiente (swap environment URLs)",
+   "Usar a política de implantação All at once",
+   "Atualizar as instâncias manualmente por SSH",
+   "Usar a política Rolling com lotes de uma instância"
+  ],
+  "c": [
+   0
+  ],
+  "e": "No blue/green, a nova versão roda em um ambiente separado. A troca de URLs move o tráfego de uma vez, e para voltar basta trocar de novo.",
+  "w": [
+   "",
+   "Atualiza todas as instâncias ao mesmo tempo, com indisponibilidade e sem ambiente separado para testes.",
+   "É manual, sujeito a erros e sem forma rápida de voltar.",
+   "Atualiza o mesmo ambiente aos poucos, sem um ambiente separado para testar antes da troca."
+  ]
+ },
+ {
+  "id": "v55",
+  "lv": "dva",
+  "t": 15,
+  "k": "s",
+  "s": "Antes de atualizar uma stack de produção do AWS CloudFormation, a equipe quer ver exatamente quais recursos serão modificados, substituídos ou excluídos.\n\nQual recurso atende a esse requisito?",
+  "o": [
+   "Conjuntos de alterações (change sets)",
+   "Detecção de drift",
+   "Saídas (outputs) da stack",
+   "Proteção contra encerramento (termination protection)"
+  ],
+  "c": [
+   0
+  ],
+  "e": "Um change set mostra as alterações que uma atualização vai fazer, inclusive substituições de recursos, antes de executá-la.",
+  "w": [
+   "",
+   "A detecção de drift mostra diferenças entre a stack e o estado real dos recursos, não o efeito de uma atualização.",
+   "As saídas exportam valores da stack.",
+   "Impede que a stack seja excluída, mas não mostra as alterações de uma atualização."
+  ]
+ },
+ {
+  "id": "v56",
+  "lv": "dva",
+  "t": 15,
+  "k": "s",
+  "s": "Uma equipe de desenvolvedores TypeScript quer definir a infraestrutura com a mesma linguagem da aplicação, usando laços, classes e componentes reaproveitáveis, e implantá-la com o AWS CloudFormation.\n\nQual ferramenta atende a esse requisito?",
+  "o": [
+   "AWS Cloud Development Kit (AWS CDK)",
+   "AWS CodeDeploy",
+   "AWS Elastic Beanstalk",
+   "AWS Systems Manager"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O AWS CDK permite definir infraestrutura em linguagens como TypeScript e Python e gera templates do CloudFormation para a implantação.",
+  "w": [
+   "",
+   "O CodeDeploy implanta aplicações; não define infraestrutura.",
+   "O Beanstalk implanta aplicações em um ambiente gerenciado, sem definir a infraestrutura em código TypeScript.",
+   "O Systems Manager gerencia e opera recursos existentes."
+  ]
+ },
+ {
+  "id": "v57",
+  "lv": "dva",
+  "t": 15,
+  "k": "s",
+  "s": "Uma API usa a função do AWS Lambda processa-pedido. O desenvolvedor quer que o estágio de produção sempre use uma versão testada, que não mude quando o código em desenvolvimento for alterado.\n\nQual abordagem atende a esse requisito?",
+  "o": [
+   "Publicar uma versão da função e apontar um alias de produção para essa versão",
+   "Apontar a produção para $LATEST",
+   "Copiar o código para uma nova função a cada alteração",
+   "Usar uma variável de ambiente com o número da versão"
+  ],
+  "c": [
+   0
+  ],
+  "e": "Versões publicadas do Lambda são imutáveis. Um alias apontando para uma versão específica garante que a produção use sempre o código testado, e pode ser movido quando houver uma nova versão aprovada.",
+  "w": [
+   "",
+   "O $LATEST muda a cada alteração do código.",
+   "Gera várias funções difíceis de manter.",
+   "Uma variável de ambiente não muda qual código é executado."
+  ]
+ },
+ {
+  "id": "v58",
+  "lv": "dva",
+  "t": 15,
+  "k": "s",
+  "s": "Uma API do Amazon API Gateway tem os estágios dev e prod. Cada estágio deve chamar um alias diferente da mesma função do AWS Lambda, sem duplicar a configuração da API.\n\nQual recurso atende a esse requisito?",
+  "o": [
+   "Variáveis de estágio (stage variables) usadas no ARN da integração",
+   "Planos de uso",
+   "Chaves de API",
+   "Cache do estágio"
+  ],
+  "c": [
+   0
+  ],
+  "e": "As variáveis de estágio definem valores por estágio que podem ser usados na integração, por exemplo para escolher o alias da função do Lambda.",
+  "w": [
+   "",
+   "Os planos de uso definem limites para clientes.",
+   "As chaves identificam clientes da API.",
+   "O cache guarda respostas; não escolhe a função chamada."
+  ]
+ },
+ {
+  "id": "v59",
+  "lv": "dva",
+  "t": 15,
+  "k": "s",
+  "s": "Uma stack do AWS CloudFormation cria a VPC e as sub-redes. Outras stacks, de equipes diferentes, precisam usar os IDs das sub-redes sem copiá-los manualmente.\n\nQual abordagem atende a esse requisito?",
+  "o": [
+   "Exportar os IDs nas saídas (Outputs) da stack de rede e importá-los nas outras stacks com Fn::ImportValue",
+   "Copiar os IDs para um arquivo de texto no repositório",
+   "Criar a VPC de novo em cada stack",
+   "Usar a detecção de drift para descobrir os IDs"
+  ],
+  "c": [
+   0
+  ],
+  "e": "Saídas exportadas podem ser referenciadas por outras stacks na mesma conta e Região com Fn::ImportValue, criando uma dependência controlada entre elas.",
+  "w": [
+   "",
+   "Fica desatualizado e depende de trabalho manual.",
+   "Criaria várias VPCs em vez de compartilhar a mesma rede.",
+   "A detecção de drift compara configurações; não compartilha valores entre stacks."
+  ]
+ },
+ {
+  "id": "v60",
+  "lv": "dva",
+  "t": 16,
+  "k": "s",
+  "s": "Uma função do AWS Lambda chama uma API externa que às vezes demora 8 segundos para responder. Nos logs aparece \"Task timed out after 3.00 seconds\".\n\nQual é a correção MAIS direta?",
+  "o": [
+   "Aumentar o tempo limite (timeout) configurado da função",
+   "Aumentar a concorrência reservada da função",
+   "Ativar o AWS X-Ray",
+   "Criar uma camada (layer) com o cliente HTTP"
+  ],
+  "c": [
+   0
+  ],
+  "e": "A função está usando o timeout padrão de 3 segundos. Aumentá-lo para acima do tempo esperado da API externa evita o encerramento da execução.",
+  "w": [
+   "",
+   "A concorrência controla execuções simultâneas, não o tempo máximo de cada execução.",
+   "Ajuda a investigar a latência, mas não muda o limite de tempo.",
+   "Mudar o empacotamento das bibliotecas não altera o timeout."
+  ]
+ },
+ {
+  "id": "v61",
+  "lv": "dva",
+  "t": 16,
+  "k": "s",
+  "s": "Uma API REST do Amazon API Gateway chama uma função do AWS Lambda que gera relatórios em cerca de 2 minutos. Os clientes recebem erro 504 depois de cerca de 29 segundos, embora a função continue rodando até o fim.\n\nQual é a solução MAIS adequada?",
+  "o": [
+   "Tornar o processo assíncrono: a API registra o pedido e responde na hora, e o cliente consulta o resultado depois",
+   "Aumentar o timeout da função do Lambda para 15 minutos",
+   "Aumentar a memória da função",
+   "Ativar o cache do estágio"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O tempo limite padrão de integração do API Gateway é de 29 segundos. Para trabalhos longos, a API deve iniciar o processamento em segundo plano e devolver um identificador para consulta posterior.",
+  "w": [
+   "",
+   "A função já não está sendo encerrada; quem desiste é o API Gateway no tempo limite da integração.",
+   "Pode reduzir um pouco o tempo, mas dificilmente leva 2 minutos para menos de 29 segundos.",
+   "O cache não resolve a primeira geração de cada relatório."
+  ]
+ },
+ {
+  "id": "v62",
+  "lv": "dva",
+  "t": 16,
+  "k": "m",
+  "s": "Uma função do AWS Lambda foi colocada em sub-redes privadas de uma VPC para acessar um banco Amazon RDS. Depois disso, ela deixou de conseguir chamar uma API pública na internet e de acessar o Amazon DynamoDB.\n\nQuais ações resolvem o problema? (Escolha DUAS.)",
+  "o": [
+   "Criar um NAT gateway em uma sub-rede pública e uma rota para ele nas sub-redes privadas da função",
+   "Criar um gateway VPC endpoint para o DynamoDB e associá-lo às tabelas de rotas das sub-redes privadas",
+   "Atribuir um endereço IP público à função",
+   "Aumentar a memória da função",
+   "Remover o security group da função"
+  ],
+  "c": [
+   0,
+   1
+  ],
+  "e": "Funções do Lambda em sub-redes privadas não têm acesso à internet. O NAT gateway dá saída para a API pública, e o gateway endpoint permite acessar o DynamoDB de forma privada.",
+  "w": [
+   "",
+   "",
+   "Funções do Lambda conectadas a uma VPC não recebem IP público.",
+   "A memória não tem relação com o acesso de rede.",
+   "Toda interface do Lambda na VPC usa um security group, e o problema é de rota, não de regra."
+  ]
+ },
+ {
+  "id": "v63",
+  "lv": "dva",
+  "t": 16,
+  "k": "s",
+  "s": "Uma nova função do AWS Lambda executa sem erros visíveis para o cliente, mas não aparece nenhum log no Amazon CloudWatch Logs.\n\nQual é a causa MAIS provável?",
+  "o": [
+   "A execution role não tem permissão para logs:CreateLogGroup, logs:CreateLogStream e logs:PutLogEvents",
+   "A função está com timeout muito alto",
+   "O CloudWatch Logs precisa ser ativado na conta",
+   "A função está usando muita memória"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O Lambda grava os logs usando a execution role. Sem as permissões do CloudWatch Logs, como as da política AWSLambdaBasicExecutionRole, os logs não são criados.",
+  "w": [
+   "",
+   "O timeout não impede a gravação de logs.",
+   "O CloudWatch Logs não precisa ser ativado; o que falta é permissão.",
+   "O uso de memória não impede a gravação de logs."
+  ]
+ },
+ {
+  "id": "v64",
+  "lv": "dva",
+  "t": 16,
+  "k": "s",
+  "s": "Um desenvolvedor usa o AWS X-Ray e quer filtrar os rastros por ID de cliente para investigar as requisições lentas de um cliente específico no console.\n\nComo ele deve registrar o ID do cliente nos segmentos?",
+  "o": [
+   "Como uma anotação (annotation), que é indexada e pode ser usada em expressões de filtro",
+   "Como metadados (metadata)",
+   "Em uma variável de ambiente da função",
+   "No nome do grupo de logs"
+  ],
+  "c": [
+   0
+  ],
+  "e": "As anotações são pares chave-valor indexados pelo X-Ray, que podem ser usados para filtrar e agrupar rastros.",
+  "w": [
+   "",
+   "Os metadados ficam guardados no rastro, mas não são indexados para busca.",
+   "Variáveis de ambiente não são registradas nos rastros de cada requisição.",
+   "O grupo de logs não faz parte dos rastros do X-Ray."
+  ]
+ },
+ {
+  "id": "v65",
+  "lv": "dva",
+  "t": 16,
+  "k": "s",
+  "s": "Uma função do AWS Lambda recebe o erro AccessDenied ao chamar s3:GetObject em um bucket da mesma conta. O bucket não tem política que negue o acesso nem criptografia com chave KMS.\n\nQual é a correção MAIS adequada?",
+  "o": [
+   "Adicionar à execution role da função uma política que permita s3:GetObject no ARN dos objetos do bucket",
+   "Tornar o bucket público",
+   "Aumentar o timeout da função",
+   "Adicionar a permissão na política baseada em recursos da função"
+  ],
+  "c": [
+   0
+  ],
+  "e": "As permissões que a função usa para chamar outros serviços vêm da execution role. Ela precisa permitir s3:GetObject nos objetos do bucket, como arn:aws:s3:::bucket/*.",
+  "w": [
+   "",
+   "Expõe os dados a qualquer pessoa, sem necessidade.",
+   "O erro é de permissão, não de tempo.",
+   "A política baseada em recursos da função define quem pode invocá-la, não o que ela pode acessar."
+  ]
  }
 ]

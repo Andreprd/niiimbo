@@ -691,5 +691,842 @@
    "O software do serviço gerenciado é mantido pela AWS.",
    "A segurança física é responsabilidade da AWS."
   ]
+ },
+ {
+  "id": "i31",
+  "lv": "aif",
+  "t": 11,
+  "k": "s",
+  "s": "Em um treinamento interno, um gerente pergunta como se relacionam os termos inteligência artificial, machine learning e deep learning.\n\nQual afirmação está CORRETA?",
+  "o": [
+   "Deep learning é um tipo de machine learning que usa redes neurais com muitas camadas, e machine learning é uma área da inteligência artificial",
+   "Machine learning é um tipo de deep learning que não usa dados",
+   "Inteligência artificial é um tipo de deep learning usado só para imagens",
+   "Os três termos são sinônimos e podem ser usados da mesma forma"
+  ],
+  "c": [
+   0
+  ],
+  "e": "A inteligência artificial é o campo mais amplo. Machine learning é a parte da IA em que sistemas aprendem padrões a partir de dados, e deep learning é uma técnica de machine learning baseada em redes neurais profundas.",
+  "w": [
+   "",
+   "A relação é a inversa: deep learning é que faz parte de machine learning, e ambos dependem de dados.",
+   "A IA é o campo mais amplo, e deep learning é usado em muitos tipos de dados, como texto, áudio e imagens.",
+   "São conceitos relacionados, mas com escopos diferentes, um dentro do outro."
+  ]
+ },
+ {
+  "id": "i32",
+  "lv": "aif",
+  "t": 11,
+  "k": "s",
+  "s": "Uma empresa de logística quer treinar um robô de armazém para escolher o melhor caminho entre as prateleiras. O robô tenta ações, recebe pontos quando chega rápido e perde pontos quando bate em obstáculos.\n\nQual tipo de aprendizado descreve essa abordagem?",
+  "o": [
+   "Aprendizado por reforço",
+   "Aprendizado supervisionado",
+   "Aprendizado não supervisionado",
+   "Aprendizado por transferência"
+  ],
+  "c": [
+   0
+  ],
+  "e": "No aprendizado por reforço, um agente aprende por tentativa e erro, recebendo recompensas ou penalidades pelas ações, até encontrar a melhor estratégia.",
+  "w": [
+   "",
+   "O aprendizado supervisionado precisa de exemplos rotulados com a resposta certa, não de recompensas por ações.",
+   "O aprendizado não supervisionado busca padrões em dados sem rótulos, como agrupamentos, sem recompensas.",
+   "O aprendizado por transferência reaproveita um modelo treinado em outra tarefa; não descreve o ciclo de tentativa e recompensa."
+  ]
+ },
+ {
+  "id": "i33",
+  "lv": "aif",
+  "t": 11,
+  "k": "s",
+  "s": "Uma equipe terminou de treinar um modelo que prevê a demanda de produtos. Agora o modelo vai receber os dados de cada dia e devolver a previsão para os próximos 7 dias.\n\nComo se chama essa etapa de uso do modelo?",
+  "o": [
+   "Inferência",
+   "Treinamento",
+   "Rotulagem de dados",
+   "Engenharia de atributos"
+  ],
+  "c": [
+   0
+  ],
+  "e": "Inferência é o uso de um modelo já treinado para gerar previsões a partir de dados novos.",
+  "w": [
+   "",
+   "O treinamento é a etapa anterior, em que o modelo aprende os padrões a partir dos dados.",
+   "A rotulagem é a marcação dos dados com as respostas certas, antes do treinamento.",
+   "A engenharia de atributos prepara e transforma as variáveis usadas pelo modelo, antes do treinamento."
+  ]
+ },
+ {
+  "id": "i34",
+  "lv": "aif",
+  "t": 11,
+  "k": "s",
+  "s": "Um modelo de previsão de vendas tem desempenho ruim tanto nos dados de treinamento quanto nos dados de teste. A equipe usou um modelo muito simples para um problema com muitos padrões.\n\nO que está acontecendo?",
+  "o": [
+   "Underfitting (subajuste)",
+   "Overfitting (sobreajuste)",
+   "Vazamento de dados (data leakage)",
+   "Deriva de dados (data drift)"
+  ],
+  "c": [
+   0
+  ],
+  "e": "No underfitting, o modelo é simples demais para capturar os padrões e erra muito até nos dados de treinamento.",
+  "w": [
+   "",
+   "No overfitting, o modelo vai muito bem no treinamento e mal nos dados novos.",
+   "O vazamento de dados costuma gerar resultados bons demais nos testes, não ruins em tudo.",
+   "A deriva acontece quando os dados de produção mudam depois que o modelo já estava funcionando bem."
+  ]
+ },
+ {
+  "id": "i35",
+  "lv": "aif",
+  "t": 11,
+  "k": "s",
+  "s": "Uma equipe dividiu seus dados em conjuntos de treinamento, validação e teste antes de criar um modelo.\n\nPara que serve o conjunto de teste?",
+  "o": [
+   "Estimar o desempenho final do modelo em dados que ele nunca viu durante o treinamento e os ajustes",
+   "Treinar os pesos do modelo",
+   "Escolher os hiperparâmetros durante o treinamento",
+   "Aumentar a quantidade de dados de treinamento"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O conjunto de teste fica separado até o final e serve para medir, de forma imparcial, como o modelo se sairá com dados novos.",
+  "w": [
+   "",
+   "Os pesos são aprendidos com o conjunto de treinamento.",
+   "Os ajustes de hiperparâmetros usam o conjunto de validação.",
+   "Usar os dados de teste no treinamento tiraria a avaliação imparcial do modelo."
+  ]
+ },
+ {
+  "id": "i36",
+  "lv": "aif",
+  "t": 11,
+  "k": "s",
+  "s": "Uma startup de agronegócio tem 200 mil fotos de folhas e precisa marcar em cada uma se há doença, para treinar um modelo de classificação. Ela quer usar uma força de trabalho humana com apoio de rotulagem automática.\n\nQual serviço atende a esse requisito?",
+  "o": [
+   "Amazon SageMaker Ground Truth",
+   "Amazon Rekognition",
+   "Amazon Comprehend",
+   "Amazon Polly"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O SageMaker Ground Truth cria conjuntos de dados rotulados com trabalhadores humanos e pode usar rotulagem automática para reduzir o custo.",
+  "w": [
+   "",
+   "O Rekognition analisa imagens com modelos prontos, mas não é uma ferramenta de rotulagem de dados para treinamento.",
+   "O Comprehend analisa texto.",
+   "O Polly converte texto em fala."
+  ]
+ },
+ {
+  "id": "i37",
+  "lv": "aif",
+  "t": 11,
+  "k": "s",
+  "s": "Uma empresa tem um modelo do Amazon SageMaker AI que recebe poucas requisições por dia, em horários imprevisíveis, com períodos longos sem uso. Ela quer pagar só quando o modelo for usado e aceita um pequeno atraso na primeira requisição.\n\nQual opção de implantação atende a esses requisitos?",
+  "o": [
+   "SageMaker Serverless Inference",
+   "Um endpoint de inferência em tempo real com instâncias sempre ligadas",
+   "Batch transform agendado a cada minuto",
+   "Uma instância do Amazon EC2 com GPU ligada 24 horas"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O Serverless Inference escala automaticamente, inclusive até zero, e cobra só pelo processamento das requisições, o que combina com tráfego esporádico. A primeira requisição após um período ocioso pode ter um pequeno atraso.",
+  "w": [
+   "",
+   "Cobra pelas instâncias o tempo todo, mesmo sem requisições.",
+   "O batch transform serve para processar grandes lotes, não requisições individuais em horários imprevisíveis.",
+   "Paga por uma máquina ligada o dia inteiro para poucas requisições."
+  ]
+ },
+ {
+  "id": "i38",
+  "lv": "aif",
+  "t": 11,
+  "k": "s",
+  "s": "Um site de turismo quer traduzir automaticamente as avaliações dos hóspedes do inglês e do espanhol para o português.\n\nQual serviço da AWS atende a esse requisito?",
+  "o": [
+   "Amazon Translate",
+   "Amazon Transcribe",
+   "Amazon Polly",
+   "Amazon Textract"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O Amazon Translate faz tradução automática de textos entre idiomas usando modelos de machine learning.",
+  "w": [
+   "",
+   "O Transcribe converte áudio em texto.",
+   "O Polly converte texto em fala.",
+   "O Textract extrai texto e dados de documentos escaneados."
+  ]
+ },
+ {
+  "id": "i39",
+  "lv": "aif",
+  "t": 11,
+  "k": "s",
+  "s": "Um aplicativo de leitura quer oferecer a opção de ouvir os artigos em voz natural, em vários idiomas.\n\nQual serviço da AWS atende a esse requisito?",
+  "o": [
+   "Amazon Polly",
+   "Amazon Transcribe",
+   "Amazon Lex",
+   "Amazon Comprehend"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O Amazon Polly converte texto em fala com vozes naturais em vários idiomas.",
+  "w": [
+   "",
+   "O Transcribe faz o contrário: converte fala em texto.",
+   "O Lex cria chatbots de conversa; não é o serviço para narrar artigos.",
+   "O Comprehend analisa texto, como sentimento e entidades."
+  ]
+ },
+ {
+  "id": "i40",
+  "lv": "aif",
+  "t": 11,
+  "k": "s",
+  "s": "Uma operadora de telefonia quer criar um assistente de voz e texto que entenda pedidos como \"quero a segunda via da conta\" e conduza a conversa até concluir a solicitação.\n\nQual serviço da AWS foi feito para criar esse tipo de interface de conversa?",
+  "o": [
+   "Amazon Lex",
+   "Amazon Polly",
+   "Amazon Translate",
+   "Amazon Rekognition"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O Amazon Lex cria interfaces de conversa por voz e texto, reconhecendo intenções e coletando as informações necessárias para concluir a tarefa.",
+  "w": [
+   "",
+   "O Polly só converte texto em fala.",
+   "O Translate traduz textos entre idiomas.",
+   "O Rekognition analisa imagens e vídeos."
+  ]
+ },
+ {
+  "id": "i41",
+  "lv": "aif",
+  "t": 11,
+  "k": "s",
+  "s": "Um provedor de e-mail tem um modelo que marca mensagens como spam. Os usuários reclamam que e-mails importantes estão indo para a pasta de spam, e a empresa quer reduzir esses falsos positivos.\n\nQual métrica a empresa deve acompanhar principalmente?",
+  "o": [
+   "Precisão (precision)",
+   "Recall (sensibilidade)",
+   "RMSE",
+   "Perplexidade"
+  ],
+  "c": [
+   0
+  ],
+  "e": "A precisão mede, entre tudo o que o modelo marcou como spam, quanto realmente era spam. Aumentar a precisão reduz os e-mails legítimos marcados por engano.",
+  "w": [
+   "",
+   "O recall mede quantos spams foram encontrados; foca nos falsos negativos, não nos e-mails legítimos marcados por engano.",
+   "O RMSE é uma métrica de regressão, para valores numéricos.",
+   "A perplexidade avalia modelos de linguagem, não classificadores de spam."
+  ]
+ },
+ {
+  "id": "i42",
+  "lv": "aif",
+  "t": 11,
+  "k": "s",
+  "s": "Analistas de negócios de uma varejista querem prever quais clientes vão cancelar a assinatura usando uma planilha de dados históricos. Eles não sabem programar.\n\nQual serviço permite que eles criem esse modelo?",
+  "o": [
+   "Amazon SageMaker Canvas",
+   "Amazon SageMaker AI com notebooks Jupyter",
+   "AWS Lambda",
+   "Amazon EC2 com frameworks de deep learning"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O SageMaker Canvas permite criar modelos de machine learning por uma interface visual, sem escrever código.",
+  "w": [
+   "",
+   "Os notebooks exigem programação em Python.",
+   "O Lambda executa código; não oferece uma interface sem código para criar modelos.",
+   "Exige configurar servidores e programar o treinamento."
+  ]
+ },
+ {
+  "id": "i43",
+  "lv": "aif",
+  "t": 11,
+  "k": "s",
+  "s": "Uma empresa calcula o frete com uma tabela fixa: o preço depende só do peso e da faixa de CEP, com regras que nunca mudam. Um diretor sugere usar machine learning para esse cálculo.\n\nQual é a avaliação MAIS adequada?",
+  "o": [
+   "Machine learning não é necessário, porque o resultado vem de regras fixas e conhecidas que um programa comum calcula com exatidão",
+   "Machine learning é obrigatório, porque envolve números",
+   "Deve-se usar um modelo de fundação para garantir exatidão",
+   "Deve-se usar aprendizado não supervisionado para descobrir os preços"
+  ],
+  "c": [
+   0
+  ],
+  "e": "Machine learning faz sentido quando os padrões precisam ser aprendidos dos dados. Quando a resposta vem de regras determinísticas, um programa comum é mais simples, mais barato e exato.",
+  "w": [
+   "",
+   "Envolver números não justifica ML; o cálculo é uma regra fixa.",
+   "Modelos de fundação geram respostas prováveis e podem errar contas; não garantem exatidão.",
+   "Não há padrões a descobrir: os preços já são definidos por regras."
+  ]
+ },
+ {
+  "id": "i44",
+  "lv": "aif",
+  "t": 12,
+  "k": "s",
+  "s": "Uma equipe está estimando o custo de um chatbot no Amazon Bedrock e precisa entender a unidade em que os modelos de linguagem processam o texto.\n\nO que é um token?",
+  "o": [
+   "Uma unidade de texto, como uma palavra ou parte de uma palavra, que o modelo processa",
+   "Uma chave de acesso para chamar a API do modelo",
+   "Uma frase completa enviada ao modelo",
+   "O número de parâmetros do modelo"
+  ],
+  "c": [
+   0
+  ],
+  "e": "Modelos de linguagem quebram o texto em tokens, que podem ser palavras, partes de palavras ou sinais. O custo e o limite de contexto são medidos em tokens.",
+  "w": [
+   "",
+   "Credenciais de acesso não são tokens nesse sentido.",
+   "Uma frase normalmente tem vários tokens.",
+   "Os parâmetros são os pesos internos do modelo, não unidades de texto."
+  ]
+ },
+ {
+  "id": "i45",
+  "lv": "aif",
+  "t": 12,
+  "k": "s",
+  "s": "O assistente de uma companhia aérea respondeu com segurança que a empresa oferece reembolso integral em qualquer caso, mas essa política não existe.\n\nComo se chama esse comportamento?",
+  "o": [
+   "Alucinação",
+   "Overfitting",
+   "Prompt injection",
+   "Deriva de dados"
+  ],
+  "c": [
+   0
+  ],
+  "e": "A alucinação acontece quando um modelo gera informações que parecem plausíveis, mas são falsas ou não têm base nos dados.",
+  "w": [
+   "",
+   "O overfitting é um problema de treinamento, em que o modelo decora os dados e generaliza mal.",
+   "Prompt injection é um ataque em que o usuário tenta manipular as instruções do modelo.",
+   "A deriva é a mudança dos dados de produção ao longo do tempo."
+  ]
+ },
+ {
+  "id": "i46",
+  "lv": "aif",
+  "t": 12,
+  "k": "s",
+  "s": "Um desenvolvedor quer que um modelo escolha as próximas palavras só entre as opções mais prováveis, cuja probabilidade somada chega a 90%, ignorando as opções muito improváveis.\n\nQual parâmetro de inferência ele deve ajustar?",
+  "o": [
+   "Top P",
+   "Comprimento máximo da resposta",
+   "Sequências de parada",
+   "Janela de contexto"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O Top P limita a escolha ao menor conjunto de tokens cuja probabilidade acumulada atinge o valor definido, como 0,9, descartando os menos prováveis.",
+  "w": [
+   "",
+   "Controla quantos tokens a resposta pode ter, não quais palavras são escolhidas.",
+   "Definem textos que encerram a geração.",
+   "É o limite de tokens que o modelo consegue considerar, não um parâmetro de escolha de palavras."
+  ]
+ },
+ {
+  "id": "i47",
+  "lv": "aif",
+  "t": 12,
+  "k": "s",
+  "s": "Uma analista pede a um modelo: \"Classifique o sentimento desta avaliação como positivo, negativo ou neutro\", sem dar nenhum exemplo de avaliação classificada.\n\nQual técnica de prompt ela está usando?",
+  "o": [
+   "Zero-shot prompting",
+   "Few-shot prompting",
+   "Fine-tuning",
+   "Chain-of-thought prompting"
+  ],
+  "c": [
+   0
+  ],
+  "e": "No zero-shot, o modelo recebe só a instrução da tarefa, sem exemplos, e usa o que aprendeu no pré-treinamento.",
+  "w": [
+   "",
+   "No few-shot, o prompt inclui alguns exemplos resolvidos.",
+   "Fine-tuning é treinar o modelo com novos dados, não uma técnica de prompt.",
+   "No chain-of-thought, o prompt pede que o modelo mostre o raciocínio em etapas."
+  ]
+ },
+ {
+  "id": "i48",
+  "lv": "aif",
+  "t": 12,
+  "k": "s",
+  "s": "Um modelo erra com frequência problemas de lógica com várias etapas, como cálculos de juros com várias condições. A equipe quer melhorar a precisão sem treinar o modelo.\n\nQual técnica de prompt é a MAIS indicada?",
+  "o": [
+   "Chain-of-thought, pedindo que o modelo raciocine passo a passo antes de responder",
+   "Aumentar a temperature",
+   "Reduzir o comprimento máximo da resposta",
+   "Remover as instruções do prompt"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O chain-of-thought pede que o modelo detalhe as etapas do raciocínio, o que tende a melhorar o resultado em problemas com várias etapas.",
+  "w": [
+   "",
+   "Aumentar a temperature deixa as respostas mais aleatórias, o que tende a piorar a precisão.",
+   "Respostas mais curtas deixam menos espaço para o raciocínio necessário.",
+   "Sem instruções, o modelo tem menos informação para acertar."
+  ]
+ },
+ {
+  "id": "i49",
+  "lv": "aif",
+  "t": 12,
+  "k": "s",
+  "s": "Uma empresa quer implementar RAG no Amazon Bedrock com seus documentos do Amazon S3, sem construir manualmente a divisão dos documentos, a geração de embeddings e a sincronização com o banco vetorial.\n\nQual recurso atende a esse requisito?",
+  "o": [
+   "Amazon Bedrock Knowledge Bases",
+   "Amazon Bedrock Guardrails",
+   "Fine-tuning do modelo com os documentos",
+   "Amazon Translate"
+  ],
+  "c": [
+   0
+  ],
+  "e": "As Knowledge Bases do Bedrock fazem o fluxo de RAG gerenciado: dividem os documentos, geram embeddings, guardam em um banco vetorial e recuperam os trechos relevantes nas perguntas.",
+  "w": [
+   "",
+   "O Guardrails filtra conteúdo e temas, mas não conecta documentos ao modelo.",
+   "O fine-tuning muda o modelo e precisaria ser refeito a cada mudança nos documentos; não é RAG.",
+   "O Translate traduz textos."
+  ]
+ },
+ {
+  "id": "i50",
+  "lv": "aif",
+  "t": 12,
+  "k": "s",
+  "s": "Uma empresa vai usar um modelo personalizado no Amazon Bedrock em um aplicativo com grande volume constante de requisições e precisa de capacidade garantida.\n\nQual opção de uso do Bedrock atende a esses requisitos?",
+  "o": [
+   "Throughput provisionado (Provisioned Throughput)",
+   "Modo sob demanda sem compromisso",
+   "Inferência em lote",
+   "Amazon Bedrock Playground"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O Throughput provisionado reserva capacidade de processamento para um modelo, com desempenho previsível. Ele é necessário para usar modelos personalizados e indicado para volumes altos e constantes.",
+  "w": [
+   "",
+   "O sob demanda não garante capacidade reservada e não atende a modelos personalizados.",
+   "A inferência em lote serve para processar grandes volumes sem resposta imediata.",
+   "O Playground é para testar prompts no console."
+  ]
+ },
+ {
+  "id": "i51",
+  "lv": "aif",
+  "t": 12,
+  "k": "s",
+  "s": "Uma seguradora quer que clientes enviem uma foto do carro batido junto com uma descrição em texto, e que um único modelo analise as duas coisas para gerar um relatório inicial.\n\nQual tipo de modelo atende a esse requisito?",
+  "o": [
+   "Um modelo multimodal",
+   "Um modelo de texto apenas",
+   "Um modelo de regressão linear",
+   "Um modelo de clusterização"
+  ],
+  "c": [
+   0
+  ],
+  "e": "Modelos multimodais processam mais de um tipo de dado, como imagem e texto, na mesma requisição.",
+  "w": [
+   "",
+   "Um modelo só de texto não interpreta a foto.",
+   "A regressão linear prevê valores numéricos; não interpreta imagens nem texto.",
+   "A clusterização agrupa dados semelhantes; não gera relatórios."
+  ]
+ },
+ {
+  "id": "i52",
+  "lv": "aif",
+  "t": 12,
+  "k": "s",
+  "s": "Uma agência de publicidade quer gerar imagens originais a partir de descrições em texto, como \"um café em uma praia ao pôr do sol\".\n\nQual tipo de modelo é usado com frequência para essa tarefa?",
+  "o": [
+   "Modelos de difusão",
+   "Modelos de regressão",
+   "Árvores de decisão",
+   "Modelos de clusterização k-means"
+  ],
+  "c": [
+   0
+  ],
+  "e": "Os modelos de difusão geram imagens partindo de ruído e removendo-o aos poucos, guiados pelo texto da descrição.",
+  "w": [
+   "",
+   "A regressão prevê valores numéricos.",
+   "Árvores de decisão classificam ou preveem valores a partir de regras; não geram imagens.",
+   "O k-means agrupa dados, sem gerar conteúdo novo."
+  ]
+ },
+ {
+  "id": "i53",
+  "lv": "aif",
+  "t": 12,
+  "k": "s",
+  "s": "Um diretor pergunta o que diferencia um modelo de fundação de um modelo de machine learning tradicional.\n\nQual descrição está CORRETA?",
+  "o": [
+   "É um modelo grande, pré-treinado em enormes volumes de dados variados, que pode ser adaptado para muitas tarefas diferentes",
+   "É um modelo pequeno treinado para uma única tarefa específica",
+   "É um conjunto de regras escritas manualmente por especialistas",
+   "É um banco de dados que guarda respostas prontas"
+  ],
+  "c": [
+   0
+  ],
+  "e": "Modelos de fundação são treinados em grandes volumes de dados, geralmente sem rótulos, e servem de base para muitas tarefas, como resumo, perguntas e respostas e geração de código.",
+  "w": [
+   "",
+   "Essa descrição é de um modelo tradicional de propósito específico.",
+   "Regras escritas manualmente não são aprendidas a partir de dados.",
+   "Modelos geram respostas; não consultam respostas prontas guardadas."
+  ]
+ },
+ {
+  "id": "i54",
+  "lv": "aif",
+  "t": 12,
+  "k": "s",
+  "s": "Uma equipe de desenvolvimento quer um assistente de IA que gere código, explique trechos, crie testes e ajude a atualizar versões de Java dentro da IDE.\n\nQual serviço da AWS atende a esse requisito?",
+  "o": [
+   "Amazon Q Developer",
+   "Amazon Q Business",
+   "Amazon Comprehend",
+   "Amazon Transcribe"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O Amazon Q Developer é um assistente de IA generativa para desenvolvimento, integrado a IDEs, que gera código, explica, cria testes e ajuda em modernizações.",
+  "w": [
+   "",
+   "O Q Business responde perguntas sobre dados e documentos da empresa, não é focado em desenvolvimento de software.",
+   "O Comprehend analisa texto.",
+   "O Transcribe converte áudio em texto."
+  ]
+ },
+ {
+  "id": "i55",
+  "lv": "aif",
+  "t": 12,
+  "k": "s",
+  "s": "Uma empresa quer escolher entre três modelos do Amazon Bedrock para resumir contratos. Ela quer comparar os modelos com seu próprio conjunto de dados, usando métricas automáticas e também a avaliação de revisores humanos.\n\nQual recurso atende a esse requisito?",
+  "o": [
+   "Avaliação de modelos do Amazon Bedrock (Bedrock Evaluations)",
+   "Amazon Bedrock Guardrails",
+   "Amazon CloudWatch",
+   "AWS Budgets"
+  ],
+  "c": [
+   0
+  ],
+  "e": "As avaliações do Bedrock comparam modelos com conjuntos de dados próprios ou prontos, usando métricas automáticas, um modelo como avaliador ou revisores humanos.",
+  "w": [
+   "",
+   "O Guardrails filtra conteúdo; não compara a qualidade dos modelos.",
+   "O CloudWatch monitora métricas operacionais, como latência e erros.",
+   "O Budgets controla gastos."
+  ]
+ },
+ {
+  "id": "i56",
+  "lv": "aif",
+  "t": 12,
+  "k": "s",
+  "s": "Uma equipe quer medir automaticamente a qualidade de traduções geradas por um modelo, comparando-as com traduções de referência feitas por tradutores humanos.\n\nQual métrica é tradicionalmente usada para essa tarefa?",
+  "o": [
+   "BLEU",
+   "RMSE",
+   "Recall",
+   "Acurácia de clusterização"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O BLEU compara a sobreposição de palavras e sequências entre o texto gerado e as traduções de referência e é muito usado para avaliar tradução automática.",
+  "w": [
+   "",
+   "O RMSE mede erros de previsões numéricas.",
+   "O recall é usado em classificação.",
+   "Não é uma métrica de qualidade de texto gerado."
+  ]
+ },
+ {
+  "id": "i57",
+  "lv": "aif",
+  "t": 12,
+  "k": "s",
+  "s": "Uma empresa usa o maior modelo disponível no Amazon Bedrock para classificar mensagens curtas em 5 categorias. Testes mostraram que um modelo menor tem a mesma qualidade nessa tarefa.\n\nQual é o benefício de trocar para o modelo menor?",
+  "o": [
+   "Reduzir o custo por token e a latência das respostas",
+   "Aumentar a janela de contexto",
+   "Eliminar a necessidade de prompts",
+   "Garantir que o modelo nunca alucine"
+  ],
+  "c": [
+   0
+  ],
+  "e": "Modelos menores costumam custar menos por token e responder mais rápido. Quando a qualidade já atende à tarefa, eles são a escolha mais econômica.",
+  "w": [
+   "",
+   "Modelos menores não têm, por isso, uma janela de contexto maior.",
+   "Todo modelo continua precisando de instruções.",
+   "Nenhum modelo garante ausência de alucinações."
+  ]
+ },
+ {
+  "id": "i58",
+  "lv": "aif",
+  "t": 12,
+  "k": "s",
+  "s": "Uma equipe de cientistas de dados quer implantar um modelo de código aberto pré-treinado em um endpoint na própria conta, com poucos cliques, e depois fazer fine-tuning com dados próprios.\n\nQual recurso atende a esse requisito?",
+  "o": [
+   "Amazon SageMaker JumpStart",
+   "Amazon Q Business",
+   "Amazon Polly",
+   "AWS Artifact"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O SageMaker JumpStart oferece modelos pré-treinados, inclusive de código aberto, que podem ser implantados e ajustados na própria conta com poucos cliques.",
+  "w": [
+   "",
+   "O Q Business é um assistente para dados da empresa, não uma forma de implantar modelos.",
+   "O Polly converte texto em fala.",
+   "O Artifact oferece relatórios de conformidade."
+  ]
+ },
+ {
+  "id": "i59",
+  "lv": "aif",
+  "t": 12,
+  "k": "m",
+  "s": "O assistente de RH de uma empresa às vezes inventa regras que não estão nas políticas internas. A empresa quer reduzir essas respostas inventadas.\n\nQuais ações ajudam a reduzir o problema? (Escolha DUAS.)",
+  "o": [
+   "Usar RAG para fornecer ao modelo os trechos relevantes das políticas internas",
+   "Instruir no prompt que o modelo responda que não sabe quando a informação não estiver no contexto fornecido",
+   "Aumentar a temperature para respostas mais criativas",
+   "Remover o prompt de sistema",
+   "Aumentar o comprimento máximo da resposta"
+  ],
+  "c": [
+   0,
+   1
+  ],
+  "e": "O RAG dá ao modelo a informação correta no momento da resposta, e a instrução de admitir quando não sabe reduz a tendência de preencher lacunas com conteúdo inventado.",
+  "w": [
+   "",
+   "",
+   "Mais aleatoriedade tende a aumentar as respostas inventadas.",
+   "Sem instruções, o modelo tem menos orientação sobre como responder.",
+   "Respostas mais longas não deixam o conteúdo mais correto."
+  ]
+ },
+ {
+  "id": "i60",
+  "lv": "aif",
+  "t": 13,
+  "k": "s",
+  "s": "Um banco precisa explicar a cada cliente por que o pedido de crédito foi negado, mostrando quais fatores mais pesaram na decisão do modelo.\n\nQual princípio de IA responsável está em foco?",
+  "o": [
+   "Explicabilidade",
+   "Escalabilidade",
+   "Latência",
+   "Elasticidade"
+  ],
+  "c": [
+   0
+  ],
+  "e": "A explicabilidade é a capacidade de mostrar como e por que o modelo chegou a uma decisão, por exemplo quais atributos mais influenciaram o resultado.",
+  "w": [
+   "",
+   "É a capacidade de lidar com mais carga, não de explicar decisões.",
+   "É o tempo de resposta.",
+   "É a capacidade de aumentar ou reduzir recursos conforme a demanda."
+  ]
+ },
+ {
+  "id": "i61",
+  "lv": "aif",
+  "t": 13,
+  "k": "s",
+  "s": "Uma empresa vai treinar um modelo com milhares de conversas de atendimento que contêm nomes, CPFs e telefones de clientes. A equipe jurídica exige que esses dados pessoais não sejam usados no treinamento.\n\nQual é a ação MAIS adequada antes do treinamento?",
+  "o": [
+   "Detectar e remover ou mascarar os dados pessoais, por exemplo com a detecção de PII do Amazon Comprehend",
+   "Treinar o modelo com os dados completos e pedir no prompt que ele não revele dados pessoais",
+   "Aumentar o número de épocas de treinamento",
+   "Usar uma instância maior para o treinamento"
+  ],
+  "c": [
+   0
+  ],
+  "e": "Remover ou mascarar dados pessoais antes do treinamento evita que o modelo aprenda e reproduza essas informações. O Comprehend consegue detectar PII em textos.",
+  "w": [
+   "",
+   "O modelo já teria aprendido os dados, e uma instrução no prompt não impede que eles apareçam.",
+   "Treinar por mais tempo não tem relação com a proteção dos dados pessoais.",
+   "O tamanho da instância não protege os dados."
+  ]
+ },
+ {
+  "id": "i62",
+  "lv": "aif",
+  "t": 13,
+  "k": "m",
+  "s": "Uma empresa vai usar o Amazon Bedrock em uma aplicação interna. A segurança exige que só a aplicação consiga chamar um modelo específico e que o tráfego até o Bedrock não passe pela internet pública.\n\nQuais ações atendem a esses requisitos? (Escolha DUAS.)",
+  "o": [
+   "Criar uma política do IAM que permita bedrock:InvokeModel apenas para o modelo aprovado e anexá-la à role da aplicação",
+   "Criar um VPC endpoint de interface (AWS PrivateLink) para o Amazon Bedrock",
+   "Tornar a role da aplicação administradora da conta",
+   "Guardar as chaves de acesso no código da aplicação",
+   "Desativar o AWS CloudTrail para reduzir custos"
+  ],
+  "c": [
+   0,
+   1
+  ],
+  "e": "Uma política do IAM com privilégio mínimo limita quem pode invocar e qual modelo. O endpoint do PrivateLink mantém o tráfego entre a VPC e o Bedrock na rede da AWS, sem passar pela internet pública.",
+  "w": [
+   "",
+   "",
+   "Dá acesso a tudo na conta, o contrário do privilégio mínimo.",
+   "Chaves no código podem vazar; aplicações devem usar roles com credenciais temporárias.",
+   "Remove a auditoria das chamadas, o que piora a governança."
+  ]
+ },
+ {
+  "id": "i63",
+  "lv": "aif",
+  "t": 13,
+  "k": "s",
+  "s": "A equipe de compliance quer guardar o texto dos prompts e das respostas de um modelo do Amazon Bedrock para auditorias futuras.\n\nQual recurso atende a esse requisito?",
+  "o": [
+   "Ativar o registro de invocações de modelo (model invocation logging) do Bedrock, com destino no Amazon S3 ou no CloudWatch Logs",
+   "Usar apenas os eventos de gerenciamento do AWS CloudTrail",
+   "Ativar o AWS Shield Advanced",
+   "Usar o AWS Pricing Calculator"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O model invocation logging do Bedrock grava os dados de entrada e saída das invocações no S3 ou no CloudWatch Logs, permitindo auditar prompts e respostas.",
+  "w": [
+   "",
+   "O CloudTrail registra quem chamou as APIs e quando, mas não guarda o conteúdo completo dos prompts e respostas.",
+   "O Shield protege contra ataques DDoS.",
+   "A Pricing Calculator estima custos."
+  ]
+ },
+ {
+  "id": "i64",
+  "lv": "aif",
+  "t": 13,
+  "k": "s",
+  "s": "Um modelo de previsão de inadimplência funcionou bem por um ano, mas o perfil dos clientes mudou depois de uma crise econômica e a precisão começou a cair.\n\nQual serviço ajuda a detectar automaticamente esse tipo de mudança nos dados de produção?",
+  "o": [
+   "Amazon SageMaker Model Monitor",
+   "Amazon SageMaker Ground Truth",
+   "Amazon Polly",
+   "AWS Artifact"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O SageMaker Model Monitor compara continuamente os dados e as previsões de produção com uma referência e alerta sobre desvios, como a deriva de dados.",
+  "w": [
+   "",
+   "O Ground Truth serve para rotular dados.",
+   "O Polly converte texto em fala.",
+   "O Artifact oferece relatórios de conformidade."
+  ]
+ },
+ {
+  "id": "i65",
+  "lv": "aif",
+  "t": 13,
+  "k": "m",
+  "s": "Uma empresa vai criar um modelo para triagem de currículos e quer evitar que ele trate candidatos de forma injusta.\n\nQuais práticas de IA responsável ajudam a atingir esse objetivo? (Escolha DUAS.)",
+  "o": [
+   "Usar dados de treinamento diversos e representativos dos diferentes grupos de candidatos",
+   "Manter a revisão humana nas decisões que afetam os candidatos e monitorar os resultados por grupo",
+   "Usar só dados de contratações de um único grupo de candidatos",
+   "Esconder dos recrutadores como o modelo foi treinado",
+   "Aumentar o tamanho do modelo"
+  ],
+  "c": [
+   0,
+   1
+  ],
+  "e": "Dados representativos reduzem o viés aprendido pelo modelo, e a revisão humana com monitoramento por grupo ajuda a identificar e corrigir resultados injustos.",
+  "w": [
+   "",
+   "",
+   "Dados de um único grupo tendem a reproduzir e ampliar vieses.",
+   "A falta de transparência dificulta identificar e corrigir problemas.",
+   "Modelos maiores não eliminam o viés dos dados."
+  ]
+ },
+ {
+  "id": "i66",
+  "lv": "aif",
+  "t": 13,
+  "k": "s",
+  "s": "Um cliente pediu os relatórios de conformidade da AWS, como as certificações ISO, para avaliar o uso de serviços de IA da AWS na empresa.\n\nOnde a empresa obtém esses relatórios?",
+  "o": [
+   "AWS Artifact",
+   "Amazon Bedrock Guardrails",
+   "Amazon SageMaker Clarify",
+   "AWS Trusted Advisor"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O AWS Artifact dá acesso sob demanda aos relatórios de conformidade e certificações da AWS.",
+  "w": [
+   "",
+   "O Guardrails filtra o conteúdo das aplicações; não fornece relatórios de conformidade.",
+   "O Clarify detecta viés e explica previsões de modelos.",
+   "O Trusted Advisor dá recomendações de boas práticas para a conta."
+  ]
  }
 ]

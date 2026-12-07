@@ -694,5 +694,842 @@
    "O Lambda tem limite de 15 minutos por execução.",
    "É a opção mais cara e serve a requisitos de licença."
   ]
+ },
+ {
+  "id": "p31",
+  "lv": "sap",
+  "t": 0,
+  "k": "s",
+  "s": "Uma empresa tem uma conta de rede central e 40 contas de aplicação. A equipe de rede quer criar e administrar as VPCs, sub-redes, rotas e conexões em um só lugar, mas as equipes de aplicação devem conseguir lançar instâncias e bancos nessas sub-redes nas próprias contas. A empresa quer evitar o custo e a complexidade de conectar 40 VPCs.\n\nQual solução atende a esses requisitos?",
+  "o": [
+   "Compartilhar as sub-redes da VPC central com as contas de aplicação usando o AWS Resource Access Manager (VPC sharing)",
+   "Criar uma VPC em cada conta e conectar todas por VPC peering",
+   "Dar às equipes de aplicação acesso de administrador na conta de rede",
+   "Criar uma VPC em cada conta com os mesmos blocos CIDR"
+  ],
+  "c": [
+   0
+  ],
+  "e": "No VPC sharing, a conta dona da VPC compartilha sub-redes pelo RAM. As contas participantes criam seus recursos nessas sub-redes, enquanto a rede continua sob controle da equipe central, sem precisar conectar várias VPCs.",
+  "w": [
+   "",
+   "Gera dezenas de conexões para manter, e o peering não é transitivo.",
+   "Mistura as responsabilidades e dá permissões excessivas às equipes.",
+   "CIDRs repetidos impediriam a comunicação entre as VPCs no futuro."
+  ]
+ },
+ {
+  "id": "p32",
+  "lv": "sap",
+  "t": 0,
+  "k": "m",
+  "s": "Uma empresa tem 30 VPCs conectadas a um AWS Transit Gateway, cada uma com seus próprios NAT gateways. A segurança agora exige inspecionar todo o tráfego de saída para a internet em um ponto central, e o FinOps quer reduzir o número de NAT gateways.\n\nQuais ações atendem a esses requisitos? (Escolha DUAS.)",
+  "o": [
+   "Criar uma VPC de saída central com NAT gateways e o AWS Network Firewall, conectada ao transit gateway",
+   "Remover os NAT gateways das VPCs de aplicação e apontar a rota padrão delas para o transit gateway",
+   "Adicionar um internet gateway em cada VPC de aplicação",
+   "Criar VPC peering entre todas as VPCs",
+   "Instalar um proxy em cada instância"
+  ],
+  "c": [
+   0,
+   1
+  ],
+  "e": "Com uma VPC de saída central, todo o tráfego para a internet passa pelo transit gateway até o firewall e os NAT gateways centrais, o que permite inspecionar em um ponto só e reduzir a quantidade de NAT gateways.",
+  "w": [
+   "",
+   "",
+   "Daria saída direta à internet em cada VPC, sem passar pela inspeção central.",
+   "O peering não é transitivo e não leva o tráfego até um ponto central de saída.",
+   "Seria difícil de manter e não garante que todo o tráfego seja inspecionado."
+  ]
+ },
+ {
+  "id": "p33",
+  "lv": "sap",
+  "t": 0,
+  "k": "s",
+  "s": "Uma empresa usa um AWS Direct Connect para seus sistemas críticos. Uma nova regra de compliance exige que todo o tráfego entre o data center e a AWS seja criptografado em trânsito, sem abrir mão do Direct Connect.\n\nQual solução atende a esse requisito?",
+  "o": [
+   "Estabelecer uma AWS Site-to-Site VPN sobre o Direct Connect ou usar MACsec nas conexões que suportam esse recurso",
+   "Ativar a criptografia padrão do Amazon EBS",
+   "Trocar o Direct Connect por uma conexão pela internet sem VPN",
+   "Usar o AWS Certificate Manager nas instâncias do data center"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O Direct Connect não criptografa o tráfego por padrão. Uma VPN IPsec sobre o Direct Connect ou o MACsec, em conexões dedicadas compatíveis, adicionam criptografia mantendo o caminho dedicado.",
+  "w": [
+   "",
+   "Protege os dados guardados nos volumes, não o tráfego em trânsito.",
+   "Perde o Direct Connect e não criptografa o tráfego.",
+   "Certificados não criptografam automaticamente todo o tráfego de rede entre os ambientes."
+  ]
+ },
+ {
+  "id": "p34",
+  "lv": "sap",
+  "t": 0,
+  "k": "s",
+  "s": "Uma empresa vai migrar um servidor de arquivos Windows de 40 TB, com permissões NTFS, para o Amazon FSx for Windows File Server. Durante algumas semanas os usuários continuarão usando o servidor antigo, e a troca final deve copiar só o que mudou.\n\nQual solução atende a esses requisitos?",
+  "o": [
+   "Usar o AWS DataSync para copiar os dados e as permissões para o FSx, com execuções incrementais até a troca final",
+   "Copiar os arquivos manualmente com o Windows Explorer",
+   "Usar o AWS Snowball Edge para cada mudança diária",
+   "Usar o Amazon S3 File Gateway como destino final"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O DataSync copia dados de compartilhamentos SMB para o FSx for Windows preservando as permissões, e as execuções seguintes transferem apenas o que mudou.",
+  "w": [
+   "",
+   "É lento, sujeito a erros e não copia só as mudanças.",
+   "O Snowball serve para cargas em lote; não para sincronizações diárias.",
+   "O destino seria o S3, não o servidor de arquivos Windows exigido."
+  ]
+ },
+ {
+  "id": "p35",
+  "lv": "sap",
+  "t": 0,
+  "k": "s",
+  "s": "Uma empresa tem VPCs em us-east-1, us-west-2 e eu-west-1 e quer que um único AWS Direct Connect, contratado em São Paulo, acesse todas elas.\n\nQual solução atende a esse requisito?",
+  "o": [
+   "Criar um Direct Connect gateway e associá-lo aos virtual private gateways ou transit gateways das Regiões",
+   "Contratar um Direct Connect em cada Região",
+   "Criar VPC peering entre as VPCs e o data center",
+   "Usar o Amazon CloudFront para encaminhar o tráfego"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O Direct Connect gateway é um recurso global que permite que uma conexão Direct Connect alcance VPCs em várias Regiões.",
+  "w": [
+   "",
+   "Funciona, mas aumenta muito o custo sem necessidade.",
+   "O peering conecta VPCs entre si, não o data center.",
+   "O CloudFront entrega conteúdo; não conecta redes."
+  ]
+ },
+ {
+  "id": "p36",
+  "lv": "sap",
+  "t": 0,
+  "k": "s",
+  "s": "Após várias aquisições, uma empresa descobriu blocos CIDR sobrepostos entre VPCs, o que está impedindo a interconexão de redes. Ela tem centenas de contas e quer planejar, alocar e acompanhar os endereços IP de forma central para evitar novos conflitos.\n\nQual solução atende a esse requisito?",
+  "o": [
+   "Usar o Amazon VPC IP Address Manager (IPAM) integrado ao AWS Organizations, com pools de endereços por Região e ambiente",
+   "Manter uma planilha compartilhada com os CIDRs",
+   "Usar o mesmo CIDR em todas as VPCs",
+   "Usar o AWS Config para apagar as VPCs com conflito"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O IPAM organiza os endereços em pools, aloca CIDRs sem sobreposição para as contas e acompanha o uso em toda a organização.",
+  "w": [
+   "",
+   "É manual e propensa a erros com centenas de contas.",
+   "Garantiria a sobreposição entre todas as VPCs.",
+   "Apagar VPCs não resolve o planejamento e afetaria as aplicações."
+  ]
+ },
+ {
+  "id": "p37",
+  "lv": "sap",
+  "t": 0,
+  "k": "s",
+  "s": "Uma empresa vai migrar para a AWS uma aplicação que usa um broker RabbitMQ on-premises. O prazo é curto, e a equipe não pode alterar o código que usa o protocolo AMQP.\n\nQual solução atende a esses requisitos com o MENOR esforço?",
+  "o": [
+   "Migrar o broker para o Amazon MQ for RabbitMQ",
+   "Reescrever a aplicação para usar o Amazon SQS",
+   "Reescrever a aplicação para usar o Amazon Kinesis Data Streams",
+   "Instalar o RabbitMQ em instâncias do EC2 sem alta disponibilidade"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O Amazon MQ oferece brokers RabbitMQ gerenciados, compatíveis com os protocolos atuais, permitindo migrar sem alterar o código.",
+  "w": [
+   "",
+   "Exigiria reescrever a integração, o que o prazo não permite.",
+   "Também exigiria reescrever a aplicação.",
+   "Manteria a operação do broker com a empresa e criaria um ponto único de falha."
+  ]
+ },
+ {
+  "id": "p38",
+  "lv": "sap",
+  "t": 0,
+  "k": "s",
+  "s": "Uma empresa vai migrar um banco MySQL que roda em uma VM on-premises. Ela quer parar de cuidar de backups, patches e failover, mas sem reescrever a aplicação nem mudar o mecanismo de banco.\n\nQual estratégia de migração descreve essa abordagem?",
+  "o": [
+   "Redefinir a plataforma (replatform), movendo o banco para o Amazon RDS for MySQL",
+   "Redefinir a hospedagem (rehost), movendo a VM para o EC2",
+   "Refatorar (refactor), reescrevendo para o Amazon DynamoDB",
+   "Reter (retain), mantendo o banco on-premises"
+  ],
+  "c": [
+   0
+  ],
+  "e": "No replatform, a aplicação ganha uma otimização na nuvem sem mudar o núcleo. Aqui, o banco vai para um serviço gerenciado com o mesmo mecanismo.",
+  "w": [
+   "",
+   "A empresa continuaria cuidando de backups, patches e failover.",
+   "Exigiria reescrever a aplicação.",
+   "Manteria todo o trabalho operacional atual."
+  ]
+ },
+ {
+  "id": "p39",
+  "lv": "sap",
+  "t": 0,
+  "k": "s",
+  "s": "A segurança de uma empresa exige que todo o tráfego entre VPCs e de saída para a internet passe por firewalls de um fornecedor específico, com alta disponibilidade e escalabilidade transparentes.\n\nQual solução atende a esse requisito?",
+  "o": [
+   "Implantar os firewalls atrás de um Gateway Load Balancer e direcionar o tráfego por endpoints do Gateway Load Balancer",
+   "Instalar o firewall em uma única instância grande do EC2",
+   "Usar apenas security groups",
+   "Colocar os firewalls atrás de um Application Load Balancer"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O Gateway Load Balancer distribui o tráfego entre appliances de terceiros de forma transparente, com escalabilidade e verificações de integridade.",
+  "w": [
+   "",
+   "Cria um ponto único de falha e um limite de capacidade.",
+   "Security groups não substituem a inspeção dos firewalls exigidos.",
+   "O ALB trabalha com HTTP e HTTPS e não é feito para inserir appliances de forma transparente no caminho de rede."
+  ]
+ },
+ {
+  "id": "p40",
+  "lv": "sap",
+  "t": 1,
+  "k": "s",
+  "s": "Os desenvolvedores de uma empresa precisam criar roles do IAM para suas funções do AWS Lambda, mas a segurança teme que eles criem roles com mais permissões do que eles próprios têm.\n\nQual solução permite a autonomia sem risco de escalonamento de privilégios?",
+  "o": [
+   "Permitir a criação de roles apenas quando um limite de permissões (permissions boundary) específico for anexado à nova role",
+   "Dar aos desenvolvedores a política AdministratorAccess",
+   "Proibir os desenvolvedores de criar roles e abrir um chamado para cada uma",
+   "Revisar as roles criadas uma vez por mês"
+  ],
+  "c": [
+   0
+  ],
+  "e": "Um permissions boundary define o máximo de permissões que uma role pode ter. Exigindo o boundary na criação, os desenvolvedores criam roles, mas nunca além do limite definido.",
+  "w": [
+   "",
+   "Permitiria qualquer coisa, inclusive o escalonamento.",
+   "Elimina a autonomia e cria um gargalo.",
+   "Só detecta o problema depois que ele já aconteceu."
+  ]
+ },
+ {
+  "id": "p41",
+  "lv": "sap",
+  "t": 1,
+  "k": "s",
+  "s": "Uma empresa com 70 contas usa regras do AWS Config em todas elas. A equipe de compliance quer ver, em um único painel, o estado de conformidade de todas as contas e Regiões.\n\nQual solução atende a esse requisito?",
+  "o": [
+   "Criar um agregador do AWS Config na conta de administrador delegado, com a organização inteira como origem",
+   "Entrar em cada conta e exportar os relatórios",
+   "Usar o AWS CloudTrail Lake",
+   "Criar um painel do CloudWatch por conta"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O agregador do Config reúne os dados de configuração e de conformidade de várias contas e Regiões em uma conta central.",
+  "w": [
+   "",
+   "É manual e não escala com 70 contas.",
+   "Consulta eventos de API, não o estado de conformidade das regras do Config.",
+   "Não centraliza a conformidade e exigiria um painel por conta."
+  ]
+ },
+ {
+  "id": "p42",
+  "lv": "sap",
+  "t": 1,
+  "k": "s",
+  "s": "Uma empresa tem 300 projetos, e cada desenvolvedor só pode acessar os recursos do próprio projeto. Criar uma política do IAM por projeto ficou impossível de manter.\n\nQual abordagem resolve o problema?",
+  "o": [
+   "Usar controle de acesso baseado em atributos (ABAC), com uma tag de projeto nos usuários e nos recursos e uma condição que compare as duas",
+   "Criar uma conta AWS por desenvolvedor",
+   "Dar a todos os desenvolvedores acesso de leitura e escrita em tudo",
+   "Usar uma lista de controle de acesso em cada recurso"
+  ],
+  "c": [
+   0
+  ],
+  "e": "No ABAC, uma única política compara a tag do usuário, por exemplo aws:PrincipalTag/projeto, com a tag do recurso. Novos projetos não exigem novas políticas, apenas tags.",
+  "w": [
+   "",
+   "Multiplica o número de contas e não resolve o acesso por projeto.",
+   "Viola o privilégio mínimo.",
+   "Poucos serviços usam ACLs, e elas seriam ainda mais difíceis de manter."
+  ]
+ },
+ {
+  "id": "p43",
+  "lv": "sap",
+  "t": 1,
+  "k": "s",
+  "s": "Funcionários acessam aplicações web internas pela VPN corporativa. A segurança quer substituir a VPN por um acesso baseado em identidade e na postura do dispositivo, avaliado a cada requisição.\n\nQual serviço atende a esse requisito?",
+  "o": [
+   "AWS Verified Access",
+   "AWS Site-to-Site VPN",
+   "Amazon Cognito user pools",
+   "AWS Shield Advanced"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O Verified Access dá acesso a aplicações internas sem VPN, avaliando cada requisição com base na identidade do usuário e na postura do dispositivo, seguindo princípios de confiança zero.",
+  "w": [
+   "",
+   "É justamente a VPN que se quer substituir.",
+   "O Cognito gerencia usuários de aplicações, mas não avalia a postura do dispositivo nem protege aplicações internas sem VPN.",
+   "O Shield protege contra DDoS."
+  ]
+ },
+ {
+  "id": "p44",
+  "lv": "sap",
+  "t": 1,
+  "k": "s",
+  "s": "Um bucket do Amazon S3 com dados compartilhados deve ser acessível por qualquer conta da organização da empresa, inclusive as que forem criadas no futuro, mas por nenhuma conta de fora.\n\nQual solução atende a esse requisito com o MENOR esforço de manutenção?",
+  "o": [
+   "Usar na política do bucket uma condição aws:PrincipalOrgID com o ID da organização",
+   "Listar todos os IDs de conta na política do bucket e atualizá-la a cada nova conta",
+   "Tornar o bucket público",
+   "Criar um usuário do IAM compartilhado por todas as contas"
+  ],
+  "c": [
+   0
+  ],
+  "e": "A condição aws:PrincipalOrgID permite o acesso a qualquer principal de contas da organização, sem precisar listar as contas, inclusive as futuras.",
+  "w": [
+   "",
+   "Exige atualizar a política a cada nova conta.",
+   "Permitiria o acesso a qualquer pessoa.",
+   "Credenciais compartilhadas são inseguras e difíceis de auditar."
+  ]
+ },
+ {
+  "id": "p45",
+  "lv": "sap",
+  "t": 1,
+  "k": "s",
+  "s": "Uma empresa replica dados criptografados com o AWS KMS entre us-east-1 e eu-west-1 e quer descriptografá-los na outra Região sem chamar o KMS da Região de origem e sem recriptografar os dados.\n\nQual solução atende a esse requisito?",
+  "o": [
+   "Usar chaves multi-Região do KMS, com uma chave primária e uma réplica com o mesmo material criptográfico",
+   "Usar a mesma chave de Região única nas duas Regiões",
+   "Exportar a chave do KMS e importá-la manualmente",
+   "Desativar a criptografia durante a replicação"
+  ],
+  "c": [
+   0
+  ],
+  "e": "Chaves multi-Região têm o mesmo ID de chave e o mesmo material em várias Regiões, permitindo descriptografar em outra Região sem chamar a Região de origem.",
+  "w": [
+   "",
+   "Uma chave de Região única só pode ser usada na sua Região.",
+   "As chaves do KMS não podem ser exportadas.",
+   "Violaria a exigência de proteger os dados."
+  ]
+ },
+ {
+  "id": "p46",
+  "lv": "sap",
+  "t": 2,
+  "k": "s",
+  "s": "Uma aplicação global grava e lê objetos em buckets do Amazon S3 em duas Regiões, com replicação bidirecional. A empresa quer um único endpoint global que encaminhe cada requisição para o bucket mais próximo e permita redirecionar o tráfego se uma Região falhar.\n\nQual solução atende a esses requisitos?",
+  "o": [
+   "Usar um S3 Multi-Region Access Point com controles de failover",
+   "Usar o Amazon Route 53 com roteamento por latência para os endpoints dos buckets",
+   "Usar o S3 Transfer Acceleration",
+   "Usar um único bucket em us-east-1"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O Multi-Region Access Point oferece um endpoint global que encaminha as requisições ao bucket mais próximo pela rede da AWS e permite failover entre as Regiões.",
+  "w": [
+   "",
+   "O DNS dos endpoints de bucket não oferece esse roteamento integrado nem controles de failover para o S3.",
+   "Acelera uploads para um bucket, mas não escolhe entre buckets nem faz failover.",
+   "Não atende ao requisito de várias Regiões."
+  ]
+ },
+ {
+  "id": "p47",
+  "lv": "sap",
+  "t": 2,
+  "k": "s",
+  "s": "Uma plataforma de jogos usa o Amazon ElastiCache for Redis OSS em us-east-1 para rankings. Jogadores na Europa sofrem com latência nas leituras, e a empresa quer leituras locais em eu-west-1 e capacidade de recuperação se us-east-1 falhar.\n\nQual solução atende a esses requisitos?",
+  "o": [
+   "Usar o ElastiCache Global Datastore com um cluster secundário em eu-west-1",
+   "Criar um cluster independente em eu-west-1 e escrever nos dois pela aplicação",
+   "Usar o Amazon CloudFront na frente do ElastiCache",
+   "Aumentar o tamanho dos nós em us-east-1"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O Global Datastore replica um cluster para outra Região com baixa latência, permite leituras locais no secundário e pode promovê-lo em caso de falha.",
+  "w": [
+   "",
+   "Gravações duplicadas pela aplicação podem deixar os dados inconsistentes.",
+   "O CloudFront não fica na frente de um cache Redis.",
+   "Não reduz a latência de rede entre os continentes."
+  ]
+ },
+ {
+  "id": "p48",
+  "lv": "sap",
+  "t": 3,
+  "k": "s",
+  "s": "Fotógrafos do mundo todo enviam arquivos de 2 a 5 GB para um bucket do Amazon S3 em us-east-1. Os uploads da Ásia e da Austrália são lentos e falham com frequência.\n\nQual combinação MAIS melhora os uploads?",
+  "o": [
+   "Ativar o S3 Transfer Acceleration e usar upload multipart",
+   "Criar um bucket em cada continente sem replicação",
+   "Usar o Amazon CloudFront só para downloads",
+   "Aumentar o número de prefixos no bucket"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O Transfer Acceleration leva os uploads à rede da AWS pelos locais de borda mais próximos, e o upload multipart envia as partes em paralelo, reenviando só as que falham.",
+  "w": [
+   "",
+   "Os arquivos ficariam espalhados e o processamento central precisaria de outra solução.",
+   "Não ajuda os uploads.",
+   "Prefixos ajudam com taxas muito altas de requisições, não com a latência de longa distância."
+  ]
+ },
+ {
+  "id": "p49",
+  "lv": "sap",
+  "t": 3,
+  "k": "s",
+  "s": "Um site usa o Amazon CloudFront e precisa redirecionar usuários conforme o país e adicionar cabeçalhos de segurança em todas as respostas, com milhões de requisições por segundo e o menor custo possível.\n\nQual solução atende a esses requisitos?",
+  "o": [
+   "Usar CloudFront Functions nos eventos de viewer request e viewer response",
+   "Usar o Lambda@Edge nos eventos de origin request",
+   "Fazer o redirecionamento e os cabeçalhos na aplicação de origem",
+   "Usar uma função do AWS Lambda regional chamada pela origem"
+  ],
+  "c": [
+   0
+  ],
+  "e": "As CloudFront Functions rodam nos locais de borda, com latência de submilissegundos e custo baixo, e são indicadas para lógica leve, como redirecionamentos e manipulação de cabeçalhos.",
+  "w": [
+   "",
+   "O Lambda@Edge é mais caro e mais lento para lógica leve, e o evento de origem só roda quando não há cache.",
+   "Cada requisição precisaria ir até a origem, perdendo o benefício da borda.",
+   "Aumentaria a latência e o custo."
+  ]
+ },
+ {
+  "id": "p50",
+  "lv": "sap",
+  "t": 3,
+  "k": "s",
+  "s": "Uma aplicação de catálogo lê itens de uma tabela do Amazon DynamoDB milhões de vezes por segundo. A latência de milissegundos não é mais suficiente, e o requisito agora é de microssegundos para leituras, sem mudar muito o código.\n\nQual solução atende a esse requisito?",
+  "o": [
+   "Usar o DynamoDB Accelerator (DAX) como cache compatível com a API do DynamoDB",
+   "Aumentar a capacidade de leitura da tabela",
+   "Usar leituras fortemente consistentes",
+   "Criar índices secundários globais"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O DAX é um cache em memória compatível com a API do DynamoDB, que reduz a latência de leitura para microssegundos com poucas mudanças no código.",
+  "w": [
+   "",
+   "Mais capacidade não reduz a latência abaixo dos milissegundos.",
+   "Leituras fortemente consistentes não são mais rápidas.",
+   "Índices criam novos padrões de acesso, não reduzem a latência."
+  ]
+ },
+ {
+  "id": "p51",
+  "lv": "sap",
+  "t": 3,
+  "k": "s",
+  "s": "Cinco aplicações diferentes consomem o mesmo stream do Amazon Kinesis Data Streams. Os consumidores estão disputando a taxa de leitura de 2 MB/s por shard e sofrendo atrasos.\n\nQual solução dá a cada consumidor sua própria taxa de leitura?",
+  "o": [
+   "Registrar os consumidores com enhanced fan-out",
+   "Aumentar o período de retenção do stream",
+   "Diminuir o número de shards",
+   "Trocar o stream por uma fila padrão do SQS"
+  ],
+  "c": [
+   0
+  ],
+  "e": "Com enhanced fan-out, cada consumidor registrado recebe sua própria taxa de 2 MB/s por shard, com entrega por push e menor latência.",
+  "w": [
+   "",
+   "A retenção não aumenta a taxa de leitura.",
+   "Reduziria ainda mais a capacidade.",
+   "Uma fila entrega cada mensagem a um só consumidor e não serve para vários consumidores independentes."
+  ]
+ },
+ {
+  "id": "p52",
+  "lv": "sap",
+  "t": 3,
+  "k": "s",
+  "s": "Um banco de dados relacional de um app de eventos fica quase ocioso durante a semana e recebe picos enormes e imprevisíveis quando os ingressos são liberados. A empresa usa o Aurora PostgreSQL e quer que a capacidade acompanhe a carga em segundos, pagando pelo que usar.\n\nQual solução atende a esses requisitos?",
+  "o": [
+   "Usar instâncias do Amazon Aurora Serverless v2",
+   "Usar a maior classe de instância provisionada o tempo todo",
+   "Trocar o banco por arquivos CSV no Amazon S3",
+   "Criar réplicas de leitura manualmente antes de cada evento"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O Aurora Serverless v2 ajusta a capacidade em pequenos incrementos e em segundos, conforme a carga, e cobra pela capacidade usada.",
+  "w": [
+   "",
+   "Paga pelo pico o tempo todo.",
+   "Não atende a uma aplicação transacional relacional.",
+   "Exige trabalho manual, e os picos são imprevisíveis."
+  ]
+ },
+ {
+  "id": "p53",
+  "lv": "sap",
+  "t": 3,
+  "k": "s",
+  "s": "Uma empresa de engenharia roda simulações de alto desempenho que leem centenas de terabytes guardados no Amazon S3 com altíssima taxa de transferência, a partir de milhares de núcleos ao mesmo tempo.\n\nQual solução de armazenamento é a MAIS adequada?",
+  "o": [
+   "Amazon FSx for Lustre vinculado ao bucket do S3",
+   "Amazon EFS com modo de performance padrão",
+   "Volumes do Amazon EBS gp3 anexados a cada instância",
+   "Amazon S3 Glacier Flexible Retrieval"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O FSx for Lustre é um sistema de arquivos paralelo de alto desempenho para cargas de HPC e pode ser vinculado ao S3, carregando os dados sob demanda.",
+  "w": [
+   "",
+   "O EFS é compartilhado, mas não foi feito para o desempenho paralelo de HPC nessa escala.",
+   "Cada volume pertence a uma instância; não forma um sistema de arquivos paralelo compartilhado.",
+   "É armazenamento de arquivamento, com recuperação demorada."
+  ]
+ },
+ {
+  "id": "p54",
+  "lv": "sap",
+  "t": 4,
+  "k": "m",
+  "s": "Uma empresa tem 50 contas e precisa mostrar mensalmente o custo de cada unidade de negócio, que usa várias contas e tags diferentes, e permitir análises detalhadas em SQL.\n\nQuais ações atendem a esses requisitos? (Escolha DUAS.)",
+  "o": [
+   "Criar AWS Cost Categories que agrupem contas e tags por unidade de negócio",
+   "Configurar o AWS Data Exports para o Amazon S3 e consultar os dados com o Amazon Athena",
+   "Usar o AWS Pricing Calculator todo mês",
+   "Criar um orçamento do AWS Budgets por conta",
+   "Ativar o AWS Trusted Advisor"
+  ],
+  "c": [
+   0,
+   1
+  ],
+  "e": "As Cost Categories mapeiam contas, tags e serviços para as unidades de negócio. O Data Exports entrega os dados detalhados de custo e uso no S3, onde o Athena permite consultas em SQL.",
+  "w": [
+   "",
+   "",
+   "Estima custos futuros; não mostra os gastos reais.",
+   "Avisa quando um limite é ultrapassado, mas não divide os custos por unidade de negócio.",
+   "Dá recomendações, mas não organiza os custos por unidade."
+  ]
+ },
+ {
+  "id": "p55",
+  "lv": "sap",
+  "t": 4,
+  "k": "s",
+  "s": "Uma empresa tem milhares de buckets do Amazon S3 em 80 contas. O FinOps quer descobrir quais buckets têm uploads multipart incompletos, quais não têm regras de ciclo de vida e como o armazenamento cresce em toda a organização.\n\nQual solução atende a esse requisito?",
+  "o": [
+   "Ativar o Amazon S3 Storage Lens no nível da organização",
+   "Listar os objetos de cada bucket com a AWS CLI",
+   "Usar o AWS Pricing Calculator",
+   "Ativar o versionamento em todos os buckets"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O Storage Lens dá uma visão de uso e atividade do S3 em toda a organização, com métricas como uploads incompletos e recomendações de otimização de custo.",
+  "w": [
+   "",
+   "Seria lento e não escala para milhares de buckets.",
+   "Estima custos; não analisa o uso real.",
+   "Tende a aumentar o custo."
+  ]
+ },
+ {
+  "id": "p56",
+  "lv": "sap",
+  "t": 4,
+  "k": "s",
+  "s": "Uma empresa roda centenas de microsserviços em Java e Node.js em instâncias x86 do Amazon EC2 e quer reduzir custo e melhorar o desempenho por dólar sem trocar de linguagem.\n\nQual opção é a MAIS indicada para avaliar?",
+  "o": [
+   "Migrar para instâncias com processadores AWS Graviton, baseados em Arm",
+   "Migrar para instâncias com GPU",
+   "Trocar as instâncias por hosts dedicados",
+   "Desativar o Auto Scaling"
+  ],
+  "c": [
+   0
+  ],
+  "e": "As instâncias Graviton costumam oferecer melhor relação entre preço e desempenho. Java e Node.js rodam em Arm, geralmente com poucas mudanças.",
+  "w": [
+   "",
+   "GPUs são caras e desnecessárias para esses serviços.",
+   "Hosts dedicados aumentam o custo.",
+   "Manteria capacidade fixa, provavelmente maior que a necessária."
+  ]
+ },
+ {
+  "id": "p57",
+  "lv": "sap",
+  "t": 4,
+  "k": "s",
+  "s": "Uma empresa roda no Amazon ECS com Fargate tarefas de processamento de filas que toleram interrupções e podem ser reiniciadas a qualquer momento. Ela quer reduzir o custo dessas tarefas sem gerenciar servidores.\n\nQual solução atende a esses requisitos?",
+  "o": [
+   "Usar o Fargate Spot por meio de uma estratégia de provedores de capacidade no serviço do ECS",
+   "Migrar as tarefas para instâncias sob demanda do EC2",
+   "Comprar Reserved Instances do EC2",
+   "Aumentar o tamanho das tarefas"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O Fargate Spot roda tarefas em capacidade ociosa com grande desconto, e as tarefas podem ser interrompidas com aviso, o que combina com cargas tolerantes.",
+  "w": [
+   "",
+   "Exigiria gerenciar instâncias e não reduziria o custo.",
+   "Reserved Instances não se aplicam ao Fargate e exigiriam gerenciar servidores.",
+   "Aumentaria o custo."
+  ]
+ },
+ {
+  "id": "p58",
+  "lv": "sap",
+  "t": 4,
+  "k": "s",
+  "s": "Um site entrega diretamente de um bucket do Amazon S3 50 TB de vídeos por mês para usuários do mundo todo, e o custo de transferência de dados para a internet está alto.\n\nQual mudança MAIS ajuda a reduzir o custo e melhorar a entrega?",
+  "o": [
+   "Colocar o Amazon CloudFront na frente do bucket, já que a transferência do S3 para o CloudFront não é cobrada e o conteúdo fica em cache perto dos usuários",
+   "Ativar o S3 Transfer Acceleration",
+   "Mover os vídeos para o S3 Glacier",
+   "Replicar o bucket para todas as Regiões"
+  ],
+  "c": [
+   0
+  ],
+  "e": "Com o CloudFront, os vídeos são servidos dos locais de borda, a transferência do S3 para o CloudFront não tem custo, e a entrega para a internet pelo CloudFront costuma sair mais barata.",
+  "w": [
+   "",
+   "Acelera uploads e cobra a mais; não reduz o custo de entrega.",
+   "Os vídeos ficariam lentos ou indisponíveis para visualização imediata.",
+   "Multiplicaria o custo de armazenamento e de replicação."
+  ]
+ },
+ {
+  "id": "p59",
+  "lv": "sap",
+  "t": 5,
+  "k": "s",
+  "s": "Uma empresa usa o Amazon RDS for PostgreSQL em us-east-1 e precisa de uma opção barata de recuperação de desastres em us-west-2, com RPO de minutos e RTO de algumas horas. Ela não quer pagar por uma instância parada na outra Região.\n\nQual solução atende a esses requisitos?",
+  "o": [
+   "Ativar a replicação entre Regiões dos backups automáticos do RDS para us-west-2 e restaurar para um ponto no tempo quando necessário",
+   "Criar uma réplica de leitura entre Regiões",
+   "Fazer um snapshot manual por mês",
+   "Usar o Multi-AZ na Região principal"
+  ],
+  "c": [
+   0
+  ],
+  "e": "A replicação dos backups automáticos copia snapshots e logs de transação para outra Região, permitindo restaurar para um ponto no tempo com RPO de minutos, sem manter uma instância ligada lá.",
+  "w": [
+   "",
+   "Atende, mas a réplica é uma instância ligada o tempo todo, o que a empresa quer evitar.",
+   "Geraria um RPO de até um mês.",
+   "Não protege contra a falha da Região inteira."
+  ]
+ },
+ {
+  "id": "p60",
+  "lv": "sap",
+  "t": 5,
+  "k": "s",
+  "s": "Uma empresa tem centenas de volumes do Amazon EBS com tags de produção e precisa de snapshots diários, guardados por 30 dias, com uma cópia em outra Região, sem scripts.\n\nQual solução atende a esses requisitos?",
+  "o": [
+   "Criar uma política do Amazon Data Lifecycle Manager baseada em tags, com agendamento diário, retenção de 30 dias e cópia entre Regiões",
+   "Criar um script em uma instância do EC2 que chame a API de snapshots",
+   "Ativar o Multi-Attach nos volumes",
+   "Copiar os dados para o Amazon EFS manualmente"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O Data Lifecycle Manager cria, retém e copia snapshots do EBS automaticamente, selecionando os volumes por tags.",
+  "w": [
+   "",
+   "Exige manter scripts e servidores.",
+   "O Multi-Attach permite anexar o volume a várias instâncias; não faz backup.",
+   "É manual e não é backup dos volumes."
+  ]
+ },
+ {
+  "id": "p61",
+  "lv": "sap",
+  "t": 5,
+  "k": "s",
+  "s": "Após um incidente em que credenciais de administrador foram comprometidas, a diretoria exige que os backups fiquem em uma conta separada e isolada, que os administradores das contas de produção não conseguem acessar.\n\nQual solução atende a esse requisito?",
+  "o": [
+   "Configurar o AWS Backup para copiar os pontos de recuperação para um cofre em uma conta de backup dedicada da organização",
+   "Guardar os backups em outro bucket da mesma conta",
+   "Ativar o versionamento nos buckets de produção",
+   "Criar snapshots manuais toda semana na mesma conta"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O AWS Backup pode copiar os backups para cofres em outra conta da organização. Um invasor com acesso à conta de produção não alcança as cópias.",
+  "w": [
+   "",
+   "Um administrador comprometido da mesma conta poderia apagar os backups.",
+   "Continua na mesma conta e não cobre todos os recursos.",
+   "Continua exposto ao comprometimento da conta."
+  ]
+ },
+ {
+  "id": "p62",
+  "lv": "sap",
+  "t": 5,
+  "k": "m",
+  "s": "Uma empresa replica um bucket do Amazon S3 para outra Região por exigência regulatória. O contrato com o regulador exige que 99,99% dos objetos novos sejam replicados em até 15 minutos e que a empresa consiga monitorar o atraso da replicação.\n\nQuais ações atendem a esses requisitos? (Escolha DUAS.)",
+  "o": [
+   "Ativar o S3 Replication Time Control (S3 RTC) na regra de replicação",
+   "Acompanhar as métricas de replicação do S3 no Amazon CloudWatch, como o atraso e os bytes pendentes",
+   "Ativar o S3 Transfer Acceleration",
+   "Usar o S3 Batch Replication diariamente",
+   "Mudar a classe dos objetos para o S3 Intelligent-Tiering"
+  ],
+  "c": [
+   0,
+   1
+  ],
+  "e": "O S3 RTC replica a maioria dos objetos em segundos e 99,99% em até 15 minutos, com SLA, e ativa métricas de replicação que permitem monitorar o atraso e as operações pendentes.",
+  "w": [
+   "",
+   "",
+   "Acelera uploads de clientes, não a replicação entre Regiões.",
+   "Serve para replicar objetos existentes, não para cumprir um prazo contínuo de 15 minutos.",
+   "Muda o custo de armazenamento, não a velocidade da replicação."
+  ]
+ },
+ {
+  "id": "p63",
+  "lv": "sap",
+  "t": 6,
+  "k": "s",
+  "s": "Uma empresa quer modernizar um monólito grande sem uma reescrita de uma vez só. A ideia é extrair funcionalidades aos poucos para microsserviços, mantendo o monólito para o restante e trocando o roteamento por caminho de URL.\n\nQual padrão descreve essa abordagem?",
+  "o": [
+   "Strangler fig, com um Application Load Balancer ou o API Gateway roteando cada caminho para o monólito ou para o novo serviço",
+   "Big bang, reescrevendo tudo e trocando em um único dia",
+   "Lift and shift do monólito para um contêiner",
+   "Manter o monólito e adicionar mais instâncias"
+  ],
+  "c": [
+   0
+  ],
+  "e": "No padrão strangler fig, as novas funcionalidades substituem partes do monólito aos poucos, e uma camada de roteamento envia cada caminho ao destino certo até que o monólito possa ser desligado.",
+  "w": [
+   "",
+   "É arriscado e é o oposto da migração gradual pedida.",
+   "Muda onde o monólito roda, mas não o divide em serviços.",
+   "Não moderniza a arquitetura."
+  ]
+ },
+ {
+  "id": "p64",
+  "lv": "sap",
+  "t": 6,
+  "k": "s",
+  "s": "Uma empresa tem 40 microsserviços no Amazon ECS que se chamam entre si. Hoje os endereços ficam fixos em arquivos de configuração e quebram quando os serviços mudam. Ela quer descoberta de serviços e métricas de tráfego entre serviços com o MENOR esforço.\n\nQual solução atende a esses requisitos?",
+  "o": [
+   "Usar o Amazon ECS Service Connect",
+   "Colocar um Application Load Balancer público na frente de cada serviço",
+   "Guardar os endereços em um arquivo no Amazon S3",
+   "Usar endereços IP fixos para cada tarefa"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O ECS Service Connect oferece descoberta de serviços por nome e um proxy gerenciado que coleta métricas de tráfego entre serviços, configurados na definição do serviço.",
+  "w": [
+   "",
+   "Exporia serviços internos e aumentaria o custo.",
+   "Continua manual e desatualizado.",
+   "As tarefas mudam de IP a cada implantação."
+  ]
+ },
+ {
+  "id": "p65",
+  "lv": "sap",
+  "t": 6,
+  "k": "s",
+  "s": "Quando um pedido é criado, os serviços de estoque, faturamento e notificação precisam processá-lo de forma independente. Se um deles estiver fora do ar, ele deve processar o pedido depois, sem afetar os outros.\n\nQual arquitetura atende a esses requisitos?",
+  "o": [
+   "Publicar o pedido em um tópico do Amazon SNS com uma fila do Amazon SQS assinante para cada serviço",
+   "Fazer o serviço de pedidos chamar os três serviços em sequência",
+   "Usar uma única fila do SQS lida pelos três serviços",
+   "Gravar o pedido em um arquivo e pedir aos serviços que o leiam a cada hora"
+  ],
+  "c": [
+   0
+  ],
+  "e": "No padrão fan-out, o SNS entrega uma cópia do evento para cada fila. Cada serviço processa a sua no próprio ritmo, e mensagens ficam guardadas se o serviço estiver fora do ar.",
+  "w": [
+   "",
+   "Se um serviço falhar, os outros são afetados.",
+   "Cada mensagem seria processada por só um dos serviços.",
+   "Gera atraso e não garante o processamento de cada pedido."
+  ]
+ },
+ {
+  "id": "p66",
+  "lv": "sap",
+  "t": 6,
+  "k": "s",
+  "s": "Uma empresa processa 50 mil eventos por segundo de IoT. Cada evento passa por um fluxo curto de validação, enriquecimento e gravação que dura menos de um segundo, e a empresa quer orquestrar esse fluxo com o MENOR custo.\n\nQual solução atende a esses requisitos?",
+  "o": [
+   "Usar workflows Express do AWS Step Functions",
+   "Usar workflows Standard do AWS Step Functions",
+   "Usar o Amazon MWAA",
+   "Usar o AWS Batch"
+  ],
+  "c": [
+   0
+  ],
+  "e": "Workflows Express são feitos para fluxos curtos, de até 5 minutos, com altíssimo volume, e são cobrados por execução e duração, o que fica bem mais barato nesse cenário.",
+  "w": [
+   "",
+   "Workflows Standard são cobrados por transição de estado e foram pensados para fluxos longos e auditáveis.",
+   "O MWAA orquestra pipelines de dados com DAGs, não eventos de baixa latência nesse volume.",
+   "O Batch executa jobs em lote, não fluxos de menos de um segundo."
+  ]
  }
 ]

@@ -697,5 +697,819 @@
    "É efêmero e não sai da instância.",
    "Não cria cópia dos dados em outra Região."
   ]
+ },
+ {
+  "id": "c31",
+  "lv": "clf",
+  "t": 4,
+  "k": "m",
+  "s": "Uma rede de farmácias está avaliando trocar seu data center próprio pela AWS. O diretor financeiro pede os principais benefícios econômicos dessa mudança.\n\nQuais são benefícios da nuvem AWS? (Escolha DUAS.)",
+  "o": [
+   "Trocar grandes investimentos iniciais em servidores por custos variáveis, pagando só pelo que usar",
+   "Aproveitar preços menores obtidos pela AWS com a economia de escala",
+   "Pagar um valor fixo mensal pela AWS, independentemente do uso",
+   "Deixar de ser responsável por qualquer configuração de segurança",
+   "Comprar a capacidade máxima com antecedência para os picos do ano"
+  ],
+  "c": [
+   0,
+   1
+  ],
+  "e": "Na nuvem, a empresa troca despesas de capital por despesas variáveis e se beneficia da economia de escala da AWS, que, por atender milhões de clientes, consegue oferecer preços menores.",
+  "w": [
+   "",
+   "",
+   "O modelo da AWS é pagar pelo uso; não há um valor fixo independente do consumo.",
+   "Pelo modelo de responsabilidade compartilhada, o cliente continua responsável pela segurança do que coloca na nuvem.",
+   "Na nuvem não é preciso adivinhar a capacidade; ela pode ser ajustada conforme a demanda."
+  ]
+ },
+ {
+  "id": "c32",
+  "lv": "clf",
+  "t": 0,
+  "k": "s",
+  "s": "Uma empresa de jogos brasileira vai lançar seu jogo na Europa e na Ásia na próxima semana. Ela quer servidores perto dos jogadores dessas regiões sem construir data centers nem assinar contratos locais.\n\nQual vantagem da nuvem AWS atende a esse objetivo?",
+  "o": [
+   "Tornar-se global em minutos, implantando recursos em Regiões da AWS ao redor do mundo",
+   "Economia de escala",
+   "Modelo de responsabilidade compartilhada",
+   "Alta durabilidade do Amazon S3"
+  ],
+  "c": [
+   0
+  ],
+  "e": "A infraestrutura global da AWS permite implantar aplicações em várias Regiões em poucos minutos, perto dos usuários, sem construir data centers.",
+  "w": [
+   "",
+   "A economia de escala reduz preços, mas não trata da presença em outros continentes.",
+   "Define as responsabilidades de segurança da AWS e do cliente; não tem relação com expansão global.",
+   "Trata da proteção dos dados armazenados, não de colocar servidores perto dos jogadores."
+  ]
+ },
+ {
+  "id": "c33",
+  "lv": "clf",
+  "t": 0,
+  "k": "s",
+  "s": "Um banco quer manter alguns sistemas legados no seu data center por exigência regulatória e, ao mesmo tempo, rodar novas aplicações na AWS, com as duas partes conectadas.\n\nQual modelo de implantação de nuvem descreve esse cenário?",
+  "o": [
+   "Nuvem híbrida",
+   "Nuvem pública pura",
+   "Nuvem privada",
+   "Multinuvem"
+  ],
+  "c": [
+   0
+  ],
+  "e": "Na nuvem híbrida, a empresa combina infraestrutura on-premises com a nuvem pública, conectando as duas.",
+  "w": [
+   "",
+   "Na nuvem pública pura, todos os sistemas rodariam na nuvem, sem o data center.",
+   "A nuvem privada usa só infraestrutura dedicada, normalmente on-premises, sem a AWS.",
+   "Multinuvem é usar mais de um provedor de nuvem pública, não combinar on-premises e nuvem."
+  ]
+ },
+ {
+  "id": "c34",
+  "lv": "clf",
+  "t": 2,
+  "k": "s",
+  "s": "Durante a adoção da nuvem, uma empresa percebe que os funcionários não têm as habilidades necessárias e que a cultura da equipe resiste às mudanças. Ela vai usar o AWS Cloud Adoption Framework (AWS CAF) para planejar a solução.\n\nQual perspectiva do AWS CAF trata desse tema?",
+  "o": [
+   "Pessoas (People)",
+   "Plataforma (Platform)",
+   "Operações (Operations)",
+   "Segurança (Security)"
+  ],
+  "c": [
+   0
+  ],
+  "e": "A perspectiva Pessoas do AWS CAF trata de cultura, estrutura organizacional, liderança e capacitação das equipes para a transformação na nuvem.",
+  "w": [
+   "",
+   "Trata da arquitetura e da construção da plataforma de nuvem, não de capacitação e cultura.",
+   "Trata de como os serviços em nuvem são operados e monitorados.",
+   "Trata da proteção de dados e cargas de trabalho."
+  ]
+ },
+ {
+  "id": "c35",
+  "lv": "clf",
+  "t": 2,
+  "k": "s",
+  "s": "Uma empresa quer reduzir o impacto ambiental das suas cargas de trabalho na AWS, escolhendo Regiões com energia mais limpa e evitando recursos superdimensionados.\n\nQual pilar do AWS Well-Architected Framework trata desse objetivo?",
+  "o": [
+   "Sustentabilidade",
+   "Confiabilidade",
+   "Excelência operacional",
+   "Eficiência de performance"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O pilar de Sustentabilidade foca em minimizar o impacto ambiental das cargas de trabalho, como reduzir recursos ociosos e escolher Regiões adequadas.",
+  "w": [
+   "",
+   "Trata da capacidade de se recuperar de falhas e atender à demanda.",
+   "Trata de como operar, monitorar e melhorar continuamente os processos.",
+   "Trata de usar os recursos de computação de forma eficiente para atender aos requisitos, não do impacto ambiental."
+  ]
+ },
+ {
+  "id": "c36",
+  "lv": "clf",
+  "t": 2,
+  "k": "s",
+  "s": "Uma empresa vai migrar 50 servidores para a AWS em poucos meses. Para cumprir o prazo, ela quer mover as aplicações como estão, para instâncias do Amazon EC2, sem alterar o código.\n\nQual estratégia de migração descreve esse plano?",
+  "o": [
+   "Redefinir a hospedagem (rehost, ou lift and shift)",
+   "Refatorar (refactor)",
+   "Recomprar (repurchase)",
+   "Aposentar (retire)"
+  ],
+  "c": [
+   0
+  ],
+  "e": "No rehost, as aplicações são movidas como estão para a nuvem, sem mudanças de código, o que acelera a migração.",
+  "w": [
+   "",
+   "Refatorar significa reescrever a aplicação para usar recursos nativos da nuvem, o que leva mais tempo.",
+   "Recomprar é trocar a aplicação por um produto diferente, normalmente SaaS.",
+   "Aposentar é desligar aplicações que não são mais necessárias."
+  ]
+ },
+ {
+  "id": "c37",
+  "lv": "clf",
+  "t": 0,
+  "k": "s",
+  "s": "Um portal de vídeos usa o Amazon CloudFront para entregar conteúdo com baixa latência para usuários do mundo todo.\n\nQual componente da infraestrutura global da AWS o CloudFront usa para guardar cópias do conteúdo perto dos usuários?",
+  "o": [
+   "Locais de borda (edge locations)",
+   "Zonas de disponibilidade",
+   "Regiões",
+   "VPCs"
+  ],
+  "c": [
+   0
+  ],
+  "e": "Os locais de borda são pontos de presença espalhados pelo mundo que o CloudFront usa para guardar em cache o conteúdo e entregá-lo perto dos usuários.",
+  "w": [
+   "",
+   "As zonas de disponibilidade são data centers isolados dentro de uma Região e hospedam os recursos, não o cache do CloudFront.",
+   "As Regiões são áreas geográficas com várias zonas; existem em número bem menor que os locais de borda.",
+   "Uma VPC é uma rede virtual privada, não um ponto de entrega de conteúdo."
+  ]
+ },
+ {
+  "id": "c38",
+  "lv": "clf",
+  "t": 0,
+  "k": "s",
+  "s": "Uma fábrica precisa rodar aplicações com latência muito baixa ao lado das máquinas da linha de produção, dentro da própria fábrica, usando as mesmas APIs e ferramentas da AWS.\n\nQual serviço atende a esse requisito?",
+  "o": [
+   "AWS Outposts",
+   "AWS Snowball",
+   "Amazon CloudFront",
+   "AWS Direct Connect"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O AWS Outposts leva a infraestrutura e os serviços da AWS para dentro do data center ou da instalação do cliente, com as mesmas APIs e ferramentas.",
+  "w": [
+   "",
+   "O Snowball serve principalmente para transferir dados em lote para a AWS.",
+   "O CloudFront entrega conteúdo pela rede de borda; não roda as aplicações dentro da fábrica.",
+   "O Direct Connect cria uma conexão de rede dedicada até a AWS, mas as aplicações continuariam na Região."
+  ]
+ },
+ {
+  "id": "c39",
+  "lv": "clf",
+  "t": 1,
+  "k": "m",
+  "s": "Uma empresa roda sua aplicação em instâncias do Amazon EC2 e quer entender o modelo de responsabilidade compartilhada.\n\nQuais tarefas são de responsabilidade do CLIENTE? (Escolha DUAS.)",
+  "o": [
+   "Aplicar patches no sistema operacional das instâncias",
+   "Configurar os grupos de segurança das instâncias",
+   "Manter a segurança física dos data centers",
+   "Substituir discos com defeito nos servidores da AWS",
+   "Manter a infraestrutura de rede global da AWS"
+  ],
+  "c": [
+   0,
+   1
+  ],
+  "e": "No EC2, que é infraestrutura como serviço, o cliente cuida do sistema operacional convidado, incluindo patches, e da configuração de firewall, como os grupos de segurança.",
+  "w": [
+   "",
+   "",
+   "A segurança física dos data centers é responsabilidade da AWS.",
+   "O hardware físico é mantido pela AWS.",
+   "A infraestrutura global, como Regiões, zonas e rede, é responsabilidade da AWS."
+  ]
+ },
+ {
+  "id": "c40",
+  "lv": "clf",
+  "t": 1,
+  "k": "s",
+  "s": "Uma aplicação em uma instância do Amazon EC2 precisa ler arquivos de um bucket do Amazon S3. Hoje, a chave de acesso de um usuário está salva em um arquivo na instância.\n\nQual é a forma MAIS segura de dar esse acesso?",
+  "o": [
+   "Anexar à instância uma role do IAM com permissão de leitura no bucket",
+   "Guardar a chave de acesso em uma variável de ambiente",
+   "Usar a chave de acesso do usuário root",
+   "Tornar o bucket público"
+  ],
+  "c": [
+   0
+  ],
+  "e": "Com uma role do IAM anexada à instância, a aplicação recebe credenciais temporárias, trocadas automaticamente, sem chaves guardadas na máquina.",
+  "w": [
+   "",
+   "A chave continua guardada na instância, só em outro lugar, e não é trocada automaticamente.",
+   "O usuário root tem acesso total à conta, e suas chaves nunca devem ser usadas em aplicações.",
+   "Exporia os arquivos para qualquer pessoa na internet."
+  ]
+ },
+ {
+  "id": "c41",
+  "lv": "clf",
+  "t": 1,
+  "k": "s",
+  "s": "Uma loja virtual sofre tentativas de injeção de SQL e de cross-site scripting no seu site, que fica atrás de um Application Load Balancer.\n\nQual serviço da AWS ajuda a bloquear esses ataques?",
+  "o": [
+   "AWS WAF",
+   "AWS Shield Standard",
+   "Amazon Inspector",
+   "AWS Artifact"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O AWS WAF é um firewall de aplicações web que filtra requisições HTTP e HTTPS com regras, como as que detectam injeção de SQL e cross-site scripting.",
+  "w": [
+   "",
+   "O Shield Standard protege contra ataques DDoS nas camadas de rede e transporte, não contra injeção de SQL.",
+   "O Inspector procura vulnerabilidades em instâncias, contêineres e funções; não bloqueia requisições.",
+   "O Artifact dá acesso a relatórios de conformidade da AWS."
+  ]
+ },
+ {
+  "id": "c42",
+  "lv": "clf",
+  "t": 1,
+  "k": "s",
+  "s": "Uma empresa precisa criar e controlar as chaves usadas para criptografar dados no Amazon S3, no Amazon EBS e no Amazon RDS, definindo quem pode usá-las e registrando cada uso.\n\nQual serviço atende a esse requisito?",
+  "o": [
+   "AWS Key Management Service (AWS KMS)",
+   "AWS Secrets Manager",
+   "AWS Certificate Manager",
+   "Amazon Macie"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O AWS KMS cria e gerencia chaves de criptografia integradas a muitos serviços da AWS, com políticas de acesso e registro de uso no AWS CloudTrail.",
+  "w": [
+   "",
+   "O Secrets Manager guarda segredos, como senhas de banco de dados, e não é o serviço de chaves de criptografia desses serviços.",
+   "O Certificate Manager gerencia certificados SSL/TLS para sites e aplicações.",
+   "O Macie descobre dados sensíveis no S3; não gerencia chaves."
+  ]
+ },
+ {
+  "id": "c43",
+  "lv": "clf",
+  "t": 1,
+  "k": "s",
+  "s": "A equipe de segurança quer verificar automaticamente se as instâncias do Amazon EC2 e as imagens de contêiner da empresa têm vulnerabilidades conhecidas de software.\n\nQual serviço atende a esse requisito?",
+  "o": [
+   "Amazon Inspector",
+   "Amazon GuardDuty",
+   "AWS Trusted Advisor",
+   "AWS Config"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O Amazon Inspector procura continuamente vulnerabilidades de software e exposição de rede em instâncias do EC2, imagens de contêiner e funções do Lambda.",
+  "w": [
+   "",
+   "O GuardDuty detecta ameaças a partir de logs e atividades suspeitas, não vulnerabilidades de software instalado.",
+   "O Trusted Advisor dá recomendações de boas práticas, mas não varre as vulnerabilidades do software das instâncias.",
+   "O Config registra e avalia a configuração dos recursos, não as vulnerabilidades de software."
+  ]
+ },
+ {
+  "id": "c44",
+  "lv": "clf",
+  "t": 1,
+  "k": "s",
+  "s": "Uma empresa tem 30 contas AWS. Os funcionários precisam entrar em todas elas com um único login, usando os usuários do diretório corporativo.\n\nQual serviço atende a esse requisito?",
+  "o": [
+   "AWS IAM Identity Center",
+   "Um usuário do IAM em cada conta para cada funcionário",
+   "Amazon Cognito",
+   "AWS Directory Service sem integração com as contas"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O IAM Identity Center oferece login único em várias contas AWS e aplicações, podendo usar o diretório corporativo como fonte de identidades.",
+  "w": [
+   "",
+   "Exigiria centenas de usuários e senhas, difíceis de gerenciar e sem login único.",
+   "O Cognito gerencia usuários de aplicações web e mobile, não o acesso de funcionários às contas AWS.",
+   "Sozinho, o Directory Service oferece um diretório, mas não o login único nas várias contas."
+  ]
+ },
+ {
+  "id": "c45",
+  "lv": "clf",
+  "t": 1,
+  "k": "s",
+  "s": "A equipe de compliance quer saber se algum bucket do Amazon S3 deixou de ter criptografia ativada e quer ver o histórico de mudanças de configuração de cada recurso.\n\nQual serviço atende a esse requisito?",
+  "o": [
+   "AWS Config",
+   "AWS CloudTrail",
+   "Amazon CloudWatch",
+   "AWS Shield"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O AWS Config registra a configuração dos recursos ao longo do tempo e avalia se eles seguem regras, como exigir criptografia nos buckets.",
+  "w": [
+   "",
+   "O CloudTrail registra quem fez cada chamada de API, mas não avalia se a configuração está de acordo com regras.",
+   "O CloudWatch monitora métricas, logs e alarmes de desempenho.",
+   "O Shield protege contra ataques DDoS."
+  ]
+ },
+ {
+  "id": "c46",
+  "lv": "clf",
+  "t": 1,
+  "k": "s",
+  "s": "Uma aplicação guarda a senha do banco de dados no código-fonte. A equipe de segurança quer guardar essa senha de forma segura e trocá-la automaticamente a cada 30 dias.\n\nQual serviço atende a esses requisitos?",
+  "o": [
+   "AWS Secrets Manager",
+   "Amazon S3 com o bucket privado",
+   "AWS IAM",
+   "AWS Artifact"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O Secrets Manager guarda segredos criptografados e pode trocá-los automaticamente, por exemplo as senhas de bancos do Amazon RDS.",
+  "w": [
+   "",
+   "Guardaria a senha fora do código, mas sem rotação automática nem gerenciamento próprio de segredos.",
+   "O IAM controla quem acessa os recursos da AWS; não guarda senhas de banco de dados.",
+   "O Artifact oferece relatórios de conformidade."
+  ]
+ },
+ {
+  "id": "c47",
+  "lv": "clf",
+  "t": 0,
+  "k": "s",
+  "s": "Uma aplicação em uma instância do Amazon EC2 precisa de um disco para o banco de dados que continue existindo mesmo depois que a instância for parada e iniciada de novo.\n\nQual serviço de armazenamento atende a esse requisito?",
+  "o": [
+   "Amazon Elastic Block Store (Amazon EBS)",
+   "Armazenamento de instância (instance store)",
+   "Amazon S3 Glacier",
+   "Amazon CloudFront"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O EBS oferece volumes de bloco persistentes anexados às instâncias. Os dados continuam no volume mesmo quando a instância é parada.",
+  "w": [
+   "",
+   "O armazenamento de instância é temporário: os dados são perdidos quando a instância é parada ou encerrada.",
+   "O Glacier é armazenamento de objetos para arquivamento, não um disco para banco de dados.",
+   "O CloudFront é uma rede de entrega de conteúdo, não um armazenamento."
+  ]
+ },
+ {
+  "id": "c48",
+  "lv": "clf",
+  "t": 0,
+  "k": "s",
+  "s": "Várias instâncias Linux do Amazon EC2, em zonas de disponibilidade diferentes, precisam ler e gravar ao mesmo tempo nos mesmos arquivos, como em uma pasta compartilhada. O espaço deve crescer automaticamente.\n\nQual serviço atende a esse requisito?",
+  "o": [
+   "Amazon Elastic File System (Amazon EFS)",
+   "Amazon EBS",
+   "Amazon S3 Glacier Deep Archive",
+   "Armazenamento de instância (instance store)"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O EFS é um sistema de arquivos compartilhado e elástico, que várias instâncias Linux podem montar ao mesmo tempo em diferentes zonas de disponibilidade.",
+  "w": [
+   "",
+   "Um volume EBS normalmente é anexado a uma única instância, em uma única zona de disponibilidade.",
+   "É uma classe de arquivamento de longo prazo, não um sistema de arquivos compartilhado.",
+   "É temporário e local de cada instância, sem compartilhamento."
+  ]
+ },
+ {
+  "id": "c49",
+  "lv": "clf",
+  "t": 3,
+  "k": "s",
+  "s": "Uma empresa quer analisar terabytes de dados de vendas com consultas SQL complexas, agregações e relatórios de BI, separando essa carga do banco transacional.\n\nQual serviço é o MAIS adequado?",
+  "o": [
+   "Amazon Redshift",
+   "Amazon DynamoDB",
+   "Amazon ElastiCache",
+   "Amazon RDS for MySQL"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O Redshift é um data warehouse feito para consultas analíticas sobre grandes volumes de dados, com armazenamento colunar e processamento em paralelo.",
+  "w": [
+   "",
+   "O DynamoDB é um banco NoSQL para acesso rápido por chave, não para análises SQL complexas.",
+   "O ElastiCache é um cache em memória para acelerar leituras.",
+   "O RDS é feito para cargas transacionais e não escala bem para análises de terabytes."
+  ]
+ },
+ {
+  "id": "c50",
+  "lv": "clf",
+  "t": 3,
+  "k": "s",
+  "s": "Um site de notícias consulta muitas vezes por segundo as mesmas informações no banco de dados, e o banco está sobrecarregado. A empresa quer guardar essas respostas em memória para respondê-las em microssegundos.\n\nQual serviço atende a esse requisito?",
+  "o": [
+   "Amazon ElastiCache",
+   "Amazon S3",
+   "Amazon Redshift",
+   "AWS Backup"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O ElastiCache oferece cache em memória, com Redis, Valkey ou Memcached, para guardar dados acessados com frequência e aliviar o banco.",
+  "w": [
+   "",
+   "O S3 é armazenamento de objetos, sem a latência de memória necessária.",
+   "O Redshift é um data warehouse para análises.",
+   "O AWS Backup centraliza backups; não acelera leituras."
+  ]
+ },
+ {
+  "id": "c51",
+  "lv": "clf",
+  "t": 2,
+  "k": "s",
+  "s": "Uma aplicação de pedidos envia trabalho diretamente para um sistema de faturamento. Quando o faturamento fica lento, os pedidos são perdidos. A empresa quer guardar as mensagens até que o faturamento consiga processá-las.\n\nQual serviço atende a esse requisito?",
+  "o": [
+   "Amazon Simple Queue Service (Amazon SQS)",
+   "Amazon Route 53",
+   "Amazon CloudFront",
+   "AWS Direct Connect"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O SQS é uma fila de mensagens gerenciada que desacopla os componentes: as mensagens ficam guardadas até o consumidor processá-las.",
+  "w": [
+   "",
+   "O Route 53 é um serviço de DNS.",
+   "O CloudFront entrega conteúdo pela rede de borda.",
+   "O Direct Connect é uma conexão de rede dedicada até a AWS."
+  ]
+ },
+ {
+  "id": "c52",
+  "lv": "clf",
+  "t": 6,
+  "k": "s",
+  "s": "Uma empresa quer avisar várias equipes por e-mail e SMS sempre que um alarme crítico disparar, e também acionar uma função do AWS Lambda com o mesmo aviso.\n\nQual serviço permite enviar a mesma mensagem para vários destinos?",
+  "o": [
+   "Amazon Simple Notification Service (Amazon SNS)",
+   "Amazon SQS",
+   "Amazon S3",
+   "AWS Config"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O SNS usa o modelo publicar e assinar: uma mensagem publicada em um tópico é entregue a todos os assinantes, como e-mail, SMS, filas e funções do Lambda.",
+  "w": [
+   "",
+   "O SQS é uma fila em que cada mensagem é processada por um consumidor; não envia e-mail nem SMS.",
+   "O S3 é armazenamento de objetos.",
+   "O Config avalia a configuração dos recursos."
+  ]
+ },
+ {
+  "id": "c53",
+  "lv": "clf",
+  "t": 6,
+  "k": "s",
+  "s": "Uma equipe de desenvolvedores quer publicar uma aplicação web em Java sem se preocupar com servidores, balanceamento de carga e escalabilidade, mas mantendo acesso aos recursos se precisar.\n\nQual serviço atende a esse requisito?",
+  "o": [
+   "AWS Elastic Beanstalk",
+   "Amazon EC2 com configuração manual",
+   "Amazon S3",
+   "Amazon Redshift"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O Elastic Beanstalk recebe o código e cuida da capacidade, do balanceamento de carga, do Auto Scaling e do monitoramento, e o desenvolvedor ainda pode acessar os recursos criados.",
+  "w": [
+   "",
+   "Exigiria que a equipe configurasse servidores, balanceamento e escalabilidade manualmente.",
+   "O S3 hospeda sites estáticos, mas não roda uma aplicação Java.",
+   "O Redshift é um data warehouse."
+  ]
+ },
+ {
+  "id": "c54",
+  "lv": "clf",
+  "t": 2,
+  "k": "s",
+  "s": "Uma empresa quer acompanhar o uso de CPU das suas instâncias do Amazon EC2 e receber um aviso quando a CPU ficar acima de 80% por 10 minutos.\n\nQual serviço atende a esse requisito?",
+  "o": [
+   "Amazon CloudWatch",
+   "AWS CloudTrail",
+   "AWS Trusted Advisor",
+   "AWS Artifact"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O CloudWatch coleta métricas, como o uso de CPU, e permite criar alarmes que disparam quando um limite é ultrapassado por um período.",
+  "w": [
+   "",
+   "O CloudTrail registra chamadas de API, não métricas de desempenho.",
+   "O Trusted Advisor dá recomendações de boas práticas, não alarmes de CPU.",
+   "O Artifact oferece relatórios de conformidade."
+  ]
+ },
+ {
+  "id": "c55",
+  "lv": "clf",
+  "t": 3,
+  "k": "s",
+  "s": "O tráfego de um site varia muito ao longo do dia. A empresa quer que o número de instâncias do Amazon EC2 aumente nos picos e diminua quando o acesso cai, de forma automática.\n\nQual serviço atende a esse requisito?",
+  "o": [
+   "Amazon EC2 Auto Scaling",
+   "Elastic Load Balancing",
+   "AWS Backup",
+   "Amazon Route 53"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O EC2 Auto Scaling adiciona e remove instâncias automaticamente conforme a demanda, o que mantém o desempenho e reduz o custo.",
+  "w": [
+   "",
+   "O balanceador distribui o tráfego entre as instâncias, mas não cria nem remove instâncias.",
+   "O AWS Backup cuida de backups.",
+   "O Route 53 é um serviço de DNS."
+  ]
+ },
+ {
+  "id": "c56",
+  "lv": "clf",
+  "t": 2,
+  "k": "s",
+  "s": "Uma aplicação web roda em várias instâncias do Amazon EC2. A empresa quer distribuir as requisições entre elas e deixar de enviar tráfego para instâncias com problema.\n\nQual serviço atende a esse requisito?",
+  "o": [
+   "Elastic Load Balancing",
+   "Amazon CloudWatch",
+   "AWS Global Accelerator com uma única instância",
+   "Amazon EBS"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O Elastic Load Balancing distribui o tráfego entre vários destinos e usa verificações de integridade para não enviar requisições a instâncias com problema.",
+  "w": [
+   "",
+   "O CloudWatch monitora, mas não distribui o tráfego.",
+   "Com uma única instância não há para onde distribuir as requisições.",
+   "O EBS fornece discos para as instâncias."
+  ]
+ },
+ {
+  "id": "c57",
+  "lv": "clf",
+  "t": 0,
+  "k": "s",
+  "s": "Uma empresa transfere grandes volumes de dados todos os dias entre seu data center e a AWS e quer uma conexão de rede privada e dedicada, com desempenho mais consistente que a internet.\n\nQual serviço atende a esse requisito?",
+  "o": [
+   "AWS Direct Connect",
+   "AWS Site-to-Site VPN",
+   "Amazon CloudFront",
+   "Amazon Route 53"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O Direct Connect oferece uma conexão de rede dedicada entre o data center e a AWS, que não passa pela internet pública e tem desempenho mais previsível.",
+  "w": [
+   "",
+   "A VPN é criptografada, mas passa pela internet pública, com desempenho menos consistente.",
+   "O CloudFront entrega conteúdo para usuários finais.",
+   "O Route 53 é um serviço de DNS."
+  ]
+ },
+ {
+  "id": "c58",
+  "lv": "clf",
+  "t": 0,
+  "k": "s",
+  "s": "Um laboratório tem 300 TB de dados para enviar à AWS, mas a conexão de internet é lenta e a transferência levaria meses.\n\nQual serviço da AWS atende a essa necessidade?",
+  "o": [
+   "AWS Snowball",
+   "AWS Direct Connect de 50 Mbps",
+   "Amazon S3 Transfer Acceleration",
+   "Amazon EFS"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O Snowball é um dispositivo físico enviado ao cliente, que copia os dados localmente e devolve o aparelho para a AWS carregar os dados no S3.",
+  "w": [
+   "",
+   "Uma conexão dedicada de 50 Mbps ainda levaria muito tempo para 300 TB.",
+   "Acelera o caminho até a AWS, mas continua limitado pela velocidade da internet do laboratório.",
+   "O EFS é um sistema de arquivos; não resolve a transferência de grandes volumes."
+  ]
+ },
+ {
+  "id": "c59",
+  "lv": "clf",
+  "t": 6,
+  "k": "s",
+  "s": "Uma empresa de seguros quer identificar automaticamente objetos e textos em fotos de veículos enviadas pelos clientes, sem criar nem treinar modelos de machine learning.\n\nQual serviço atende a esse requisito?",
+  "o": [
+   "Amazon Rekognition",
+   "Amazon SageMaker AI",
+   "Amazon Polly",
+   "Amazon Lex"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O Rekognition é um serviço de IA pronto que analisa imagens e vídeos para detectar objetos, rostos e textos, sem precisar treinar modelos.",
+  "w": [
+   "",
+   "O SageMaker AI serve para construir e treinar modelos próprios, o que a empresa não quer fazer.",
+   "O Polly converte texto em fala.",
+   "O Lex cria chatbots de voz e texto."
+  ]
+ },
+ {
+  "id": "c60",
+  "lv": "clf",
+  "t": 6,
+  "k": "s",
+  "s": "Uma empresa tem 500 instâncias do Amazon EC2 e quer aplicar patches de sistema operacional em todas elas, de forma automática e em janelas de manutenção definidas.\n\nQual serviço atende a esse requisito?",
+  "o": [
+   "AWS Systems Manager",
+   "AWS CloudFormation",
+   "Amazon Inspector",
+   "AWS Trusted Advisor"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O Systems Manager, com o Patch Manager, aplica patches automaticamente em grupos de instâncias, em janelas de manutenção agendadas.",
+  "w": [
+   "",
+   "O CloudFormation cria recursos a partir de modelos, mas não aplica patches no sistema operacional.",
+   "O Inspector encontra vulnerabilidades, mas não aplica os patches.",
+   "O Trusted Advisor dá recomendações, sem aplicar patches."
+  ]
+ },
+ {
+  "id": "c61",
+  "lv": "clf",
+  "t": 4,
+  "k": "s",
+  "s": "O gerente financeiro quer ver quanto a empresa gastou na AWS nos últimos 6 meses, dividido por serviço, e uma previsão dos gastos dos próximos meses.\n\nQual ferramenta atende a esse requisito?",
+  "o": [
+   "AWS Cost Explorer",
+   "AWS Pricing Calculator",
+   "AWS Artifact",
+   "AWS Trusted Advisor"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O Cost Explorer mostra gastos passados em gráficos, filtrados por serviço, conta ou tag, e faz previsões de custo.",
+  "w": [
+   "",
+   "A Pricing Calculator estima o custo de uma arquitetura futura, não analisa gastos reais.",
+   "O Artifact oferece relatórios de conformidade.",
+   "O Trusted Advisor indica economias possíveis, mas não mostra o histórico de gastos por serviço."
+  ]
+ },
+ {
+  "id": "c62",
+  "lv": "clf",
+  "t": 4,
+  "k": "m",
+  "s": "Uma empresa tem 15 contas AWS separadas, cada uma com sua própria fatura, e quer organizar a gestão das contas.\n\nQuais benefícios ela obtém ao usar o AWS Organizations? (Escolha DUAS.)",
+  "o": [
+   "Faturamento consolidado, com uma única fatura para todas as contas",
+   "Aplicar políticas de controle de serviço (SCPs) para limitar o que as contas podem fazer",
+   "Proteção automática contra ataques DDoS",
+   "Descontos garantidos em todas as instâncias sob demanda",
+   "Backup automático de todos os recursos das contas"
+  ],
+  "c": [
+   0,
+   1
+  ],
+  "e": "O Organizations oferece faturamento consolidado, que soma o uso das contas e pode alcançar faixas de desconto por volume, e SCPs para controlar centralmente as permissões máximas das contas.",
+  "w": [
+   "",
+   "",
+   "A proteção contra DDoS vem do AWS Shield.",
+   "A soma do uso pode alcançar faixas de preço menores em alguns serviços, mas não há desconto garantido em todas as instâncias sob demanda.",
+   "Backups centralizados são feitos com o AWS Backup."
+  ]
+ },
+ {
+  "id": "c63",
+  "lv": "clf",
+  "t": 4,
+  "k": "s",
+  "s": "Uma empresa quer saber quanto cada projeto e cada centro de custo gasta na AWS, mesmo com todos os recursos na mesma conta.\n\nQual recurso atende a esse requisito?",
+  "o": [
+   "Tags de alocação de custos",
+   "Zonas de disponibilidade",
+   "Grupos de segurança",
+   "Locais de borda"
+  ],
+  "c": [
+   0
+  ],
+  "e": "As tags de alocação de custos marcam os recursos, por exemplo com projeto e centro de custo, e permitem separar os gastos nos relatórios de faturamento e no Cost Explorer.",
+  "w": [
+   "",
+   "As zonas de disponibilidade são data centers isolados; não separam custos por projeto.",
+   "Os grupos de segurança controlam o tráfego de rede.",
+   "Os locais de borda entregam conteúdo com baixa latência."
+  ]
+ },
+ {
+  "id": "c64",
+  "lv": "clf",
+  "t": 4,
+  "k": "s",
+  "s": "Uma empresa precisa de um firewall de um fornecedor específico, já licenciado, e quer comprá-lo e implantá-lo na AWS rapidamente, com a cobrança incluída na fatura da AWS.\n\nOnde a empresa encontra esse software?",
+  "o": [
+   "AWS Marketplace",
+   "AWS Artifact",
+   "AWS Knowledge Center",
+   "AWS Pricing Calculator"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O AWS Marketplace é um catálogo de software de terceiros que pode ser comprado e implantado na AWS, com cobrança na fatura da AWS.",
+  "w": [
+   "",
+   "O Artifact oferece relatórios de conformidade.",
+   "O Knowledge Center reúne respostas a perguntas frequentes.",
+   "A Pricing Calculator estima custos de serviços da AWS."
+  ]
+ },
+ {
+  "id": "c65",
+  "lv": "clf",
+  "t": 2,
+  "k": "s",
+  "s": "Uma empresa percebeu falhas na sua aplicação e quer saber se existe algum evento da AWS, como um problema em um serviço ou uma manutenção programada, afetando os recursos da sua conta.\n\nOnde ela encontra essa informação?",
+  "o": [
+   "AWS Health Dashboard",
+   "AWS Cost Explorer",
+   "AWS Marketplace",
+   "AWS Pricing Calculator"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O AWS Health Dashboard mostra eventos da AWS que afetam os serviços e os recursos da conta, como incidentes e manutenções programadas, com orientações.",
+  "w": [
+   "",
+   "O Cost Explorer analisa gastos.",
+   "O Marketplace é um catálogo de software de terceiros.",
+   "A Pricing Calculator estima custos."
+  ]
  }
 ]

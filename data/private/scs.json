@@ -464,5 +464,1052 @@
    "O IMDSv1 é justamente a versão vulnerável a SSRF.",
    "Não resolve o SSRF e expõe as instâncias."
   ]
+ },
+ {
+  "id": "s21",
+  "lv": "scs",
+  "t": 25,
+  "k": "s",
+  "s": "Uma plataforma recebe milhares de arquivos enviados por clientes em um bucket do Amazon S3 todos os dias. A segurança quer verificar automaticamente se cada novo objeto contém malware antes de ser processado, sem manter servidores de antivírus.\n\nQual solução atende a esse requisito?",
+  "o": [
+   "Ativar o GuardDuty Malware Protection for S3 no bucket e usar o resultado da verificação, por tag ou evento, para liberar o processamento",
+   "Instalar um antivírus em uma instância do EC2 que baixa cada arquivo",
+   "Ativar o Amazon Macie no bucket",
+   "Ativar a criptografia SSE-KMS no bucket"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O Malware Protection for S3 do GuardDuty verifica automaticamente os novos objetos, pode marcá-los com o resultado e publica eventos que permitem liberar ou bloquear o processamento.",
+  "w": [
+   "",
+   "Funciona, mas exige manter servidores e software, o que a empresa quer evitar.",
+   "O Macie encontra dados sensíveis, não malware.",
+   "Criptografia não detecta malware."
+  ]
+ },
+ {
+  "id": "s22",
+  "lv": "scs",
+  "t": 25,
+  "k": "s",
+  "s": "Uma empresa roda cargas no Amazon EKS e quer detectar comportamentos suspeitos dentro dos contêineres, como execução de binários desconhecidos, escalonamento de privilégios e conexões com servidores de mineração.\n\nQual solução atende a esse requisito?",
+  "o": [
+   "Ativar o GuardDuty Runtime Monitoring para o EKS com o agente de segurança gerenciado",
+   "Ativar os VPC Flow Logs e analisá-los manualmente",
+   "Usar o AWS Config",
+   "Usar o AWS Trusted Advisor"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O Runtime Monitoring do GuardDuty observa eventos do sistema operacional nos nós e contêineres, como processos, arquivos e conexões, para detectar ameaças em tempo de execução.",
+  "w": [
+   "",
+   "Mostram conexões de rede, mas não o que acontece dentro dos contêineres, e a análise manual não escala.",
+   "Registra configurações, não comportamento em tempo de execução.",
+   "Dá recomendações gerais da conta."
+  ]
+ },
+ {
+  "id": "s23",
+  "lv": "scs",
+  "t": 25,
+  "k": "s",
+  "s": "A segurança quer ser avisada quando houver um volume incomum de chamadas de API em uma conta, por exemplo um pico de chamadas para apagar recursos ou de erros de permissão, comparado ao padrão normal.\n\nQual recurso atende a esse requisito?",
+  "o": [
+   "Ativar o CloudTrail Insights na trilha",
+   "Ativar os eventos de dados do S3",
+   "Ativar a validação de integridade dos logs",
+   "Ativar o VPC Flow Logs"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O CloudTrail Insights aprende o padrão de volume de chamadas de API e de taxa de erros e gera eventos quando há atividade incomum.",
+  "w": [
+   "",
+   "Registram operações em objetos, sem detectar anomalias de volume.",
+   "Comprova que os logs não foram alterados; não detecta anomalias.",
+   "Registra tráfego de rede, não chamadas de API."
+  ]
+ },
+ {
+  "id": "s24",
+  "lv": "scs",
+  "t": 25,
+  "k": "m",
+  "s": "O GuardDuty indicou que uma instância do Amazon EC2 foi comprometida. A equipe de resposta a incidentes quer impedir que o invasor continue usando a instância e preservar as evidências para a análise forense.\n\nQuais ações são as MAIS adequadas como primeiros passos? (Escolha DUAS.)",
+  "o": [
+   "Isolar a instância com um security group sem regras de saída e de entrada além do acesso da equipe forense",
+   "Criar snapshots dos volumes do EBS e capturar a memória antes de qualquer alteração na instância",
+   "Encerrar a instância imediatamente",
+   "Reiniciar a instância para remover o malware da memória",
+   "Apagar os logs da instância para evitar vazamento"
+  ],
+  "c": [
+   0,
+   1
+  ],
+  "e": "Isolar a instância corta a comunicação do invasor, e os snapshots e a captura de memória preservam as evidências para a investigação.",
+  "w": [
+   "",
+   "",
+   "Destruiria evidências importantes, como a memória e o estado do disco.",
+   "Apagaria evidências da memória e não garante a remoção do invasor.",
+   "Destruiria evidências."
+  ]
+ },
+ {
+  "id": "s25",
+  "lv": "scs",
+  "t": 25,
+  "k": "s",
+  "s": "O Security Hub de uma empresa recebe muitos achados de baixa severidade de contas de sandbox, que a equipe já aceitou como risco. Ela quer marcar esses achados automaticamente como suprimidos e elevar a severidade dos achados das contas de produção.\n\nQual recurso atende a esse requisito?",
+  "o": [
+   "Regras de automação do Security Hub com critérios de conta e severidade",
+   "Desativar o Security Hub nas contas de sandbox",
+   "Exportar os achados para uma planilha",
+   "Criar uma SCP"
+  ],
+  "c": [
+   0
+  ],
+  "e": "As regras de automação do Security Hub alteram automaticamente campos dos achados, como severidade e status de fluxo de trabalho, conforme os critérios definidos.",
+  "w": [
+   "",
+   "Perderia a visibilidade dessas contas.",
+   "É manual e não altera os achados.",
+   "SCPs limitam permissões; não tratam achados."
+  ]
+ },
+ {
+  "id": "s26",
+  "lv": "scs",
+  "t": 25,
+  "k": "s",
+  "s": "A equipe de proteção de dados de uma organização com 100 contas quer descobrir continuamente onde há dados sensíveis no Amazon S3, sem configurar jobs manualmente para cada bucket e com custo controlado por amostragem.\n\nQual solução atende a esse requisito?",
+  "o": [
+   "Ativar a descoberta automatizada de dados sensíveis do Amazon Macie com um administrador delegado da organização",
+   "Criar um job do Macie manual por bucket toda semana",
+   "Usar o GuardDuty",
+   "Usar o Amazon Inspector"
+  ],
+  "c": [
+   0
+  ],
+  "e": "A descoberta automatizada do Macie avalia continuamente amostras dos objetos de todos os buckets da organização e mostra onde estão os dados sensíveis.",
+  "w": [
+   "",
+   "É trabalhoso e não escala para 100 contas.",
+   "O GuardDuty detecta ameaças, não classifica dados sensíveis.",
+   "O Inspector procura vulnerabilidades de software."
+  ]
+ },
+ {
+  "id": "s27",
+  "lv": "scs",
+  "t": 25,
+  "k": "s",
+  "s": "Uma auditoria exige que a segurança seja avisada imediatamente sempre que o usuário root de uma conta fizer login no console.\n\nQual solução atende a esse requisito?",
+  "o": [
+   "Criar um filtro de métrica nos logs do CloudTrail enviados ao CloudWatch Logs para eventos de login do root e um alarme com notificação pelo SNS, ou uma regra do EventBridge para esse evento",
+   "Revisar o relatório de credenciais do IAM toda semana",
+   "Desativar o usuário root",
+   "Ativar o AWS Config"
+  ],
+  "c": [
+   0
+  ],
+  "e": "Os eventos de login do root aparecem no CloudTrail. Um filtro de métrica com alarme, ou uma regra do EventBridge, gera o aviso imediatamente.",
+  "w": [
+   "",
+   "Não avisa na hora.",
+   "Não é possível desativar o usuário root de uma conta independente; ele deve ser protegido e monitorado.",
+   "Registra configurações, não logins."
+  ]
+ },
+ {
+  "id": "s28",
+  "lv": "scs",
+  "t": 25,
+  "k": "s",
+  "s": "As credenciais temporárias de uma role do IAM vazaram e estão sendo usadas por um invasor. As sessões ainda têm horas de validade.\n\nQual ação invalida imediatamente as sessões já emitidas, sem quebrar novas sessões legítimas?",
+  "o": [
+   "Revogar as sessões ativas da role, o que adiciona uma política que nega ações para credenciais emitidas antes de um horário (aws:TokenIssueTime)",
+   "Apagar a role e criá-la de novo com o mesmo nome",
+   "Trocar a senha do usuário root",
+   "Desativar o CloudTrail"
+  ],
+  "c": [
+   0
+  ],
+  "e": "A revogação de sessões aplica uma negação para tokens emitidos antes do momento da revogação. As credenciais vazadas param de funcionar, e novas sessões continuam válidas.",
+  "w": [
+   "",
+   "Interromperia todos os serviços que usam a role, e recriar a role leva tempo.",
+   "Não afeta as credenciais temporárias da role.",
+   "Reduziria a visibilidade do incidente."
+  ]
+ },
+ {
+  "id": "s29",
+  "lv": "scs",
+  "t": 25,
+  "k": "s",
+  "s": "A equipe de segurança suspeita que uma instância enviou grandes volumes de dados para um IP externo nas últimas duas semanas. Os VPC Flow Logs estão sendo gravados no Amazon S3.\n\nQual abordagem permite investigar isso com o MENOR esforço?",
+  "o": [
+   "Consultar os Flow Logs com o Amazon Athena, filtrando pela interface da instância, pelo IP de destino e somando os bytes",
+   "Baixar todos os arquivos e abri-los em uma planilha",
+   "Ativar o CloudTrail Insights",
+   "Usar o AWS Trusted Advisor"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O Athena consulta os Flow Logs diretamente no S3 com SQL, permitindo filtrar e somar o volume de dados por origem e destino.",
+  "w": [
+   "",
+   "Não escala para semanas de logs.",
+   "Trata de anomalias em chamadas de API, não de volume de tráfego de rede.",
+   "Não analisa tráfego de rede."
+  ]
+ },
+ {
+  "id": "s30",
+  "lv": "scs",
+  "t": 25,
+  "k": "s",
+  "s": "Para investigações, a equipe de resposta a incidentes quer analisar volumes de instâncias comprometidas de várias contas em um ambiente isolado, sem risco de afetar a produção.\n\nQual abordagem é a MAIS adequada?",
+  "o": [
+   "Ter uma conta forense dedicada com uma VPC isolada e compartilhar com ela os snapshots, junto com a chave do KMS usada na criptografia",
+   "Analisar os volumes direto nas instâncias comprometidas",
+   "Copiar os volumes para um bucket público",
+   "Usar uma instância de produção para a análise"
+  ],
+  "c": [
+   0
+  ],
+  "e": "Uma conta forense isolada separa a investigação da produção. Snapshots criptografados podem ser compartilhados desde que a chave do KMS também seja compartilhada com essa conta.",
+  "w": [
+   "",
+   "Pode alterar evidências e manter o invasor em contato.",
+   "Exporia dados sensíveis.",
+   "Arriscaria contaminar a produção."
+  ]
+ },
+ {
+  "id": "s31",
+  "lv": "scs",
+  "t": 25,
+  "k": "s",
+  "s": "Uma organização quer centralizar em uma conta de segurança, em tempo real, os eventos do GuardDuty, do Security Hub e de mudanças críticas de IAM de todas as contas, para acionar automações em um só lugar.\n\nQual solução atende a esse requisito?",
+  "o": [
+   "Encaminhar os eventos das contas para um barramento do Amazon EventBridge na conta de segurança, com uma política de barramento que permita a organização",
+   "Pedir a cada conta que envie um e-mail diário",
+   "Copiar os logs para o S3 uma vez por semana",
+   "Usar uma fila do SQS em cada conta"
+  ],
+  "c": [
+   0
+  ],
+  "e": "Regras do EventBridge em cada conta podem enviar eventos a um barramento central em outra conta, onde as automações são executadas.",
+  "w": [
+   "",
+   "Não é em tempo real nem automatizável.",
+   "Não é em tempo real.",
+   "Não centraliza os eventos."
+  ]
+ },
+ {
+  "id": "s32",
+  "lv": "scs",
+  "t": 25,
+  "k": "s",
+  "s": "Uma empresa usa um scanner de vulnerabilidades autorizado que gera achados do GuardDuty de reconhecimento de portas toda semana. A equipe quer parar de receber esses alertas sem perder outros achados.\n\nQual solução atende a esse requisito?",
+  "o": [
+   "Criar uma regra de supressão no GuardDuty para o tipo de achado com o IP do scanner",
+   "Desativar o GuardDuty durante as varreduras",
+   "Excluir os achados manualmente toda semana",
+   "Bloquear o scanner na network ACL"
+  ],
+  "c": [
+   0
+  ],
+  "e": "As regras de supressão arquivam automaticamente achados que atendem a critérios específicos, como tipo e IP de origem, sem afetar os demais.",
+  "w": [
+   "",
+   "Deixaria a conta sem detecção nesse período.",
+   "É manual e propenso a erros.",
+   "Impediria a varredura autorizada."
+  ]
+ },
+ {
+  "id": "s33",
+  "lv": "scs",
+  "t": 26,
+  "k": "s",
+  "s": "Uma instância em uma sub-rede pública atende HTTPS. O security group libera a porta 443 de entrada, e a network ACL tem uma regra de entrada para a porta 443 e uma regra de saída só para a porta 443. Os clientes não recebem resposta.\n\nQual é a causa?",
+  "o": [
+   "A network ACL é stateless e precisa de uma regra de saída para as portas efêmeras dos clientes, como 1024 a 65535",
+   "O security group precisa de uma regra de saída para as portas efêmeras",
+   "Falta um NAT gateway na sub-rede pública",
+   "A instância precisa de um IP privado secundário"
+  ],
+  "c": [
+   0
+  ],
+  "e": "As network ACLs não guardam estado: o tráfego de resposta precisa de uma regra própria. As respostas aos clientes saem para as portas efêmeras deles, que não estão liberadas.",
+  "w": [
+   "",
+   "Security groups são stateful: o tráfego de resposta já é permitido.",
+   "O NAT é para saída de sub-redes privadas.",
+   "Não tem relação com o problema."
+  ]
+ },
+ {
+  "id": "s34",
+  "lv": "scs",
+  "t": 26,
+  "k": "s",
+  "s": "Um site sofre com robôs que fazem raspagem de preços e criação automática de contas, gerando custo e distorcendo métricas. A empresa quer identificar e bloquear esses robôs sem prejudicar buscadores legítimos.\n\nQual solução atende a esse requisito?",
+  "o": [
+   "Usar o grupo de regras gerenciadas AWS WAF Bot Control na web ACL do site",
+   "Bloquear todo o tráfego de fora do país",
+   "Aumentar a capacidade dos servidores",
+   "Usar apenas security groups"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O Bot Control identifica e classifica robôs, permitindo bloquear ou limitar os maliciosos e permitir os verificados, como buscadores.",
+  "w": [
+   "",
+   "Bloquearia clientes legítimos e não para robôs locais.",
+   "Só aumenta o custo.",
+   "Security groups não analisam requisições HTTP."
+  ]
+ },
+ {
+  "id": "s35",
+  "lv": "scs",
+  "t": 26,
+  "k": "s",
+  "s": "Um formulário de pagamento envia o número do cartão pelo Amazon CloudFront até a origem. A segurança quer que só o serviço de pagamentos, no back-end, consiga ler esse campo, mesmo que outros componentes no caminho registrem a requisição.\n\nQual recurso atende a esse requisito?",
+  "o": [
+   "Criptografia em nível de campo (field-level encryption) do CloudFront com a chave pública do serviço de pagamentos",
+   "Usar apenas HTTPS entre o cliente e o CloudFront",
+   "Ativar o AWS WAF",
+   "Criptografar o bucket de logs"
+  ],
+  "c": [
+   0
+  ],
+  "e": "A criptografia em nível de campo criptografa campos específicos na borda com uma chave pública. Só quem tem a chave privada, o serviço de pagamentos, consegue ler.",
+  "w": [
+   "",
+   "O HTTPS protege o trânsito, mas o campo fica legível depois do CloudFront.",
+   "O WAF filtra requisições, não criptografa campos.",
+   "Não impede que outros componentes leiam o campo."
+  ]
+ },
+ {
+  "id": "s36",
+  "lv": "scs",
+  "t": 26,
+  "k": "s",
+  "s": "Administradores precisam de SSH em instâncias Linux de sub-redes privadas, sem bastion host, sem IP público e sem abrir a porta 22 para a internet.\n\nQual solução atende a esses requisitos?",
+  "o": [
+   "Criar um EC2 Instance Connect Endpoint na VPC e liberar a porta 22 nas instâncias apenas a partir do security group do endpoint",
+   "Atribuir IPs públicos às instâncias e liberar a porta 22 para 0.0.0.0/0",
+   "Criar um bastion host em uma sub-rede pública",
+   "Criar um NAT gateway"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O EC2 Instance Connect Endpoint permite conexões SSH e RDP a instâncias privadas pela API da AWS, controladas pelo IAM, sem bastion e sem IP público.",
+  "w": [
+   "",
+   "Exporia as instâncias na internet.",
+   "É justamente o bastion que se quer evitar.",
+   "O NAT dá saída para a internet; não permite conexões de entrada."
+  ]
+ },
+ {
+  "id": "s37",
+  "lv": "scs",
+  "t": 26,
+  "k": "s",
+  "s": "As instâncias de uma camada de aplicação mudam de IP o tempo todo por causa do Auto Scaling. O security group do banco precisa permitir a porta 5432 só dessas instâncias.\n\nQual configuração é a MAIS adequada?",
+  "o": [
+   "Permitir no security group do banco a porta 5432 tendo como origem o security group da camada de aplicação",
+   "Permitir a porta 5432 para todo o CIDR da VPC",
+   "Atualizar o security group com os IPs a cada nova instância",
+   "Permitir a porta 5432 para 0.0.0.0/0"
+  ],
+  "c": [
+   0
+  ],
+  "e": "Referenciar outro security group como origem permite o tráfego de qualquer instância associada a ele, independentemente do IP.",
+  "w": [
+   "",
+   "Liberaria o acesso para qualquer recurso da VPC.",
+   "É manual e propenso a erros.",
+   "Exporia o banco."
+  ]
+ },
+ {
+  "id": "s38",
+  "lv": "scs",
+  "t": 26,
+  "k": "s",
+  "s": "Um cluster do Amazon ECS roda vários serviços na mesma instância do EC2. Hoje todos usam a role da instância, e o serviço de relatórios consegue ler a tabela de pagamentos, o que não deveria acontecer.\n\nQual mudança aplica o privilégio mínimo?",
+  "o": [
+   "Criar uma task role do IAM para cada serviço, com só as permissões de que ele precisa, e restringir o uso da role da instância pelas tarefas",
+   "Dar mais permissões à role da instância",
+   "Colocar todos os serviços em uma única tarefa",
+   "Guardar chaves de acesso nas variáveis de ambiente das tarefas"
+  ],
+  "c": [
+   0
+  ],
+  "e": "As task roles dão credenciais próprias a cada tarefa, isolando as permissões entre os serviços na mesma instância.",
+  "w": [
+   "",
+   "Pioraria o problema.",
+   "Misturaria as permissões.",
+   "Chaves fixas são inseguras e difíceis de girar."
+  ]
+ },
+ {
+  "id": "s39",
+  "lv": "scs",
+  "t": 26,
+  "k": "s",
+  "s": "Uma API REST do Amazon API Gateway só pode ser chamada de dentro de uma VPC específica, por um interface VPC endpoint, e nunca pela internet.\n\nQual configuração atende a esse requisito?",
+  "o": [
+   "Criar a API como privada e usar uma política de recurso que permita apenas chamadas vindas do VPC endpoint (aws:SourceVpce)",
+   "Criar a API como regional e esconder a URL",
+   "Usar chaves de API",
+   "Ativar o cache do estágio"
+  ],
+  "c": [
+   0
+  ],
+  "e": "APIs privadas só são acessíveis por VPC endpoints de interface, e a política de recurso limita quais endpoints podem chamá-las.",
+  "w": [
+   "",
+   "Continuaria acessível pela internet.",
+   "Chaves de API identificam clientes, mas não restringem o caminho de rede.",
+   "O cache não controla o acesso."
+  ]
+ },
+ {
+  "id": "s40",
+  "lv": "scs",
+  "t": 26,
+  "k": "s",
+  "s": "Pods de um cluster do Amazon EKS precisam acessar buckets do S3 diferentes, cada aplicação com suas próprias permissões. Hoje todos os pods usam a role dos nós.\n\nQual solução aplica o privilégio mínimo por aplicação?",
+  "o": [
+   "Usar o EKS Pod Identity, ou IAM roles for service accounts, associando uma role do IAM a cada service account",
+   "Dar à role dos nós acesso a todos os buckets",
+   "Guardar chaves de acesso em secrets do Kubernetes",
+   "Criar um cluster por aplicação"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O Pod Identity e o IRSA dão a cada service account uma role do IAM própria, com credenciais temporárias isoladas entre as aplicações.",
+  "w": [
+   "",
+   "Todas as aplicações teriam acesso a tudo.",
+   "Chaves fixas são inseguras.",
+   "Resolve com custo e operação muito maiores."
+  ]
+ },
+ {
+  "id": "s41",
+  "lv": "scs",
+  "t": 26,
+  "k": "m",
+  "s": "Um teste de intrusão mostrou que funções do AWS Lambda e instâncias de uma empresa podem ser usadas para sair para a internet sem controle. A segurança quer que o tráfego de saída só alcance domínios aprovados e que nenhum recurso tenha IP público.\n\nQuais ações atendem a esses requisitos? (Escolha DUAS.)",
+  "o": [
+   "Colocar os recursos em sub-redes privadas e direcionar a saída pelo AWS Network Firewall com uma lista de domínios permitidos",
+   "Usar uma declarative policy ou uma SCP para impedir a associação de IPs públicos às instâncias",
+   "Liberar a saída para 0.0.0.0/0 nos security groups",
+   "Colocar as funções em sub-redes públicas",
+   "Desativar os VPC Flow Logs"
+  ],
+  "c": [
+   0,
+   1
+  ],
+  "e": "O Network Firewall filtra a saída por domínio, e uma política organizacional impede a criação de recursos com IP público, garantindo que a saída passe pelo controle central.",
+  "w": [
+   "",
+   "",
+   "Não restringe nada.",
+   "Funções do Lambda em VPC não recebem IP público, e isso não controla a saída.",
+   "Reduziria a visibilidade."
+  ]
+ },
+ {
+  "id": "s42",
+  "lv": "scs",
+  "t": 27,
+  "k": "s",
+  "s": "Uma conta-membro tem uma SCP que permite s3:*. Um usuário dessa conta tem uma política de identidade que permite s3:DeleteObject, mas um permissions boundary que permite só s3:GetObject.\n\nO usuário consegue apagar objetos?",
+  "o": [
+   "Não, porque a ação precisa ser permitida pela SCP, pela política de identidade e pelo permissions boundary",
+   "Sim, porque a política de identidade permite a ação",
+   "Sim, porque a SCP permite s3:*",
+   "Depende da ordem em que as políticas foram criadas"
+  ],
+  "c": [
+   0
+  ],
+  "e": "A permissão efetiva é a interseção: a ação precisa ser permitida em todos os tipos de política aplicáveis. O boundary não permite DeleteObject.",
+  "w": [
+   "",
+   "A política de identidade sozinha não basta quando há boundary.",
+   "A SCP só define o limite máximo.",
+   "A ordem não importa na avaliação."
+  ]
+ },
+ {
+  "id": "s43",
+  "lv": "scs",
+  "t": 27,
+  "k": "m",
+  "s": "Uma role da conta B precisa ler objetos de um bucket do S3 na conta A, sem criptografia com KMS.\n\nQuais permissões são necessárias? (Escolha DUAS.)",
+  "o": [
+   "Uma política de bucket na conta A que permita s3:GetObject para a role da conta B",
+   "Uma política de identidade na role da conta B que permita s3:GetObject nos objetos do bucket",
+   "Uma SCP na conta A que permita a conta B",
+   "Tornar o bucket público",
+   "Uma ACL de objeto concedendo controle total à conta B"
+  ],
+  "c": [
+   0,
+   1
+  ],
+  "e": "No acesso entre contas, a conta dona do recurso precisa permitir o acesso pela política de recurso, e a conta do principal precisa permitir a ação na política de identidade.",
+  "w": [
+   "",
+   "",
+   "SCPs não concedem permissões e não se aplicam a principais de outras contas.",
+   "Exporia os dados.",
+   "ACLs são desaconselhadas e não substituem a política de identidade da conta B."
+  ]
+ },
+ {
+  "id": "s44",
+  "lv": "scs",
+  "t": 27,
+  "k": "s",
+  "s": "Servidores on-premises precisam chamar APIs da AWS. Hoje usam chaves de acesso de longo prazo guardadas em arquivos. A empresa já tem uma autoridade certificadora interna que emite certificados para esses servidores.\n\nQual solução elimina as chaves de longo prazo?",
+  "o": [
+   "Usar o IAM Roles Anywhere com a autoridade certificadora como âncora de confiança, para que os servidores obtenham credenciais temporárias com seus certificados",
+   "Trocar as chaves de acesso a cada 90 dias",
+   "Guardar as chaves no Secrets Manager e baixá-las nos servidores",
+   "Criar um usuário do IAM por servidor"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O IAM Roles Anywhere permite que cargas fora da AWS troquem um certificado X.509 por credenciais temporárias de uma role.",
+  "w": [
+   "",
+   "Continua usando chaves de longo prazo.",
+   "O servidor ainda precisaria de uma credencial para acessar o segredo.",
+   "Continua com chaves de longo prazo."
+  ]
+ },
+ {
+  "id": "s45",
+  "lv": "scs",
+  "t": 27,
+  "k": "s",
+  "s": "A segurança exige que a exclusão de buckets e de instâncias de produção só seja possível se o usuário tiver se autenticado com MFA na sessão.\n\nQual configuração atende a esse requisito?",
+  "o": [
+   "Uma política com Deny para essas ações quando aws:MultiFactorAuthPresent for false ou não existir",
+   "Uma política com Allow para essas ações sem condições",
+   "Ativar o CloudTrail",
+   "Usar senhas mais longas"
+  ],
+  "c": [
+   0
+  ],
+  "e": "A condição aws:MultiFactorAuthPresent indica se a sessão foi autenticada com MFA. Negando as ações sem MFA, elas só funcionam em sessões autenticadas com MFA.",
+  "w": [
+   "",
+   "Não exige MFA.",
+   "Registra, mas não impede.",
+   "Não substitui o MFA."
+  ]
+ },
+ {
+  "id": "s46",
+  "lv": "scs",
+  "t": 27,
+  "k": "s",
+  "s": "Uma organização com 200 contas quer reduzir o risco das credenciais de root das contas-membro, que quase nunca são usadas, e conseguir executar ações privilegiadas pontuais de forma central.\n\nQual solução atende a esse requisito?",
+  "o": [
+   "Ativar o gerenciamento centralizado de acesso root no IAM para a organização e remover as credenciais de root das contas-membro",
+   "Compartilhar a senha de root de todas as contas em uma planilha protegida",
+   "Criar chaves de acesso para o root de cada conta",
+   "Desativar o MFA do root para facilitar o acesso"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O gerenciamento centralizado de acesso root permite remover as credenciais de root das contas-membro e executar tarefas privilegiadas com sessões de curta duração a partir da conta de gerenciamento ou de um administrador delegado.",
+  "w": [
+   "",
+   "Aumenta muito o risco.",
+   "Chaves de root nunca devem ser criadas.",
+   "Reduz a proteção."
+  ]
+ },
+ {
+  "id": "s47",
+  "lv": "scs",
+  "t": 27,
+  "k": "s",
+  "s": "Uma empresa permite que o serviço de um parceiro grave logs em um bucket do S3 por meio de uma política de recurso que confia no principal de serviço. A segurança teme que outra conta use o mesmo serviço para gravar no bucket (confused deputy).\n\nQual configuração reduz esse risco?",
+  "o": [
+   "Adicionar à política as condições aws:SourceAccount e aws:SourceArn com a conta e o recurso de origem esperados",
+   "Tornar o bucket público",
+   "Remover a criptografia do bucket",
+   "Ativar o versionamento"
+  ],
+  "c": [
+   0
+  ],
+  "e": "As condições aws:SourceAccount e aws:SourceArn garantem que o serviço só atue no bucket em nome do recurso e da conta autorizados.",
+  "w": [
+   "",
+   "Aumentaria o risco.",
+   "Não tem relação com o problema.",
+   "Não impede a gravação indevida."
+  ]
+ },
+ {
+  "id": "s48",
+  "lv": "scs",
+  "t": 27,
+  "k": "s",
+  "s": "Uma aplicação SaaS precisa de regras de autorização detalhadas dentro do próprio sistema, como \"um gerente pode aprovar despesas da sua equipe até R$ 10.000\", e quer separar essas regras do código.\n\nQual serviço atende a esse requisito?",
+  "o": [
+   "Amazon Verified Permissions, com políticas escritas na linguagem Cedar",
+   "Políticas do IAM para cada usuário da aplicação",
+   "Security groups",
+   "AWS Shield"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O Verified Permissions é um serviço de autorização para aplicações, com políticas em Cedar avaliadas a cada decisão, fora do código.",
+  "w": [
+   "",
+   "O IAM controla o acesso a recursos da AWS, não regras de negócio de usuários da aplicação.",
+   "Controlam tráfego de rede.",
+   "Protege contra DDoS."
+  ]
+ },
+ {
+  "id": "s49",
+  "lv": "scs",
+  "t": 27,
+  "k": "s",
+  "s": "Uma aplicação usa um user pool do Amazon Cognito e sofre com tentativas de login usando senhas vazadas de outros sites. A empresa quer exigir MFA só quando o login parecer arriscado.\n\nQual recurso atende a esse requisito?",
+  "o": [
+   "Ativar a proteção contra ameaças (threat protection) do Cognito com autenticação adaptativa e detecção de credenciais comprometidas",
+   "Desativar o login por senha",
+   "Exigir MFA para todos em todos os logins",
+   "Usar um identity pool"
+  ],
+  "c": [
+   0
+  ],
+  "e": "A proteção contra ameaças avalia o risco de cada login e pode exigir MFA ou bloquear conforme o risco, além de detectar senhas comprometidas.",
+  "w": [
+   "",
+   "Mudaria completamente a experiência sem necessidade.",
+   "Funciona, mas o requisito é exigir MFA só nos logins arriscados.",
+   "O identity pool troca tokens por credenciais da AWS; não avalia o risco do login."
+  ]
+ },
+ {
+  "id": "s50",
+  "lv": "scs",
+  "t": 27,
+  "k": "s",
+  "s": "A segurança quer que uma role de administração só possa ser usada a partir da rede corporativa, mas os serviços da AWS que agem em nome dessa role, como o CloudFormation, devem continuar funcionando.\n\nQual política atende a esse requisito?",
+  "o": [
+   "Negar as ações quando aws:SourceIp não estiver na faixa corporativa, exceto quando aws:ViaAWSService for true",
+   "Negar todas as ações quando aws:SourceIp não estiver na faixa corporativa, sem exceções",
+   "Permitir todas as ações sem condições",
+   "Usar apenas MFA"
+  ],
+  "c": [
+   0
+  ],
+  "e": "Chamadas feitas por serviços em nome do usuário não vêm do IP corporativo. A exceção com aws:ViaAWSService evita bloquear essas chamadas.",
+  "w": [
+   "",
+   "Quebraria as chamadas que os serviços da AWS fazem em nome da role.",
+   "Não restringe a origem.",
+   "Não restringe a rede de origem."
+  ]
+ },
+ {
+  "id": "s51",
+  "lv": "scs",
+  "t": 28,
+  "k": "s",
+  "s": "Uma empresa quer impedir que documentos no Amazon S3 sejam apagados por 5 anos. Usuários comuns não podem apagar, mas uma equipe de compliance autorizada deve conseguir remover a proteção em casos excepcionais.\n\nQual configuração atende a esse requisito?",
+  "o": [
+   "Object Lock no modo de governança, com a permissão s3:BypassGovernanceRetention só para a equipe de compliance",
+   "Object Lock no modo de conformidade",
+   "Versionamento sem Object Lock",
+   "Uma regra de ciclo de vida"
+  ],
+  "c": [
+   0
+  ],
+  "e": "No modo de governança, a proteção pode ser contornada por quem tem permissão especial. No modo de conformidade, ninguém consegue remover a proteção antes do prazo.",
+  "w": [
+   "",
+   "Impediria inclusive a equipe de compliance.",
+   "Ainda permite apagar versões com as permissões certas.",
+   "Não impede exclusões."
+  ]
+ },
+ {
+  "id": "s52",
+  "lv": "scs",
+  "t": 28,
+  "k": "s",
+  "s": "Um serviço da AWS precisa usar temporariamente uma chave do KMS para descriptografar dados em nome de uma aplicação, durante um processamento específico, sem alterar a política da chave.\n\nQual mecanismo atende a esse requisito?",
+  "o": [
+   "Criar uma concessão (grant) do KMS para o principal, com as operações necessárias, e revogá-la ao final",
+   "Adicionar o principal como administrador da chave",
+   "Exportar a chave",
+   "Desativar a política da chave"
+  ],
+  "c": [
+   0
+  ],
+  "e": "Grants delegam permissões específicas de uma chave de forma programática e temporária, sem editar a política da chave, e podem ser revogados.",
+  "w": [
+   "",
+   "Daria permissões excessivas e permanentes.",
+   "Chaves do KMS não podem ser exportadas.",
+   "Toda chave precisa de uma política."
+  ]
+ },
+ {
+  "id": "s53",
+  "lv": "scs",
+  "t": 28,
+  "k": "s",
+  "s": "Por exigência regulatória, uma empresa precisa gerar o material das chaves de criptografia no próprio HSM on-premises e poder torná-lo indisponível na AWS em uma data definida, mas quer usar as integrações do KMS com os serviços da AWS.\n\nQual solução atende a esses requisitos?",
+  "o": [
+   "Criar uma chave do KMS sem material e importar o material gerado on-premises, com uma data de expiração",
+   "Usar uma chave do KMS com material gerado pela AWS",
+   "Guardar as chaves em um bucket do S3",
+   "Usar apenas chaves gerenciadas pela AWS"
+  ],
+  "c": [
+   0
+  ],
+  "e": "Com material importado (BYOK), a empresa gera as chaves no próprio ambiente, pode definir expiração e apagar o material, tornando a chave inutilizável quando quiser.",
+  "w": [
+   "",
+   "O material seria gerado pela AWS.",
+   "Inseguro e sem integração com os serviços.",
+   "A empresa não controla a origem nem a expiração."
+  ]
+ },
+ {
+  "id": "s54",
+  "lv": "scs",
+  "t": 28,
+  "k": "s",
+  "s": "Uma role de outra conta precisa ler um segredo do AWS Secrets Manager. O segredo está criptografado com a chave padrão aws/secretsmanager, e o acesso falha mesmo com uma política de recurso no segredo.\n\nQual mudança resolve o problema?",
+  "o": [
+   "Recriptografar o segredo com uma chave do KMS gerenciada pelo cliente, cuja política permita kms:Decrypt para a outra conta",
+   "Tornar o segredo público",
+   "Copiar o valor do segredo para um parâmetro do Parameter Store sem criptografia",
+   "Remover a política de recurso do segredo"
+  ],
+  "c": [
+   0
+  ],
+  "e": "A política da chave gerenciada pela AWS não pode ser alterada para dar acesso a outra conta. É preciso uma chave gerenciada pelo cliente que permita a descriptografia pela outra conta.",
+  "w": [
+   "",
+   "Segredos não podem ser públicos e isso seria inseguro.",
+   "Exporia o segredo.",
+   "Sem a política de recurso, a outra conta perde o acesso ao segredo."
+  ]
+ },
+ {
+  "id": "s55",
+  "lv": "scs",
+  "t": 28,
+  "k": "s",
+  "s": "Uma aplicação atrás de um Application Load Balancer precisa recusar conexões com versões antigas de TLS, aceitando só TLS 1.2 ou superior, com um certificado público gerenciado e renovado automaticamente.\n\nQual configuração atende a esse requisito?",
+  "o": [
+   "Usar um certificado do AWS Certificate Manager no listener HTTPS e escolher uma política de segurança do ALB que aceite apenas TLS 1.2 ou superior",
+   "Gerar um certificado autoassinado e instalar nas instâncias",
+   "Usar um listener HTTP",
+   "Ativar o WAF sem alterar o listener"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O ACM fornece e renova certificados públicos para o ALB, e a política de segurança do listener define as versões de TLS e as cifras aceitas.",
+  "w": [
+   "",
+   "Clientes não confiariam no certificado, e a renovação seria manual.",
+   "Não usa TLS.",
+   "O WAF não controla as versões de TLS."
+  ]
+ },
+ {
+  "id": "s56",
+  "lv": "scs",
+  "t": 28,
+  "k": "s",
+  "s": "Uma empresa usa SSE-KMS em buckets do S3 com bilhões de objetos, e o custo e o limite de requisições ao KMS ficaram altos.\n\nQual mudança reduz as chamadas ao KMS mantendo o SSE-KMS?",
+  "o": [
+   "Ativar as S3 Bucket Keys nos buckets",
+   "Trocar para SSE-C",
+   "Desativar a criptografia",
+   "Criar uma chave do KMS por objeto"
+  ],
+  "c": [
+   0
+  ],
+  "e": "As Bucket Keys geram uma chave no nível do bucket, usada por um tempo para criar as chaves dos objetos, reduzindo muito as chamadas ao KMS.",
+  "w": [
+   "",
+   "Exigiria que os clientes gerenciassem as chaves e enviassem a chave em cada requisição.",
+   "Violaria a exigência de criptografia.",
+   "Aumentaria as chamadas e o custo."
+  ]
+ },
+ {
+  "id": "s57",
+  "lv": "scs",
+  "t": 28,
+  "k": "s",
+  "s": "Uma empresa precisa compartilhar com uma conta parceira um snapshot do EBS criptografado com a chave padrão aws/ebs.\n\nQual é o procedimento correto?",
+  "o": [
+   "Copiar o snapshot recriptografando com uma chave gerenciada pelo cliente, permitir o uso dessa chave pela conta parceira e compartilhar a cópia",
+   "Compartilhar o snapshot atual diretamente",
+   "Tornar o snapshot público",
+   "Desativar a criptografia do snapshot"
+  ],
+  "c": [
+   0
+  ],
+  "e": "Snapshots criptografados com a chave padrão não podem ser compartilhados, porque a política dela não pode ser alterada. É preciso usar uma chave gerenciada pelo cliente e compartilhá-la.",
+  "w": [
+   "",
+   "A outra conta não conseguiria usar a chave padrão.",
+   "Snapshots criptografados não podem ser públicos, e isso seria inseguro.",
+   "Não é possível remover a criptografia de um snapshot criptografado."
+  ]
+ },
+ {
+  "id": "s58",
+  "lv": "scs",
+  "t": 28,
+  "k": "s",
+  "s": "Um banco Amazon RDS for MySQL de produção foi criado sem criptografia em repouso, e a auditoria exige criptografá-lo.\n\nQual é o procedimento correto?",
+  "o": [
+   "Criar um snapshot, copiá-lo com criptografia usando uma chave do KMS e restaurar um novo banco a partir da cópia criptografada",
+   "Ativar a criptografia nas configurações do banco existente",
+   "Criar uma réplica de leitura criptografada a partir do banco sem criptografia",
+   "Criptografar os dados com funções do MySQL nas tabelas"
+  ],
+  "c": [
+   0
+  ],
+  "e": "A criptografia do RDS só é definida na criação. O caminho é copiar um snapshot com criptografia e restaurar um novo banco a partir dele.",
+  "w": [
+   "",
+   "Não é possível ativar a criptografia em uma instância existente.",
+   "A réplica de um banco sem criptografia também fica sem criptografia.",
+   "Não é a criptografia em repouso exigida e dá muito trabalho."
+  ]
+ },
+ {
+  "id": "s59",
+  "lv": "scs",
+  "t": 28,
+  "k": "s",
+  "s": "Uma aplicação precisa criptografar dados sensíveis no lado do cliente, antes de gravá-los em vários serviços, usando chaves do KMS e envelope encryption, sem implementar a criptografia do zero.\n\nQual ferramenta atende a esse requisito?",
+  "o": [
+   "AWS Encryption SDK",
+   "AWS Shield",
+   "Amazon Inspector",
+   "AWS Config"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O AWS Encryption SDK implementa envelope encryption com boas práticas e se integra ao KMS para proteger as chaves de dados.",
+  "w": [
+   "",
+   "Protege contra DDoS.",
+   "Procura vulnerabilidades.",
+   "Registra configurações."
+  ]
+ },
+ {
+  "id": "s60",
+  "lv": "scs",
+  "t": 29,
+  "k": "s",
+  "s": "Uma empresa usa o AWS Control Tower e quer, além de detectar recursos fora do padrão, impedir que templates do CloudFormation criem recursos não conformes antes mesmo da criação.\n\nQual tipo de controle do Control Tower atende a esse requisito?",
+  "o": [
+   "Controles proativos, implementados com CloudFormation Hooks",
+   "Controles detectivos com o AWS Config",
+   "Controles preventivos com SCPs apenas para Regiões",
+   "Relatórios do AWS Artifact"
+  ],
+  "c": [
+   0
+  ],
+  "e": "Os controles proativos verificam os recursos antes da criação por templates do CloudFormation e bloqueiam os que não seguem as regras.",
+  "w": [
+   "",
+   "Detectam depois que o recurso já existe.",
+   "Impedem ações por permissão, mas não avaliam as propriedades dos recursos nos templates.",
+   "Fornecem relatórios de conformidade da AWS."
+  ]
+ },
+ {
+  "id": "s61",
+  "lv": "scs",
+  "t": 29,
+  "k": "s",
+  "s": "Uma organização quer garantir que, em todas as contas, as instâncias novas usem o IMDSv2 por padrão e que AMIs e snapshots nunca possam ser compartilhados publicamente, mesmo que alguém tente mudar essas configurações.\n\nQual recurso do AWS Organizations atende a esse requisito de forma declarativa?",
+  "o": [
+   "Políticas declarativas (declarative policies) para o EC2",
+   "Políticas de tags",
+   "Políticas de backup",
+   "Políticas de opt-out de serviços de IA"
+  ],
+  "c": [
+   0
+  ],
+  "e": "As políticas declarativas definem a configuração desejada de serviços, como os padrões do IMDS e o bloqueio de compartilhamento público de AMIs e snapshots, e a mantêm em todas as contas.",
+  "w": [
+   "",
+   "Padronizam tags.",
+   "Definem planos de backup.",
+   "Controlam o uso de dados por serviços de IA."
+  ]
+ },
+ {
+  "id": "s62",
+  "lv": "scs",
+  "t": 29,
+  "k": "s",
+  "s": "Uma empresa quer garantir que buckets do S3 e chaves do KMS da organização nunca sejam acessados por principais de fora dela, mesmo que alguém escreva uma política de recurso permissiva por engano.\n\nQual recurso do AWS Organizations atende a esse requisito?",
+  "o": [
+   "Resource control policies (RCPs) que neguem acesso quando o principal não for da organização",
+   "SCPs aplicadas às contas",
+   "Políticas de tags",
+   "Políticas de backup"
+  ],
+  "c": [
+   0
+  ],
+  "e": "As RCPs definem o limite máximo de permissões dos recursos, valendo inclusive para principais de fora da organização. As SCPs só limitam os principais das próprias contas.",
+  "w": [
+   "",
+   "As SCPs não afetam principais de outras contas que acessam os recursos.",
+   "Padronizam tags.",
+   "Definem planos de backup."
+  ]
+ },
+ {
+  "id": "s63",
+  "lv": "scs",
+  "t": 29,
+  "k": "m",
+  "s": "Uma empresa quer criar um perímetro de dados: suas identidades só devem acessar recursos confiáveis, e seus recursos só devem ser acessados por identidades confiáveis, a partir de redes esperadas.\n\nQuais controles fazem parte desse perímetro? (Escolha DUAS.)",
+  "o": [
+   "SCPs que limitem as identidades da organização a recursos da própria organização, por exemplo com aws:ResourceOrgID",
+   "RCPs e políticas de VPC endpoint que limitem os recursos a principais da organização e a redes esperadas",
+   "Desativar o MFA",
+   "Tornar todos os buckets públicos",
+   "Remover os logs do CloudTrail"
+  ],
+  "c": [
+   0,
+   1
+  ],
+  "e": "O perímetro de dados combina SCPs, RCPs e políticas de VPC endpoint para garantir identidades, recursos e redes confiáveis.",
+  "w": [
+   "",
+   "",
+   "Reduz a segurança.",
+   "Contraria o perímetro.",
+   "Reduz a visibilidade."
+  ]
+ },
+ {
+  "id": "s64",
+  "lv": "scs",
+  "t": 29,
+  "k": "s",
+  "s": "Uma empresa migrou cargas do EC2 para o Amazon ECS com Fargate e quer entender o que muda no modelo de responsabilidade compartilhada.\n\nQual afirmação está CORRETA?",
+  "o": [
+   "A AWS passa a cuidar do sistema operacional e dos patches dos hosts, e o cliente continua responsável pelas imagens de contêiner, pelas permissões e pela configuração da aplicação",
+   "O cliente continua aplicando patches no sistema operacional dos hosts",
+   "A AWS passa a ser responsável pelas vulnerabilidades das imagens de contêiner do cliente",
+   "O cliente deixa de ter qualquer responsabilidade de segurança"
+  ],
+  "c": [
+   0
+  ],
+  "e": "No Fargate, a AWS gerencia a infraestrutura e o sistema operacional dos hosts. O cliente cuida do conteúdo das imagens, das roles, da rede e da aplicação.",
+  "w": [
+   "",
+   "No Fargate, os hosts são gerenciados pela AWS.",
+   "As imagens são do cliente.",
+   "O cliente continua responsável pela segurança na nuvem."
+  ]
+ },
+ {
+  "id": "s65",
+  "lv": "scs",
+  "t": 29,
+  "k": "s",
+  "s": "A auditoria pede uma lista de todos os volumes do EBS e buckets do S3 sem criptografia em todas as contas e Regiões da organização, gerada rapidamente.\n\nQual solução atende a esse requisito?",
+  "o": [
+   "Usar consultas avançadas do AWS Config sobre um agregador da organização",
+   "Entrar em cada conta e Região pelo console",
+   "Usar o AWS Trusted Advisor de uma conta",
+   "Usar o Amazon Inspector"
+  ],
+  "c": [
+   0
+  ],
+  "e": "As consultas avançadas do Config usam SQL sobre o inventário de configuração e, com um agregador, cobrem todas as contas e Regiões.",
+  "w": [
+   "",
+   "É lento e propenso a erros.",
+   "Cobre só a conta e não lista todos os recursos por configuração.",
+   "Procura vulnerabilidades de software."
+  ]
  }
 ]

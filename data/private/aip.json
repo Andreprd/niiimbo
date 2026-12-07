@@ -694,5 +694,819 @@
    "É desproporcional e inviável de operar.",
    "Avalia configurações, não custo por cliente nem desempenho."
   ]
+ },
+ {
+  "id": "g31",
+  "lv": "aip",
+  "t": 12,
+  "k": "s",
+  "s": "Uma base de conhecimento do Amazon Bedrock indexa relatórios técnicos longos que mudam de assunto várias vezes dentro de uma mesma página. Com chunking de tamanho fixo, os trechos recuperados misturam assuntos diferentes, e as respostas perdem precisão.\n\nQual estratégia de chunking é a MAIS adequada?",
+  "o": [
+   "Chunking semântico, que divide o texto conforme a mudança de significado entre as frases",
+   "Chunking fixo com trechos ainda maiores",
+   "Nenhum chunking, indexando cada documento inteiro",
+   "Chunking fixo com sobreposição de 0%"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O chunking semântico usa embeddings para encontrar pontos em que o assunto muda e cria trechos com significado coeso, o que melhora a relevância da recuperação.",
+  "w": [
+   "",
+   "Trechos maiores misturariam ainda mais assuntos.",
+   "Documentos inteiros ultrapassam limites e diluem a relevância dos embeddings.",
+   "Sem sobreposição, o contexto nas bordas dos trechos piora, e o problema da mistura continua."
+  ]
+ },
+ {
+  "id": "g32",
+  "lv": "aip",
+  "t": 12,
+  "k": "s",
+  "s": "Uma empresa já usa o Amazon Aurora PostgreSQL para seus dados transacionais e quer criar uma base de conhecimento do Amazon Bedrock reaproveitando o banco que a equipe já opera, sem adicionar outro serviço de banco vetorial.\n\nQual opção de armazenamento vetorial atende a esse requisito?",
+  "o": [
+   "O Aurora PostgreSQL com a extensão pgvector",
+   "O Amazon DynamoDB sem índices vetoriais",
+   "O Amazon S3 Glacier",
+   "O Amazon ElastiCache for Memcached"
+  ],
+  "c": [
+   0
+  ],
+  "e": "As bases de conhecimento do Bedrock aceitam o Aurora PostgreSQL com pgvector como armazenamento vetorial, aproveitando um banco que a equipe já conhece.",
+  "w": [
+   "",
+   "Sem recursos de busca vetorial, não serve como armazenamento da base de conhecimento.",
+   "É armazenamento de arquivamento, não um banco vetorial.",
+   "O Memcached não é uma opção de armazenamento vetorial para bases de conhecimento."
+  ]
+ },
+ {
+  "id": "g33",
+  "lv": "aip",
+  "t": 12,
+  "k": "s",
+  "s": "Os manuais de uma empresa são PDFs com tabelas complexas, gráficos e layouts de várias colunas. Na base de conhecimento do Amazon Bedrock, o texto extraído das tabelas sai embaralhado, e as respostas sobre esses dados são ruins.\n\nQual configuração MAIS melhora a ingestão desses documentos?",
+  "o": [
+   "Usar o parsing avançado da base de conhecimento com um modelo de fundação ou o Bedrock Data Automation como parser",
+   "Aumentar o tamanho dos trechos",
+   "Converter os PDFs para imagens JPEG",
+   "Usar um modelo de embeddings com menos dimensões"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O parsing avançado interpreta tabelas, gráficos e layouts complexos antes do chunking, gerando um texto estruturado que melhora a recuperação.",
+  "w": [
+   "",
+   "O problema está na extração do texto, não no tamanho dos trechos.",
+   "Perderia a estrutura e dificultaria ainda mais a extração.",
+   "Não corrige o texto embaralhado."
+  ]
+ },
+ {
+  "id": "g34",
+  "lv": "aip",
+  "t": 12,
+  "k": "s",
+  "s": "Gerentes querem perguntar em linguagem natural coisas como \"qual foi o faturamento por região no último trimestre?\". Os dados estão em tabelas do Amazon Redshift, e as respostas precisam vir de consultas exatas, não de trechos de texto.\n\nQual solução atende a esse requisito com o MENOR esforço?",
+  "o": [
+   "Usar uma base de conhecimento do Amazon Bedrock com uma fonte de dados estruturados no Redshift, que converte as perguntas em SQL",
+   "Exportar as tabelas para PDF e indexá-las em uma base de conhecimento comum",
+   "Fazer fine-tuning de um modelo com as tabelas",
+   "Colocar todas as tabelas no prompt a cada pergunta"
+  ],
+  "c": [
+   0
+  ],
+  "e": "As bases de conhecimento com dados estruturados geram consultas SQL a partir da pergunta, executam-nas no Redshift e usam o resultado na resposta.",
+  "w": [
+   "",
+   "Transformar tabelas em texto perde a precisão das consultas.",
+   "O modelo não aprende a consultar dados que mudam; ficaria desatualizado.",
+   "Ultrapassaria a janela de contexto e custaria muito."
+  ]
+ },
+ {
+  "id": "g35",
+  "lv": "aip",
+  "t": 12,
+  "k": "s",
+  "s": "Um assistente de compliance precisa responder perguntas como \"quais fornecedores estão ligados a empresas sancionadas por meio de sócios em comum?\". A busca vetorial comum não encontra essas relações indiretas entre entidades.\n\nQual abordagem é a MAIS adequada?",
+  "o": [
+   "Usar GraphRAG com uma base de conhecimento do Bedrock e o Amazon Neptune Analytics",
+   "Aumentar o número de trechos retornados",
+   "Usar chunking fixo menor",
+   "Usar um modelo com temperature maior"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O GraphRAG combina a busca vetorial com um grafo de entidades e relações, o que permite encontrar conexões indiretas entre documentos.",
+  "w": [
+   "",
+   "Mais trechos não garantem as relações entre entidades.",
+   "Trechos menores não criam relações.",
+   "Deixaria as respostas menos precisas."
+  ]
+ },
+ {
+  "id": "g36",
+  "lv": "aip",
+  "t": 12,
+  "k": "s",
+  "s": "Uma base de conhecimento com 50 milhões de trechos usa embeddings de 1.024 dimensões. O custo do armazenamento vetorial e a latência das buscas estão altos, e os testes mostram que 512 dimensões mantêm uma qualidade aceitável.\n\nQual mudança atende a esse cenário?",
+  "o": [
+   "Reindexar usando o modelo de embeddings com 512 dimensões, como as opções do Amazon Titan Text Embeddings V2",
+   "Trocar a busca vetorial por busca só por palavra-chave",
+   "Duplicar os trechos para aumentar a precisão",
+   "Aumentar o tamanho dos trechos para 10.000 tokens"
+  ],
+  "c": [
+   0
+  ],
+  "e": "Embeddings com menos dimensões ocupam menos espaço e tornam a busca mais rápida. Alguns modelos, como o Titan Text Embeddings V2, permitem escolher a dimensão.",
+  "w": [
+   "",
+   "Perderia a busca por significado.",
+   "Aumentaria custo e latência.",
+   "Trechos enormes pioram a relevância e não reduzem o custo como esperado."
+  ]
+ },
+ {
+  "id": "g37",
+  "lv": "aip",
+  "t": 12,
+  "k": "s",
+  "s": "Uma empresa usa um modelo grande do Amazon Bedrock que dá ótimos resultados em um caso de uso específico, mas é caro e lento. Ela quer um modelo menor que imite o desempenho do grande nesse caso, sem criar manualmente um conjunto de dados rotulado.\n\nQual recurso atende a esse requisito?",
+  "o": [
+   "Amazon Bedrock Model Distillation, usando o modelo grande como professor e um modelo menor como aluno",
+   "Pré-treinamento continuado do modelo grande",
+   "Aumentar o throughput provisionado do modelo grande",
+   "Reduzir a temperature do modelo grande"
+  ],
+  "c": [
+   0
+  ],
+  "e": "A destilação gera respostas com o modelo professor a partir dos prompts do caso de uso e usa essas respostas para ajustar um modelo menor, mais barato e mais rápido.",
+  "w": [
+   "",
+   "Mantém o modelo grande e caro.",
+   "Mantém o custo do modelo grande.",
+   "Não muda o custo nem a velocidade."
+  ]
+ },
+ {
+  "id": "g38",
+  "lv": "aip",
+  "t": 12,
+  "k": "s",
+  "s": "Uma equipe vai fazer fine-tuning de um modelo no Amazon Bedrock para classificar chamados no padrão da empresa.\n\nComo os dados de treinamento devem ser preparados?",
+  "o": [
+   "Em um arquivo JSONL no Amazon S3, com exemplos de entrada e a resposta esperada no formato aceito pelo modelo",
+   "Como PDFs soltos no S3, sem respostas",
+   "Como uma planilha guardada no computador do engenheiro",
+   "Como um único arquivo de texto com todas as conversas misturadas"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O fine-tuning no Bedrock usa dados rotulados em JSONL no S3, com pares de entrada e saída no formato definido para o modelo.",
+  "w": [
+   "",
+   "Documentos sem respostas servem para pré-treinamento continuado, não para fine-tuning.",
+   "Os dados precisam estar no S3 e no formato esperado.",
+   "Sem estrutura, não há como separar entradas e respostas."
+  ]
+ },
+ {
+  "id": "g39",
+  "lv": "aip",
+  "t": 12,
+  "k": "s",
+  "s": "Uma empresa fez fine-tuning de um modelo de pesos abertos fora da AWS e quer usá-lo pelo Amazon Bedrock, com a mesma API e sem gerenciar a infraestrutura de inferência.\n\nQual recurso atende a esse requisito?",
+  "o": [
+   "Amazon Bedrock Custom Model Import",
+   "Amazon Bedrock Guardrails",
+   "Amazon Bedrock Knowledge Bases",
+   "Amazon Bedrock Prompt Management"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O Custom Model Import permite importar pesos de modelos compatíveis, ajustados fora da AWS, e usá-los pelo Bedrock de forma serverless.",
+  "w": [
+   "",
+   "Filtra conteúdo; não importa modelos.",
+   "Conecta documentos aos modelos, mas não importa modelos.",
+   "Versiona prompts; não importa modelos."
+  ]
+ },
+ {
+  "id": "g40",
+  "lv": "aip",
+  "t": 12,
+  "k": "s",
+  "s": "Um e-commerce quer que os clientes encontrem produtos enviando uma foto ou digitando uma descrição, com a mesma busca funcionando para os dois tipos de entrada.\n\nQual abordagem atende a esse requisito?",
+  "o": [
+   "Gerar embeddings multimodais das imagens e dos textos com um modelo como o Amazon Titan Multimodal Embeddings e fazer a busca em um índice vetorial",
+   "Usar apenas busca por palavra-chave nas descrições",
+   "Converter as imagens em nomes de arquivo e buscar pelo nome",
+   "Fazer fine-tuning de um modelo de texto com as fotos"
+  ],
+  "c": [
+   0
+  ],
+  "e": "Embeddings multimodais representam imagens e textos no mesmo espaço vetorial, permitindo encontrar produtos parecidos a partir de uma foto ou de uma descrição.",
+  "w": [
+   "",
+   "Não funciona com fotos.",
+   "Os nomes de arquivo não descrevem o conteúdo das imagens.",
+   "Modelos só de texto não processam imagens."
+  ]
+ },
+ {
+  "id": "g41",
+  "lv": "aip",
+  "t": 17,
+  "k": "s",
+  "s": "Uma aplicação usa a Converse API do Amazon Bedrock com uma ferramenta \"consultar_pedido\" definida na configuração. O modelo respondeu com stopReason igual a tool_use e um bloco toolUse com o número do pedido.\n\nO que a aplicação deve fazer em seguida?",
+  "o": [
+   "Executar a consulta no próprio sistema e enviar o resultado em um bloco toolResult em uma nova chamada, junto com o histórico da conversa",
+   "Mostrar a resposta do modelo ao usuário como está",
+   "Encerrar a conversa, porque houve erro",
+   "Aumentar o maxTokens e repetir a mesma chamada"
+  ],
+  "c": [
+   0
+  ],
+  "e": "No uso de ferramentas, o modelo só pede a ferramenta. A aplicação executa a ação e devolve o resultado em um toolResult, e o modelo usa esse resultado para formular a resposta.",
+  "w": [
+   "",
+   "A resposta ainda não tem o resultado do pedido.",
+   "tool_use não é erro; indica que o modelo pediu uma ferramenta.",
+   "Repetir a chamada produziria o mesmo pedido de ferramenta."
+  ]
+ },
+ {
+  "id": "g42",
+  "lv": "aip",
+  "t": 17,
+  "k": "s",
+  "s": "Uma aplicação extrai dados de notas fiscais com um modelo do Amazon Bedrock e precisa receber sempre um JSON válido com campos fixos, como cnpj, valor e data, para gravar no banco.\n\nQual abordagem dá a resposta estruturada de forma MAIS confiável?",
+  "o": [
+   "Definir uma ferramenta com um JSON Schema dos campos e fazer o modelo responder por meio dela",
+   "Pedir no prompt \"responda em JSON\" e aumentar a temperature",
+   "Usar expressões regulares para encontrar os valores no texto livre",
+   "Pedir ao modelo uma resposta em tabela Markdown"
+  ],
+  "c": [
+   0
+  ],
+  "e": "Uma ferramenta com JSON Schema obriga o modelo a devolver os argumentos no formato definido, o que torna a saída estruturada bem mais confiável que uma instrução solta.",
+  "w": [
+   "",
+   "Mais temperature aumenta a variação e os erros de formato.",
+   "Frágil e sujeito a erros com variações no texto.",
+   "Ainda exigiria interpretar o texto."
+  ]
+ },
+ {
+  "id": "g43",
+  "lv": "aip",
+  "t": 17,
+  "k": "s",
+  "s": "Uma equipe quer montar visualmente um fluxo que recebe a pergunta, classifica a intenção com um prompt, consulta uma base de conhecimento ou chama uma função do AWS Lambda conforme a intenção e formata a resposta, sem escrever o código de orquestração.\n\nQual recurso atende a esse requisito?",
+  "o": [
+   "Amazon Bedrock Flows",
+   "Amazon Bedrock Guardrails",
+   "Amazon Bedrock Model Distillation",
+   "Amazon CloudWatch"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O Bedrock Flows permite criar fluxos de IA generativa visualmente, conectando prompts, bases de conhecimento, funções do Lambda e condições.",
+  "w": [
+   "",
+   "Filtra conteúdo; não orquestra etapas.",
+   "Cria modelos menores; não orquestra fluxos.",
+   "Monitora métricas e logs."
+  ]
+ },
+ {
+  "id": "g44",
+  "lv": "aip",
+  "t": 17,
+  "k": "s",
+  "s": "Um agente hospedado no Amazon Bedrock AgentCore precisa lembrar as preferências de cada usuário, como idioma e produtos favoritos, entre conversas diferentes, ao longo de semanas.\n\nQual recurso atende a esse requisito com o MENOR esforço?",
+  "o": [
+   "AgentCore Memory, com memória de longo prazo por usuário",
+   "Guardar todo o histórico no prompt de sistema",
+   "Aumentar a janela de contexto do modelo",
+   "Usar variáveis de ambiente do runtime"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O AgentCore Memory gerencia memória de curto e de longo prazo, extraindo e guardando preferências e fatos por usuário para uso em conversas futuras.",
+  "w": [
+   "",
+   "Cresceria sem limite e aumentaria custo e latência.",
+   "Não guarda informações entre conversas diferentes.",
+   "São fixas para todos os usuários e não guardam dados de conversas."
+  ]
+ },
+ {
+  "id": "g45",
+  "lv": "aip",
+  "t": 17,
+  "k": "s",
+  "s": "Um agente precisa acessar a agenda do Google de cada usuário em nome dele, com consentimento OAuth, sem que o código do agente guarde tokens dos usuários.\n\nQual recurso atende a esse requisito?",
+  "o": [
+   "AgentCore Identity, que gerencia a autenticação e os tokens OAuth em nome dos usuários",
+   "Guardar os tokens em variáveis de ambiente",
+   "Usar a mesma conta do Google para todos os usuários",
+   "Guardar os tokens no prompt"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O AgentCore Identity gerencia o acesso dos agentes a serviços de terceiros com OAuth, guardando os tokens com segurança e obtendo o consentimento de cada usuário.",
+  "w": [
+   "",
+   "Exporia credenciais e não separa os usuários.",
+   "Daria acesso a uma agenda só e violaria a privacidade.",
+   "Exporia os tokens ao modelo e aos logs."
+  ]
+ },
+ {
+  "id": "g46",
+  "lv": "aip",
+  "t": 17,
+  "k": "s",
+  "s": "Uma aplicação web quer exibir a resposta de um modelo do Amazon Bedrock palavra por palavra para o navegador, à medida que é gerada, usando uma conexão bidirecional persistente.\n\nQual arquitetura atende a esse requisito?",
+  "o": [
+   "Uma API WebSocket do Amazon API Gateway com uma função do AWS Lambda que chama a ConverseStream e envia cada trecho à conexão do cliente",
+   "Uma API REST que só responde depois que toda a geração termina",
+   "Um bucket do S3 que o navegador consulta a cada segundo",
+   "Uma fila do SQS lida pelo navegador"
+  ],
+  "c": [
+   0
+  ],
+  "e": "A API WebSocket mantém uma conexão aberta com o navegador, e a função envia cada trecho gerado pela ConverseStream assim que ele chega.",
+  "w": [
+   "",
+   "O usuário só veria a resposta no fim.",
+   "Gera atraso e muitas requisições.",
+   "Navegadores não leem filas do SQS diretamente, e isso exporia credenciais."
+  ]
+ },
+ {
+  "id": "g47",
+  "lv": "aip",
+  "t": 17,
+  "k": "s",
+  "s": "Uma seguradora recebe documentos de sinistro no Amazon S3. Para cada documento, ela precisa extrair os dados com um modelo do Amazon Bedrock, validar as regras de negócio e gravar o resultado, com novas tentativas em caso de throttling.\n\nQual arquitetura atende a esses requisitos com o MENOR código de orquestração?",
+  "o": [
+   "Usar eventos do S3 no Amazon EventBridge para iniciar um workflow do AWS Step Functions que chama o Bedrock pela integração direta e aplica as validações, com retry configurado",
+   "Uma única função do Lambda que faz tudo em sequência, sem tratamento de erros",
+   "Um cron em uma instância do EC2 que lê o bucket a cada hora",
+   "Pedir a um analista que envie cada documento ao console do Bedrock"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O Step Functions tem integração direta com o Bedrock e oferece novas tentativas e tratamento de erros configuráveis, e o EventBridge inicia o workflow a cada documento.",
+  "w": [
+   "",
+   "Falhas de throttling interromperiam o processamento.",
+   "Gera atraso e exige manter um servidor.",
+   "É manual e não escala."
+  ]
+ },
+ {
+  "id": "g48",
+  "lv": "aip",
+  "t": 17,
+  "k": "s",
+  "s": "Um desenvolvedor estranha que, na segunda mensagem de uma conversa com a Converse API, o modelo não lembra o nome que o usuário informou na primeira.\n\nQual é a explicação e a correção?",
+  "o": [
+   "Os modelos não guardam estado entre chamadas; a aplicação precisa enviar o histórico de mensagens anteriores em cada requisição",
+   "O modelo está com defeito e deve ser trocado",
+   "A temperature está alta demais",
+   "O maxTokens está baixo demais"
+  ],
+  "c": [
+   0
+  ],
+  "e": "Cada chamada à Converse API é independente. Para manter a conversa, a aplicação envia as mensagens anteriores na lista messages, ou usa um recurso de memória.",
+  "w": [
+   "",
+   "É o funcionamento normal dos modelos.",
+   "A temperature não faz o modelo lembrar informações.",
+   "Limita o tamanho da resposta, não a memória."
+  ]
+ },
+ {
+  "id": "g49",
+  "lv": "aip",
+  "t": 13,
+  "k": "s",
+  "s": "Um banco usa um assistente de IA para dúvidas sobre conta e cartão. Por regulação, o assistente nunca pode dar recomendações de investimento, mesmo que o usuário insista.\n\nQual recurso atende a esse requisito?",
+  "o": [
+   "Configurar um tópico negado (denied topic) de recomendações de investimento no Amazon Bedrock Guardrails",
+   "Pedir no prompt de sistema que o modelo evite o assunto",
+   "Reduzir o maxTokens das respostas",
+   "Usar um modelo menor"
+  ],
+  "c": [
+   0
+  ],
+  "e": "Os tópicos negados do Guardrails detectam e bloqueiam temas definidos, tanto nas perguntas quanto nas respostas, de forma independente do prompt.",
+  "w": [
+   "",
+   "Ajuda, mas o modelo pode ser convencido a ignorar a instrução.",
+   "Respostas curtas ainda podem conter recomendações.",
+   "Não impede o assunto."
+  ]
+ },
+ {
+  "id": "g50",
+  "lv": "aip",
+  "t": 13,
+  "k": "s",
+  "s": "Uma empresa de RH tem regras de elegibilidade de benefícios bem definidas e quer verificar, de forma lógica e auditável, se as respostas do assistente seguem essas regras antes de entregá-las ao funcionário.\n\nQual recurso do Amazon Bedrock Guardrails atende a esse requisito?",
+  "o": [
+   "As verificações de raciocínio automatizado (Automated Reasoning checks) com uma política criada a partir do documento de regras",
+   "Os filtros de palavras",
+   "Os filtros de conteúdo de imagem",
+   "A máscara de dados pessoais"
+  ],
+  "c": [
+   0
+  ],
+  "e": "As verificações de raciocínio automatizado transformam as regras em uma política lógica e verificam matematicamente se a resposta é consistente com elas, com explicações auditáveis.",
+  "w": [
+   "",
+   "Bloqueiam palavras, mas não verificam a lógica das regras.",
+   "Tratam de imagens.",
+   "Protege dados pessoais, mas não valida regras."
+  ]
+ },
+ {
+  "id": "g51",
+  "lv": "aip",
+  "t": 13,
+  "k": "s",
+  "s": "Funcionários às vezes digitam a matrícula interna, no formato FUNC-000000, nas conversas com um assistente. Esse identificador deve ser mascarado nas entradas e nas respostas.\n\nQual configuração atende a esse requisito?",
+  "o": [
+   "Adicionar ao filtro de informações sensíveis do Bedrock Guardrails uma expressão regular personalizada para o formato da matrícula, com a ação de mascarar",
+   "Adicionar a palavra FUNC a um filtro de palavras com bloqueio total",
+   "Pedir aos funcionários que não digitem a matrícula",
+   "Reduzir a janela de contexto do modelo"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O filtro de informações sensíveis aceita tipos de dados pessoais prontos e expressões regulares personalizadas, que podem bloquear ou mascarar os valores.",
+  "w": [
+   "",
+   "Bloquearia mensagens inteiras em vez de mascarar só o identificador.",
+   "Não é um controle técnico.",
+   "Não remove o identificador."
+  ]
+ },
+ {
+  "id": "g52",
+  "lv": "aip",
+  "t": 13,
+  "k": "m",
+  "s": "A segurança de uma empresa quer garantir que nenhuma aplicação consiga invocar modelos do Amazon Bedrock sem o guardrail corporativo, e que só modelos aprovados sejam usados em toda a organização.\n\nQuais ações atendem a esses requisitos? (Escolha DUAS.)",
+  "o": [
+   "Exigir nas políticas do IAM, com a condição bedrock:GuardrailIdentifier, que as chamadas de invocação usem o guardrail corporativo",
+   "Criar uma SCP que negue a invocação de modelos cujo ARN não esteja na lista aprovada",
+   "Pedir às equipes que lembrem de usar o guardrail",
+   "Desativar o AWS CloudTrail",
+   "Usar a mesma chave de acesso em todas as aplicações"
+  ],
+  "c": [
+   0,
+   1
+  ],
+  "e": "A condição bedrock:GuardrailIdentifier faz a invocação falhar sem o guardrail exigido, e uma SCP limita os modelos permitidos em todas as contas da organização.",
+  "w": [
+   "",
+   "",
+   "Não é um controle técnico.",
+   "Reduz a auditoria.",
+   "Chaves compartilhadas são inseguras e não controlam o guardrail."
+  ]
+ },
+ {
+  "id": "g53",
+  "lv": "aip",
+  "t": 13,
+  "k": "s",
+  "s": "Uma empresa de saúde exige que os dados das bases de conhecimento e dos modelos personalizados do Amazon Bedrock sejam criptografados com chaves que ela controla, podendo revogar o acesso quando quiser.\n\nQual solução atende a esse requisito?",
+  "o": [
+   "Usar chaves do AWS KMS gerenciadas pelo cliente na base de conhecimento, no armazenamento vetorial e nos jobs de personalização",
+   "Usar apenas a criptografia padrão gerenciada pela AWS",
+   "Guardar os documentos sem criptografia em um bucket privado",
+   "Criptografar os prompts manualmente antes de enviá-los ao modelo"
+  ],
+  "c": [
+   0
+  ],
+  "e": "Chaves gerenciadas pelo cliente ficam sob controle da empresa, com política própria, registro de uso e possibilidade de desativação.",
+  "w": [
+   "",
+   "A empresa não controla nem revoga essas chaves.",
+   "Viola o requisito de criptografia.",
+   "O modelo não entenderia texto criptografado."
+  ]
+ },
+ {
+  "id": "g54",
+  "lv": "aip",
+  "t": 13,
+  "k": "s",
+  "s": "Usuários de uma rede social podem enviar imagens junto com perguntas a um assistente multimodal, e algumas imagens trazem conteúdo violento ou impróprio.\n\nQual solução atende a esse cenário?",
+  "o": [
+   "Ativar os filtros de conteúdo para imagens no Amazon Bedrock Guardrails",
+   "Usar apenas filtros de palavras",
+   "Bloquear qualquer envio de imagem",
+   "Reduzir a resolução das imagens"
+  ],
+  "c": [
+   0
+  ],
+  "e": "Os filtros de conteúdo do Guardrails também avaliam imagens, detectando categorias como violência e conteúdo sexual.",
+  "w": [
+   "",
+   "Filtros de palavras não analisam imagens.",
+   "Eliminaria o recurso multimodal que a empresa quer oferecer.",
+   "Não remove o conteúdo impróprio."
+  ]
+ },
+ {
+  "id": "g55",
+  "lv": "aip",
+  "t": 13,
+  "k": "m",
+  "s": "Uma empresa vai lançar um assistente público e quer reduzir o risco de jailbreak e de prompt injection antes e depois do lançamento.\n\nQuais práticas atendem a esse objetivo? (Escolha DUAS.)",
+  "o": [
+   "Fazer testes de red teaming com tentativas de jailbreak e prompt injection antes do lançamento",
+   "Aplicar o filtro de ataques de prompt do Bedrock Guardrails nas entradas dos usuários",
+   "Publicar o prompt de sistema para os usuários",
+   "Aumentar a temperature",
+   "Desativar os logs de invocação"
+  ],
+  "c": [
+   0,
+   1
+  ],
+  "e": "O red teaming encontra fraquezas antes do lançamento, e o filtro de ataques de prompt bloqueia tentativas de manipulação em produção.",
+  "w": [
+   "",
+   "",
+   "Facilitaria a manipulação do modelo.",
+   "Não ajuda na segurança.",
+   "Reduz a capacidade de investigar incidentes."
+  ]
+ },
+ {
+  "id": "g56",
+  "lv": "aip",
+  "t": 18,
+  "k": "s",
+  "s": "Um assistente de voz precisa de respostas com o menor tempo possível até o primeiro token. O modelo usado no Amazon Bedrock tem a opção de inferência otimizada para latência na Região usada.\n\nQual configuração atende a esse requisito?",
+  "o": [
+   "Configurar a chamada com a opção de desempenho otimizada para latência (performanceConfig com latency igual a optimized)",
+   "Aumentar o maxTokens",
+   "Usar a inferência em lote",
+   "Aumentar a temperature"
+  ],
+  "c": [
+   0
+  ],
+  "e": "A inferência otimizada para latência, disponível para alguns modelos e Regiões, reduz o tempo de resposta usando infraestrutura otimizada.",
+  "w": [
+   "",
+   "Não reduz a latência e pode aumentar o tempo total.",
+   "É feita para grandes volumes sem resposta imediata.",
+   "Não afeta a latência."
+  ]
+ },
+ {
+  "id": "g57",
+  "lv": "aip",
+  "t": 18,
+  "k": "s",
+  "s": "O FinOps quer acompanhar o consumo de tokens de cada modelo do Amazon Bedrock e ser avisado quando o número de tokens de saída por hora ficar fora do normal.\n\nQual solução atende a esse requisito?",
+  "o": [
+   "Criar alarmes do Amazon CloudWatch sobre as métricas OutputTokenCount e InputTokenCount do Bedrock, por modelo",
+   "Usar o AWS Trusted Advisor",
+   "Consultar a fatura no fim do mês",
+   "Usar o Amazon Inspector"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O Bedrock publica no CloudWatch métricas como quantidade de tokens de entrada e de saída, invocações e latência, que podem ter alarmes, inclusive com detecção de anomalias.",
+  "w": [
+   "",
+   "Não acompanha os tokens do Bedrock.",
+   "Só mostra o problema depois.",
+   "Procura vulnerabilidades de software."
+  ]
+ },
+ {
+  "id": "g58",
+  "lv": "aip",
+  "t": 18,
+  "k": "m",
+  "s": "Um chatbot envia todo o histórico da conversa em cada chamada ao modelo. Em conversas longas, o custo e a latência crescem muito.\n\nQuais ações reduzem o custo e a latência sem perder o contexto importante? (Escolha DUAS.)",
+  "o": [
+   "Resumir periodicamente as mensagens antigas e enviar o resumo no lugar delas",
+   "Usar prompt caching para a parte fixa do prompt, como as instruções de sistema",
+   "Aumentar o maxTokens",
+   "Enviar o histórico duas vezes para reforçar o contexto",
+   "Trocar para um modelo com janela de contexto maior sem mudar o histórico"
+  ],
+  "c": [
+   0,
+   1
+  ],
+  "e": "Resumir o histórico reduz os tokens de entrada mantendo o essencial, e o prompt caching reduz o custo e a latência da parte que se repete em todas as chamadas.",
+  "w": [
+   "",
+   "",
+   "Não reduz os tokens de entrada.",
+   "Dobraria o custo.",
+   "Continua enviando todos os tokens, com o mesmo custo crescente."
+  ]
+ },
+ {
+  "id": "g59",
+  "lv": "aip",
+  "t": 18,
+  "k": "s",
+  "s": "Um agente do Amazon Bedrock às vezes chama a ferramenta errada para pedidos de cancelamento. A equipe precisa entender quais passos de raciocínio e quais chamadas de ferramenta o agente fez em cada caso.\n\nQual recurso ajuda nessa investigação?",
+  "o": [
+   "Ativar o trace (enableTrace) nas invocações do agente e analisar as etapas de orquestração",
+   "Aumentar a temperature do agente",
+   "Remover as descrições das ferramentas",
+   "Usar o AWS Budgets"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O trace do agente mostra as etapas de pré-processamento, orquestração, chamadas de ferramentas e respostas, permitindo ver por que uma ferramenta foi escolhida.",
+  "w": [
+   "",
+   "Deixaria o comportamento ainda mais variável.",
+   "As descrições ajudam o modelo a escolher a ferramenta certa.",
+   "Controla gastos."
+  ]
+ },
+ {
+  "id": "g60",
+  "lv": "aip",
+  "t": 18,
+  "k": "s",
+  "s": "Uma equipe ajusta prompts de um assistente toda semana e já quebrou respostas que funcionavam. Ela quer evitar regressões antes de publicar uma nova versão do prompt.\n\nQual prática atende a esse objetivo?",
+  "o": [
+   "Manter um conjunto de perguntas de referência com respostas esperadas e rodar uma avaliação automática no pipeline antes de cada publicação",
+   "Testar manualmente duas ou três perguntas",
+   "Publicar direto e esperar as reclamações",
+   "Aumentar a temperature para variar as respostas"
+  ],
+  "c": [
+   0
+  ],
+  "e": "Um conjunto de referência avaliado automaticamente, por exemplo com métricas ou um modelo avaliador, detecta regressões antes que a nova versão chegue aos usuários.",
+  "w": [
+   "",
+   "Cobre pouco e não detecta regressões em outros casos.",
+   "Afeta os usuários.",
+   "Não testa nada."
+  ]
+ },
+ {
+  "id": "g61",
+  "lv": "aip",
+  "t": 18,
+  "k": "s",
+  "s": "Uma empresa roda agentes no Amazon Bedrock AgentCore e quer acompanhar a latência, os erros e cada etapa das execuções, inclusive chamadas de ferramentas, com rastros compatíveis com OpenTelemetry.\n\nQual recurso atende a esse requisito?",
+  "o": [
+   "AgentCore Observability, com os dados enviados ao Amazon CloudWatch",
+   "AWS Trusted Advisor",
+   "Amazon Inspector",
+   "AWS Artifact"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O AgentCore Observability coleta métricas, logs e rastros das execuções dos agentes no formato OpenTelemetry e os mostra no CloudWatch.",
+  "w": [
+   "",
+   "Dá recomendações gerais da conta.",
+   "Procura vulnerabilidades de software.",
+   "Fornece relatórios de conformidade."
+  ]
+ },
+ {
+  "id": "g62",
+  "lv": "aip",
+  "t": 18,
+  "k": "s",
+  "s": "Um gerador de títulos deve devolver só uma linha, mas o modelo às vezes continua escrevendo parágrafos de explicação, o que aumenta o custo de tokens.\n\nQual configuração ajuda a interromper a geração no ponto certo?",
+  "o": [
+   "Definir uma sequência de parada (stop sequence), como uma quebra de linha, e um maxTokens baixo",
+   "Aumentar a temperature",
+   "Aumentar o Top P",
+   "Remover a instrução do prompt"
+  ],
+  "c": [
+   0
+  ],
+  "e": "A sequência de parada encerra a geração quando o texto definido aparece, e um maxTokens baixo limita o tamanho máximo da resposta.",
+  "w": [
+   "",
+   "Não controla o tamanho da resposta.",
+   "Não limita o tamanho.",
+   "Deixaria o comportamento menos previsível."
+  ]
+ },
+ {
+  "id": "g63",
+  "lv": "aip",
+  "t": 12,
+  "k": "s",
+  "s": "Uma base de conhecimento do Amazon Bedrock recebe perguntas como \"qual é a política de reembolso de 2025?\", mas recupera trechos das políticas de 2022, 2023 e 2024, que são parecidos. Os documentos têm o ano nos metadados.\n\nQual configuração MAIS melhora a recuperação?",
+  "o": [
+   "Usar filtros de metadados na consulta, limitando a busca aos documentos do ano pedido",
+   "Aumentar o número de trechos retornados",
+   "Trocar o modelo de geração por um maior",
+   "Remover os metadados dos documentos"
+  ],
+  "c": [
+   0
+  ],
+  "e": "Os filtros de metadados restringem a busca vetorial aos documentos que atendem a condições, como o ano, evitando trechos parecidos de versões antigas.",
+  "w": [
+   "",
+   "Traria ainda mais trechos de anos errados.",
+   "O problema está na recuperação, não na geração.",
+   "Perderia a informação necessária para filtrar."
+  ]
+ },
+ {
+  "id": "g64",
+  "lv": "aip",
+  "t": 17,
+  "k": "s",
+  "s": "Uma empresa quer que os desenvolvedores recebam sugestões do Amazon Q Developer baseadas nas bibliotecas e nos padrões internos da empresa, guardados em repositórios privados.\n\nQual recurso atende a esse requisito?",
+  "o": [
+   "Criar uma personalização (customization) do Amazon Q Developer com os repositórios internos",
+   "Colar o código interno no chat a cada pergunta",
+   "Fazer fine-tuning de um modelo no Bedrock e instalá-lo na IDE",
+   "Usar o Amazon Q Business"
+  ],
+  "c": [
+   0
+  ],
+  "e": "As personalizações do Q Developer usam a base de código interna para que as sugestões sigam as bibliotecas e os padrões da empresa.",
+  "w": [
+   "",
+   "É trabalhoso e limitado pela janela de contexto.",
+   "Exigiria construir a integração com a IDE.",
+   "O Q Business responde perguntas sobre dados da empresa, não gera código na IDE."
+  ]
+ },
+ {
+  "id": "g65",
+  "lv": "aip",
+  "t": 18,
+  "k": "s",
+  "s": "Uma equipe precisa decidir entre dois modelos do Amazon Bedrock para um assistente jurídico e quer uma avaliação de qualidade em larga escala, com critérios como correção e completude, sem depender só de revisores humanos.\n\nQual abordagem atende a esse requisito?",
+  "o": [
+   "Usar avaliações do Bedrock com um modelo como avaliador (LLM-as-a-judge) sobre um conjunto de prompts de referência",
+   "Escolher o modelo com mais parâmetros",
+   "Escolher o modelo mais barato sem testes",
+   "Medir só a latência dos modelos"
+  ],
+  "c": [
+   0
+  ],
+  "e": "Com um modelo avaliador, o Bedrock pontua as respostas de cada modelo segundo critérios definidos, em escala e com explicações, complementando a revisão humana.",
+  "w": [
+   "",
+   "Mais parâmetros não garantem melhor qualidade no caso de uso.",
+   "Ignora a qualidade.",
+   "Não mede a qualidade das respostas."
+  ]
  }
 ]

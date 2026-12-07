@@ -461,5 +461,1049 @@
    "Aumenta o custo por hora.",
    "Sem checkpoints, interrupções do Spot fariam os treinamentos recomeçarem."
   ]
+ },
+ {
+  "id": "m21",
+  "lv": "mla",
+  "t": 34,
+  "k": "s",
+  "s": "Um conjunto de dados de carros tem a coluna cor, com os valores azul, vermelho, prata e preto, sem ordem entre eles. O engenheiro de ML vai treinar um modelo de regressão linear e precisa transformar essa coluna em números.\n\nQual técnica é a MAIS adequada?",
+  "o": [
+   "Codificação one-hot, criando uma coluna binária para cada cor",
+   "Codificação ordinal, atribuindo 1, 2, 3 e 4 às cores",
+   "Normalização min-max da coluna",
+   "Remover a coluna do conjunto de dados"
+  ],
+  "c": [
+   0
+  ],
+  "e": "A codificação one-hot representa categorias sem ordem como colunas binárias, sem criar uma relação numérica falsa entre elas.",
+  "w": [
+   "",
+   "Atribuir números em sequência faria o modelo entender que preto é maior que azul, uma ordem que não existe.",
+   "A normalização serve para valores numéricos; a coluna é categórica.",
+   "A cor pode ser um atributo útil; removê-la perde informação."
+  ]
+ },
+ {
+  "id": "m22",
+  "lv": "mla",
+  "t": 34,
+  "k": "s",
+  "s": "Um modelo k-nearest neighbors usa os atributos renda anual, em reais, e número de filhos. O modelo dá peso quase só para a renda, porque os valores dela são muito maiores.\n\nQual etapa de preparação resolve o problema?",
+  "o": [
+   "Padronizar ou normalizar os atributos numéricos para que fiquem na mesma escala",
+   "Aplicar codificação one-hot na renda",
+   "Aumentar o número de vizinhos (k)",
+   "Remover o número de filhos"
+  ],
+  "c": [
+   0
+  ],
+  "e": "Algoritmos baseados em distância, como o k-NN, são sensíveis à escala. Padronizar ou normalizar os atributos evita que os de valores maiores dominem a distância.",
+  "w": [
+   "",
+   "A renda é numérica contínua; codificar em one-hot não faz sentido.",
+   "Mudar o k não corrige a diferença de escala entre os atributos.",
+   "Perde informação sem resolver o problema de escala da renda."
+  ]
+ },
+ {
+  "id": "m23",
+  "lv": "mla",
+  "t": 34,
+  "k": "s",
+  "s": "Uma coluna de um conjunto de dados indica o nível de risco do cliente com os valores baixo, médio e alto. O engenheiro quer preservar a ordem entre os níveis ao transformar a coluna em números.\n\nQual técnica é a MAIS adequada?",
+  "o": [
+   "Codificação ordinal, por exemplo baixo = 0, médio = 1 e alto = 2",
+   "Codificação one-hot",
+   "Remover a coluna",
+   "Hashing de atributos"
+  ],
+  "c": [
+   0
+  ],
+  "e": "Quando as categorias têm uma ordem natural, a codificação ordinal preserva essa ordem com números crescentes.",
+  "w": [
+   "",
+   "O one-hot funciona, mas perde a informação de ordem entre os níveis.",
+   "O nível de risco provavelmente é um atributo importante.",
+   "O hashing serve para categorias com muitos valores e não preserva a ordem."
+  ]
+ },
+ {
+  "id": "m24",
+  "lv": "mla",
+  "t": 34,
+  "k": "s",
+  "s": "Um modelo que prevê se um paciente será internado atingiu 99% de acurácia nos testes, mas falhou em produção. A análise mostrou que um dos atributos era o código do quarto do hospital, preenchido só depois da internação.\n\nQual é o problema e como corrigi-lo?",
+  "o": [
+   "Vazamento de dados (data leakage); remover atributos que não estariam disponíveis no momento da previsão",
+   "Underfitting; aumentar a complexidade do modelo",
+   "Desbalanceamento de classes; aplicar oversampling",
+   "Falta de dados; coletar mais exemplos"
+  ],
+  "c": [
+   0
+  ],
+  "e": "Há vazamento de dados quando o treinamento usa informações que não estarão disponíveis no momento da previsão. O modelo parece ótimo nos testes e falha em produção.",
+  "w": [
+   "",
+   "O modelo foi muito bem nos testes; o problema é o atributo indevido, não a capacidade do modelo.",
+   "O desbalanceamento não explica um atributo que só existe depois do evento previsto.",
+   "Mais dados com o mesmo atributo manteriam o vazamento."
+  ]
+ },
+ {
+  "id": "m25",
+  "lv": "mla",
+  "t": 34,
+  "k": "s",
+  "s": "Um engenheiro está treinando um modelo que prevê as vendas diárias de uma loja a partir de 3 anos de histórico. Ele dividiu os dados entre treinamento e teste de forma aleatória, e a avaliação ficou otimista demais.\n\nQual divisão é a MAIS adequada?",
+  "o": [
+   "Dividir pela ordem do tempo, usando os meses mais antigos para treinamento e os mais recentes para teste",
+   "Embaralhar os dados de novo e repetir a divisão aleatória",
+   "Usar os mesmos dados para treinamento e teste",
+   "Usar só os dados do último mês para treinamento"
+  ],
+  "c": [
+   0
+  ],
+  "e": "Em séries temporais, a divisão aleatória coloca dados do futuro no treinamento. Dividir pela ordem do tempo simula a previsão real, usando o passado para prever o futuro.",
+  "w": [
+   "",
+   "Continua misturando passado e futuro no treinamento.",
+   "A avaliação deixaria de medir o desempenho em dados novos.",
+   "Descartaria quase todo o histórico e a sazonalidade."
+  ]
+ },
+ {
+  "id": "m26",
+  "lv": "mla",
+  "t": 34,
+  "k": "s",
+  "s": "Antes de treinar um modelo de aprovação de crédito, a equipe de governança quer medir se os dados de treinamento têm desequilíbrio entre grupos, como faixa etária e gênero.\n\nQual solução atende a esse requisito?",
+  "o": [
+   "Usar o Amazon SageMaker Clarify para calcular métricas de viés antes do treinamento",
+   "Usar o Amazon SageMaker Model Monitor no endpoint",
+   "Usar o Amazon SageMaker Ground Truth",
+   "Usar o Amazon CloudWatch"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O SageMaker Clarify calcula métricas de viés nos dados antes do treinamento, como o desequilíbrio entre grupos, e também após o treinamento, nas previsões do modelo.",
+  "w": [
+   "",
+   "O Model Monitor acompanha o modelo já implantado; o requisito é analisar os dados antes do treinamento.",
+   "O Ground Truth serve para rotular dados.",
+   "O CloudWatch monitora métricas operacionais."
+  ]
+ },
+ {
+  "id": "m27",
+  "lv": "mla",
+  "t": 34,
+  "k": "s",
+  "s": "Uma empresa precisa limpar, juntar e transformar 5 TB de dados brutos do Amazon S3 antes de treinar um modelo, com processamento distribuído e sem gerenciar clusters.\n\nQual serviço atende a esse requisito?",
+  "o": [
+   "AWS Glue com jobs de ETL em Spark",
+   "Uma única instância de notebook do SageMaker com pandas",
+   "Amazon SageMaker Ground Truth",
+   "Amazon Comprehend"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O AWS Glue executa jobs Spark serverless, distribuindo o processamento de grandes volumes sem gerenciar clusters.",
+  "w": [
+   "",
+   "O pandas processa em memória em uma única máquina, o que não escala bem para 5 TB.",
+   "O Ground Truth rotula dados; não transforma grandes volumes.",
+   "O Comprehend analisa texto; não é uma ferramenta de ETL."
+  ]
+ },
+ {
+  "id": "m28",
+  "lv": "mla",
+  "t": 34,
+  "k": "s",
+  "s": "Um job de treinamento do SageMaker usa 2 TB de imagens no Amazon S3. Com o modo File, o job passa muito tempo baixando todos os dados antes de começar.\n\nQual mudança reduz esse tempo de início sem mudar o código de leitura de arquivos?",
+  "o": [
+   "Usar o modo de entrada FastFile, que transmite os objetos do S3 sob demanda e os expõe como arquivos",
+   "Aumentar o volume do EBS da instância de treinamento",
+   "Copiar os dados para o Amazon EFS manualmente antes de cada job",
+   "Compactar todas as imagens em um único arquivo ZIP"
+  ],
+  "c": [
+   0
+  ],
+  "e": "No modo FastFile, o treinamento começa sem baixar todo o conjunto: os objetos do S3 são lidos sob demanda, mas aparecem para o código como arquivos comuns.",
+  "w": [
+   "",
+   "Um disco maior não evita o download completo antes do início.",
+   "Acrescenta uma etapa manual e custo, sem resolver de forma simples.",
+   "Um único arquivo grande ainda precisaria ser baixado e extraído antes do treinamento."
+  ]
+ },
+ {
+  "id": "m29",
+  "lv": "mla",
+  "t": 34,
+  "k": "s",
+  "s": "Uma equipe tem um script de pré-processamento em scikit-learn que roda em um notebook. Ela quer executá-lo como uma etapa gerenciada, em instâncias que existam só durante o processamento, lendo e gravando no Amazon S3.\n\nQual recurso atende a esse requisito?",
+  "o": [
+   "Amazon SageMaker Processing com o contêiner de scikit-learn",
+   "Um endpoint de inferência em tempo real",
+   "Amazon SageMaker Ground Truth",
+   "Amazon SageMaker Model Monitor"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O SageMaker Processing executa scripts de preparação e avaliação em instâncias gerenciadas temporárias, com contêineres prontos para frameworks como scikit-learn.",
+  "w": [
+   "",
+   "Um endpoint serve previsões e fica ligado; não é feito para jobs de processamento.",
+   "O Ground Truth rotula dados.",
+   "O Model Monitor acompanha endpoints em produção."
+  ]
+ },
+ {
+  "id": "m30",
+  "lv": "mla",
+  "t": 34,
+  "k": "s",
+  "s": "O atributo renda mensal de um conjunto de dados é muito assimétrico: a maioria dos valores está entre R$ 2.000 e R$ 8.000, mas há alguns acima de R$ 500.000. Isso está prejudicando um modelo linear.\n\nQual transformação é a MAIS adequada?",
+  "o": [
+   "Aplicar uma transformação logarítmica no atributo",
+   "Aplicar codificação one-hot no atributo",
+   "Multiplicar todos os valores por 1.000",
+   "Remover todas as linhas com renda acima da mediana"
+  ],
+  "c": [
+   0
+  ],
+  "e": "A transformação logarítmica reduz a assimetria, aproximando os valores extremos dos demais, o que ajuda modelos lineares.",
+  "w": [
+   "",
+   "One-hot é para categorias, não para valores contínuos.",
+   "Multiplicar por uma constante não muda a forma da distribuição.",
+   "Descartaria metade dos dados."
+  ]
+ },
+ {
+  "id": "m31",
+  "lv": "mla",
+  "t": 34,
+  "k": "s",
+  "s": "Um engenheiro precisa transformar milhares de descrições de produtos em atributos numéricos para um modelo de classificação simples, dando mais peso às palavras que distinguem bem cada documento.\n\nQual técnica é a MAIS adequada?",
+  "o": [
+   "TF-IDF",
+   "Codificação ordinal das descrições",
+   "Normalização min-max",
+   "Análise de componentes principais (PCA) aplicada direto no texto"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O TF-IDF pondera cada palavra pela frequência no documento e pela raridade no conjunto, destacando as palavras que diferenciam os documentos.",
+  "w": [
+   "",
+   "Atribuiria um número arbitrário a cada descrição inteira, sem representar o conteúdo.",
+   "Serve para atributos numéricos, não para texto.",
+   "O PCA precisa de atributos numéricos; antes seria necessário vetorizar o texto."
+  ]
+ },
+ {
+  "id": "m32",
+  "lv": "mla",
+  "t": 34,
+  "k": "s",
+  "s": "Uma empresa vai treinar um modelo com transcrições de atendimento que contêm nomes, CPFs e endereços. A política de privacidade exige remover esses dados antes do treinamento.\n\nQual solução atende a esse requisito com o MENOR esforço?",
+  "o": [
+   "Usar o Amazon Comprehend para detectar e mascarar dados pessoais (PII) nas transcrições",
+   "Pedir ao modelo, após o treinamento, que não revele dados pessoais",
+   "Criptografar o bucket do S3 com o AWS KMS",
+   "Treinar com metade dos dados"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O Comprehend detecta dados pessoais em textos e pode mascará-los, retirando-os antes de chegarem ao treinamento.",
+  "w": [
+   "",
+   "O modelo já teria aprendido os dados, e uma instrução não garante que eles não apareçam.",
+   "A criptografia protege os arquivos guardados, mas os dados continuariam no treinamento.",
+   "Os dados pessoais continuariam na outra metade."
+  ]
+ },
+ {
+  "id": "m33",
+  "lv": "mla",
+  "t": 34,
+  "k": "s",
+  "s": "Uma startup tem apenas 1.500 fotos de peças com defeito para treinar um classificador de imagens, e o modelo está decorando os exemplos.\n\nQual técnica ajuda a aumentar a variedade dos dados de treinamento?",
+  "o": [
+   "Aumento de dados (data augmentation), com rotações, espelhamentos e ajustes de brilho nas imagens",
+   "Remover as imagens com defeito do conjunto",
+   "Aumentar o número de épocas de treinamento",
+   "Reduzir a resolução de todas as imagens para 8x8 pixels"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O aumento de dados gera variações realistas das imagens existentes, aumentando a diversidade do conjunto e reduzindo o sobreajuste.",
+  "w": [
+   "",
+   "Removeria justamente a classe que o modelo precisa aprender.",
+   "Mais épocas tendem a piorar o sobreajuste.",
+   "Perderia os detalhes necessários para identificar os defeitos."
+  ]
+ },
+ {
+  "id": "m34",
+  "lv": "mla",
+  "t": 34,
+  "k": "s",
+  "s": "Um conjunto de dados tem 400 atributos numéricos, muitos deles fortemente correlacionados. O treinamento está lento, e a equipe quer reduzir a dimensionalidade mantendo a maior parte da variação dos dados.\n\nQual técnica atende a esse requisito?",
+  "o": [
+   "Análise de componentes principais (PCA)",
+   "Codificação one-hot",
+   "Oversampling da classe minoritária",
+   "Aumento de dados"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O PCA combina atributos correlacionados em um número menor de componentes que preservam a maior parte da variação dos dados.",
+  "w": [
+   "",
+   "Aumentaria o número de atributos, não reduziria.",
+   "Trata desbalanceamento de classes, não a dimensionalidade.",
+   "Gera mais exemplos, sem reduzir o número de atributos."
+  ]
+ },
+ {
+  "id": "m35",
+  "lv": "mla",
+  "t": 35,
+  "k": "s",
+  "s": "Uma varejista quer agrupar seus clientes em segmentos com hábitos de compra parecidos, sem ter rótulos prévios, usando um algoritmo integrado do Amazon SageMaker.\n\nQual algoritmo é o MAIS adequado?",
+  "o": [
+   "k-means",
+   "XGBoost",
+   "Linear Learner",
+   "DeepAR"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O k-means é um algoritmo não supervisionado que agrupa os dados em k grupos semelhantes, ideal para segmentação sem rótulos.",
+  "w": [
+   "",
+   "O XGBoost é supervisionado e precisa de rótulos.",
+   "O Linear Learner é supervisionado, para classificação e regressão.",
+   "O DeepAR faz previsão de séries temporais."
+  ]
+ },
+ {
+  "id": "m36",
+  "lv": "mla",
+  "t": 35,
+  "k": "s",
+  "s": "Uma empresa de energia quer detectar leituras anormais em milhões de registros de sensores. Não existem exemplos rotulados de anomalias.\n\nQual algoritmo integrado do Amazon SageMaker é o MAIS adequado?",
+  "o": [
+   "Random Cut Forest (RCF)",
+   "XGBoost",
+   "Image Classification",
+   "Linear Learner"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O Random Cut Forest é um algoritmo não supervisionado que atribui uma pontuação de anomalia a cada registro, sem precisar de rótulos.",
+  "w": [
+   "",
+   "O XGBoost precisa de exemplos rotulados.",
+   "Serve para imagens, não para leituras de sensores.",
+   "É supervisionado e precisaria de rótulos de anomalia."
+  ]
+ },
+ {
+  "id": "m37",
+  "lv": "mla",
+  "t": 35,
+  "k": "s",
+  "s": "Uma rede de supermercados quer prever a demanda diária de 20 mil produtos em 300 lojas. As séries têm padrões parecidos entre si, e muitos produtos novos têm pouco histórico.\n\nQual algoritmo integrado do Amazon SageMaker é o MAIS adequado?",
+  "o": [
+   "DeepAR",
+   "k-means",
+   "Random Cut Forest",
+   "Object Detection"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O DeepAR treina um único modelo com muitas séries temporais relacionadas, o que ajuda a prever produtos com pouco histórico usando o padrão dos demais.",
+  "w": [
+   "",
+   "O k-means agrupa dados; não faz previsões de séries temporais.",
+   "O RCF detecta anomalias.",
+   "Serve para detectar objetos em imagens."
+  ]
+ },
+ {
+  "id": "m38",
+  "lv": "mla",
+  "t": 35,
+  "k": "s",
+  "s": "Uma startup tem só 2.000 imagens rotuladas de pragas em plantações e precisa de um classificador com boa precisão em poucas semanas.\n\nQual abordagem é a MAIS adequada?",
+  "o": [
+   "Fazer o fine-tuning de um modelo de visão pré-treinado, por exemplo pelo SageMaker JumpStart (transfer learning)",
+   "Treinar uma rede neural profunda do zero apenas com as 2.000 imagens",
+   "Usar o algoritmo k-means nas imagens",
+   "Usar regressão linear com os pixels como atributos"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O transfer learning aproveita o que um modelo pré-treinado já aprendeu com milhões de imagens, exigindo bem menos dados e tempo para a nova tarefa.",
+  "w": [
+   "",
+   "Redes profundas treinadas do zero precisam de muito mais dados e tendem a sobreajustar com 2.000 imagens.",
+   "O k-means não usa os rótulos e não é um classificador.",
+   "Modelos lineares sobre pixels têm desempenho ruim em imagens."
+  ]
+ },
+ {
+  "id": "m39",
+  "lv": "mla",
+  "t": 35,
+  "k": "s",
+  "s": "Um modelo detecta fraudes em um conjunto em que só 0,3% dos exemplos são fraudes. A acurácia está em 99,7%, mas o modelo quase nunca detecta fraudes.\n\nQual métrica avalia melhor esse modelo?",
+  "o": [
+   "A área sob a curva de precisão e recall (AUC-PR) ou o F1 da classe de fraude",
+   "Acurácia",
+   "RMSE",
+   "R²"
+  ],
+  "c": [
+   0
+  ],
+  "e": "Com classes muito desbalanceadas, a acurácia engana: prever sempre não fraude já dá 99,7%. Métricas focadas na classe minoritária, como AUC-PR e F1, mostram o desempenho real.",
+  "w": [
+   "",
+   "É justamente a métrica que está escondendo o problema.",
+   "É uma métrica de regressão.",
+   "Também é uma métrica de regressão."
+  ]
+ },
+ {
+  "id": "m40",
+  "lv": "mla",
+  "t": 35,
+  "k": "s",
+  "s": "Na avaliação de um modelo de churn, a matriz de confusão mostrou 80 verdadeiros positivos, 20 falsos positivos e 40 falsos negativos.\n\nQual é o recall do modelo?",
+  "o": [
+   "Aproximadamente 0,67",
+   "0,80",
+   "0,50",
+   "0,33"
+  ],
+  "c": [
+   0
+  ],
+  "e": "Recall = VP / (VP + FN) = 80 / (80 + 40) = 0,67. Ele mede quantos clientes que realmente cancelaram o modelo encontrou.",
+  "w": [
+   "",
+   "0,80 é a precisão: VP / (VP + FP) = 80 / 100.",
+   "Não corresponde a nenhuma das métricas calculadas com esses valores.",
+   "0,33 é a taxa de falsos negativos, não o recall."
+  ]
+ },
+ {
+  "id": "m41",
+  "lv": "mla",
+  "t": 35,
+  "k": "s",
+  "s": "Durante o treinamento de uma rede neural, o valor da função de perda oscila muito entre as épocas e às vezes aumenta em vez de diminuir.\n\nQual ajuste é o MAIS provável de resolver o problema?",
+  "o": [
+   "Reduzir a taxa de aprendizado (learning rate)",
+   "Aumentar a taxa de aprendizado",
+   "Remover a camada de saída",
+   "Aumentar o número de classes"
+  ],
+  "c": [
+   0
+  ],
+  "e": "Uma taxa de aprendizado alta demais faz os passos da otimização passarem do ponto mínimo, causando oscilação ou divergência da perda.",
+  "w": [
+   "",
+   "Deixaria a oscilação ainda maior.",
+   "O modelo não conseguiria gerar previsões.",
+   "O número de classes vem do problema, não é um ajuste de treinamento."
+  ]
+ },
+ {
+  "id": "m42",
+  "lv": "mla",
+  "t": 35,
+  "k": "m",
+  "s": "Um modelo de regressão tem erro alto tanto nos dados de treinamento quanto nos de validação. O engenheiro usou um modelo pequeno com forte regularização L2.\n\nQuais ações ajudam a melhorar o desempenho? (Escolha DUAS.)",
+  "o": [
+   "Aumentar a complexidade do modelo ou adicionar atributos mais informativos",
+   "Reduzir a intensidade da regularização",
+   "Aumentar ainda mais a regularização",
+   "Reduzir o número de atributos",
+   "Usar early stopping com menos épocas"
+  ],
+  "c": [
+   0,
+   1
+  ],
+  "e": "Erro alto no treinamento e na validação indica underfitting. Um modelo mais expressivo, melhores atributos e menos regularização ajudam o modelo a capturar os padrões.",
+  "w": [
+   "",
+   "",
+   "Mais regularização limita ainda mais o modelo e piora o underfitting.",
+   "Menos atributos reduzem a informação disponível.",
+   "Interromper o treinamento mais cedo tende a piorar o underfitting."
+  ]
+ },
+ {
+  "id": "m43",
+  "lv": "mla",
+  "t": 35,
+  "k": "s",
+  "s": "Uma equipe tem só 800 exemplos rotulados e quer uma estimativa confiável do desempenho do modelo, sem desperdiçar dados em um único conjunto de validação.\n\nQual técnica é a MAIS adequada?",
+  "o": [
+   "Validação cruzada k-fold",
+   "Usar 50% dos dados para teste e descartar o resto",
+   "Avaliar o modelo nos próprios dados de treinamento",
+   "Aumentar o número de épocas"
+  ],
+  "c": [
+   0
+  ],
+  "e": "Na validação cruzada k-fold, os dados são divididos em k partes, e cada parte é usada uma vez para validação, aproveitando todos os exemplos e gerando uma estimativa mais estável.",
+  "w": [
+   "",
+   "Desperdiça dados que fariam falta em um conjunto pequeno.",
+   "Daria uma estimativa otimista e enganosa.",
+   "Não tem relação com a avaliação do desempenho."
+  ]
+ },
+ {
+  "id": "m44",
+  "lv": "mla",
+  "t": 35,
+  "k": "s",
+  "s": "Uma equipe precisa de um modelo inicial de classificação a partir de um arquivo CSV em poucos dias, para comparar com abordagens futuras. Ela quer que o serviço teste algoritmos e hiperparâmetros automaticamente e mostre o melhor candidato.\n\nQual solução atende a esse requisito?",
+  "o": [
+   "Usar o AutoML do SageMaker (SageMaker Autopilot no SageMaker Canvas)",
+   "Escrever do zero um algoritmo de classificação",
+   "Usar o Amazon SageMaker Ground Truth",
+   "Usar o Amazon Rekognition"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O Autopilot analisa os dados, testa algoritmos e hiperparâmetros automaticamente e apresenta os melhores modelos, com relatórios de explicabilidade.",
+  "w": [
+   "",
+   "Levaria muito mais tempo do que o prazo permite.",
+   "O Ground Truth rotula dados; não treina modelos.",
+   "O Rekognition analisa imagens; não treina modelos a partir de um CSV."
+  ]
+ },
+ {
+  "id": "m45",
+  "lv": "mla",
+  "t": 35,
+  "k": "s",
+  "s": "Uma equipe treina um modelo de visão computacional com 20 TB de imagens. O treinamento em uma única GPU levaria semanas, e o modelo cabe na memória de uma GPU.\n\nQual abordagem reduz o tempo de treinamento?",
+  "o": [
+   "Treinamento distribuído com paralelismo de dados em várias GPUs e instâncias, por exemplo com a biblioteca de paralelismo de dados do SageMaker",
+   "Paralelismo de modelo, dividindo as camadas entre GPUs",
+   "Reduzir o conjunto de dados para 1 TB",
+   "Usar uma instância só com CPU"
+  ],
+  "c": [
+   0
+  ],
+  "e": "No paralelismo de dados, cada GPU processa uma parte dos dados com uma cópia do modelo, e os gradientes são combinados. É a abordagem indicada quando o modelo cabe em uma GPU e os dados são muitos.",
+  "w": [
+   "",
+   "O paralelismo de modelo é para modelos que não cabem na memória de uma GPU.",
+   "Perderia dados e provavelmente qualidade.",
+   "Seria ainda mais lento que uma GPU."
+  ]
+ },
+ {
+  "id": "m46",
+  "lv": "mla",
+  "t": 35,
+  "k": "s",
+  "s": "Uma área de crédito precisa mostrar quais atributos mais influenciaram cada previsão de um modelo XGBoost, para atender a pedidos de explicação dos clientes.\n\nQual solução atende a esse requisito?",
+  "o": [
+   "Usar o Amazon SageMaker Clarify para calcular valores SHAP das previsões",
+   "Usar o Amazon SageMaker Ground Truth",
+   "Aumentar a profundidade das árvores",
+   "Usar o Amazon CloudWatch Logs"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O Clarify calcula valores SHAP, que mostram a contribuição de cada atributo para uma previsão específica e para o modelo como um todo.",
+  "w": [
+   "",
+   "O Ground Truth rotula dados.",
+   "Aumentar a profundidade torna o modelo mais complexo e não gera explicações.",
+   "Os logs não explicam a contribuição dos atributos."
+  ]
+ },
+ {
+  "id": "m47",
+  "lv": "mla",
+  "t": 35,
+  "k": "s",
+  "s": "Uma empresa quer que um modelo de fundação do Amazon Bedrock responda no tom e no formato padrão da marca. Ela tem 5.000 exemplos rotulados de perguntas com as respostas ideais.\n\nQual abordagem é a MAIS adequada?",
+  "o": [
+   "Fazer fine-tuning do modelo no Bedrock com os pares de pergunta e resposta",
+   "Fazer o pré-treinamento continuado com os exemplos sem as respostas",
+   "Treinar um modelo de fundação do zero",
+   "Usar o algoritmo k-means nos exemplos"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O fine-tuning com dados rotulados ajusta o modelo para seguir um estilo e um formato específicos de resposta.",
+  "w": [
+   "",
+   "O pré-treinamento continuado usa dados não rotulados para ensinar um domínio; o requisito é um estilo de resposta a partir de exemplos rotulados.",
+   "Exigiria enormes volumes de dados e custo, sem necessidade.",
+   "O k-means agrupa dados; não ajusta modelos de linguagem."
+  ]
+ },
+ {
+  "id": "m48",
+  "lv": "mla",
+  "t": 36,
+  "k": "s",
+  "s": "Uma empresa quer que nenhum modelo vá para produção sem que um revisor aprove a versão, e quer manter o histórico de versões com métricas de avaliação.\n\nQual recurso atende a esse requisito?",
+  "o": [
+   "Amazon SageMaker Model Registry com status de aprovação por versão",
+   "Amazon S3 com pastas por data",
+   "Amazon SageMaker Ground Truth",
+   "Amazon CloudWatch Logs"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O Model Registry guarda versões de modelos em grupos, com métricas e status de aprovação, que pode disparar a implantação só quando a versão for aprovada.",
+  "w": [
+   "",
+   "Guarda arquivos, mas sem controle de aprovação nem métricas associadas.",
+   "O Ground Truth rotula dados.",
+   "Os logs não versionam nem aprovam modelos."
+  ]
+ },
+ {
+  "id": "m49",
+  "lv": "mla",
+  "t": 36,
+  "k": "s",
+  "s": "Uma seguradora precisa gerar, toda noite, a pontuação de risco de 5 milhões de apólices guardadas no Amazon S3. Não há necessidade de respostas em tempo real.\n\nQual opção de inferência é a MAIS econômica?",
+  "o": [
+   "Batch transform do Amazon SageMaker",
+   "Um endpoint em tempo real ligado 24 horas",
+   "Serverless Inference chamado 5 milhões de vezes",
+   "Asynchronous Inference para cada apólice"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O batch transform processa grandes conjuntos de dados do S3 em lote, usando instâncias só durante o processamento, e grava os resultados no S3.",
+  "w": [
+   "",
+   "Pagaria por um endpoint ligado o dia inteiro.",
+   "Seriam milhões de chamadas individuais, com mais custo e complexidade.",
+   "Foi pensado para requisições individuais grandes ou demoradas, não para pontuar um conjunto inteiro."
+  ]
+ },
+ {
+  "id": "m50",
+  "lv": "mla",
+  "t": 36,
+  "k": "s",
+  "s": "Um modelo precisa de uma etapa de pré-processamento com scikit-learn antes da previsão com XGBoost. A equipe quer que as duas etapas rodem no mesmo endpoint, em sequência, a cada requisição.\n\nQual recurso atende a esse requisito?",
+  "o": [
+   "Um pipeline de inferência (inference pipeline) do SageMaker com os dois contêineres em série",
+   "Dois endpoints separados chamados pelo cliente",
+   "Um job do SageMaker Processing",
+   "Um endpoint multimodelo"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O pipeline de inferência encadeia contêineres em um único endpoint, passando a saída de um para o próximo na mesma requisição.",
+  "w": [
+   "",
+   "Aumenta a latência e a complexidade do cliente.",
+   "O Processing roda jobs em lote, não requisições em tempo real.",
+   "O endpoint multimodelo hospeda vários modelos do mesmo tipo, não etapas em sequência."
+  ]
+ },
+ {
+  "id": "m51",
+  "lv": "mla",
+  "t": 36,
+  "k": "s",
+  "s": "Uma empresa treinou uma nova versão de um modelo de recomendação. Antes de colocá-la em produção, quer que ela receba uma cópia do tráfego real e registre as respostas para comparação, sem que os usuários recebam essas respostas.\n\nQual abordagem atende a esse requisito?",
+  "o": [
+   "Usar um teste de sombra (shadow testing) do SageMaker com a nova versão como variante de sombra",
+   "Fazer um teste A/B enviando 50% do tráfego para a nova versão",
+   "Substituir o modelo atual e monitorar as reclamações",
+   "Usar o batch transform com dados do mês passado"
+  ],
+  "c": [
+   0
+  ],
+  "e": "No shadow testing, a variante de sombra recebe uma cópia das requisições, mas suas respostas não vão para os usuários, permitindo comparar com segurança.",
+  "w": [
+   "",
+   "No A/B, metade dos usuários receberia as respostas da nova versão.",
+   "Arrisca a experiência dos usuários.",
+   "Não usa o tráfego real atual."
+  ]
+ },
+ {
+  "id": "m52",
+  "lv": "mla",
+  "t": 36,
+  "k": "s",
+  "s": "Uma empresa quer comparar dois modelos em produção, enviando 90% das requisições para o modelo atual e 10% para o novo, no mesmo endpoint, e medir os resultados de negócio.\n\nQual recurso atende a esse requisito?",
+  "o": [
+   "Variantes de produção (production variants) com pesos de tráfego no endpoint do SageMaker",
+   "Dois endpoints separados e um DNS com roteamento simples",
+   "Um endpoint multimodelo",
+   "Batch transform com os dois modelos"
+  ],
+  "c": [
+   0
+  ],
+  "e": "As variantes de produção permitem hospedar vários modelos no mesmo endpoint e distribuir o tráfego por pesos, como 90% e 10%.",
+  "w": [
+   "",
+   "O roteamento simples não distribui o tráfego por pesos.",
+   "O cliente precisaria escolher o modelo em cada chamada.",
+   "Não usa as requisições em tempo real."
+  ]
+ },
+ {
+  "id": "m53",
+  "lv": "mla",
+  "t": 36,
+  "k": "s",
+  "s": "Um modelo de visão computacional vai rodar em câmeras com chips ARM em uma fábrica, com pouca memória. A equipe quer otimizar o modelo treinado para esse hardware específico.\n\nQual recurso atende a esse requisito?",
+  "o": [
+   "Amazon SageMaker Neo para compilar o modelo para o hardware de destino",
+   "Amazon SageMaker Ground Truth",
+   "Amazon SageMaker Clarify",
+   "Um endpoint em tempo real na nuvem"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O SageMaker Neo compila modelos treinados para um hardware de destino específico, reduzindo o uso de memória e melhorando o desempenho.",
+  "w": [
+   "",
+   "O Ground Truth rotula dados.",
+   "O Clarify trata de viés e explicabilidade.",
+   "O requisito é rodar o modelo nas câmeras, na fábrica."
+  ]
+ },
+ {
+  "id": "m54",
+  "lv": "mla",
+  "t": 36,
+  "k": "s",
+  "s": "Uma empresa quer que, sempre que um novo lote de dados rotulados chegar ao Amazon S3, um pipeline do SageMaker seja iniciado para retreinar e avaliar o modelo automaticamente.\n\nQual solução atende a esse requisito?",
+  "o": [
+   "Criar uma regra do Amazon EventBridge para os eventos do S3 que tenha o pipeline do SageMaker Pipelines como destino",
+   "Pedir a um engenheiro que inicie o pipeline manualmente",
+   "Criar um endpoint em tempo real que verifique o bucket",
+   "Usar o SageMaker Ground Truth para iniciar o pipeline"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O EventBridge pode reagir aos eventos de novos objetos no S3 e iniciar uma execução do SageMaker Pipelines automaticamente.",
+  "w": [
+   "",
+   "Depende de ação manual.",
+   "Endpoints servem previsões, não monitoram buckets.",
+   "O Ground Truth rotula dados; não orquestra pipelines."
+  ]
+ },
+ {
+  "id": "m55",
+  "lv": "mla",
+  "t": 36,
+  "k": "s",
+  "s": "Uma equipe usa uma biblioteca de ML que não está disponível nos contêineres prontos do SageMaker e quer treinar e implantar o modelo no SageMaker mesmo assim.\n\nQual abordagem atende a esse requisito?",
+  "o": [
+   "Criar uma imagem de contêiner própria, publicá-la no Amazon ECR e usá-la nos jobs e endpoints do SageMaker",
+   "Treinar o modelo no computador de um desenvolvedor",
+   "Usar o SageMaker Ground Truth",
+   "Converter o modelo para uma planilha"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O SageMaker aceita contêineres próprios (bring your own container) guardados no ECR, desde que sigam as convenções de treinamento e inferência.",
+  "w": [
+   "",
+   "Perderia a escalabilidade e o gerenciamento do SageMaker.",
+   "O Ground Truth rotula dados.",
+   "Não é uma forma de implantar modelos."
+  ]
+ },
+ {
+  "id": "m56",
+  "lv": "mla",
+  "t": 36,
+  "k": "s",
+  "s": "Um endpoint do SageMaker usa instâncias com GPU para um modelo de deep learning e o custo de inferência está alto. A equipe quer reduzir o custo por inferência sem perder desempenho.\n\nQual opção é a MAIS indicada para avaliar?",
+  "o": [
+   "Instâncias com AWS Inferentia (como inf2), feitas para inferência de deep learning",
+   "Instâncias com mais GPUs",
+   "Instâncias de memória otimizada sem aceleradores",
+   "Desativar o escalonamento automático"
+  ],
+  "c": [
+   0
+  ],
+  "e": "Os chips AWS Inferentia foram projetados para inferência de deep learning e costumam oferecer menor custo por inferência que GPUs equivalentes.",
+  "w": [
+   "",
+   "Aumentaria o custo.",
+   "Sem aceleradores, o desempenho de deep learning tende a cair.",
+   "Manteria capacidade fixa, sem reduzir custo."
+  ]
+ },
+ {
+  "id": "m57",
+  "lv": "mla",
+  "t": 36,
+  "k": "s",
+  "s": "Uma empresa quer retreinar um modelo toda segunda-feira às 3h, executando o mesmo pipeline de preparação, treinamento e avaliação.\n\nQual solução atende a esse requisito com o MENOR esforço?",
+  "o": [
+   "Criar um agendamento no Amazon EventBridge Scheduler que inicie o pipeline do SageMaker Pipelines",
+   "Manter uma instância do EC2 ligada com um cron",
+   "Pedir a um engenheiro que execute o pipeline toda semana",
+   "Criar um endpoint que retreine o modelo a cada requisição"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O EventBridge Scheduler inicia execuções do SageMaker Pipelines em horários definidos, sem servidores para manter.",
+  "w": [
+   "",
+   "Exige manter um servidor ligado só para agendar.",
+   "Depende de ação manual.",
+   "Retreinar a cada requisição é inviável e não atende ao agendamento."
+  ]
+ },
+ {
+  "id": "m58",
+  "lv": "mla",
+  "t": 37,
+  "k": "m",
+  "s": "Uma empresa quer acompanhar se a precisão de um modelo de classificação em produção está caindo ao longo do tempo. Os rótulos reais chegam alguns dias depois das previsões.\n\nQuais configurações são necessárias? (Escolha DUAS.)",
+  "o": [
+   "Ativar a captura de dados (data capture) no endpoint para registrar as requisições e as previsões",
+   "Criar um job de monitoramento de qualidade do modelo no SageMaker Model Monitor que combine as previsões com os rótulos reais (ground truth)",
+   "Ativar o SageMaker Ground Truth no endpoint",
+   "Aumentar o número de instâncias do endpoint",
+   "Ativar o cache de respostas"
+  ],
+  "c": [
+   0,
+   1
+  ],
+  "e": "O monitoramento de qualidade do modelo compara as previsões capturadas com os rótulos reais que chegam depois e calcula métricas como precisão e recall ao longo do tempo.",
+  "w": [
+   "",
+   "",
+   "O Ground Truth rotula dados para treinamento; não monitora endpoints.",
+   "Mais instâncias não medem a precisão.",
+   "Endpoints do SageMaker não oferecem cache de respostas, e isso não mede a qualidade."
+  ]
+ },
+ {
+  "id": "m59",
+  "lv": "mla",
+  "t": 37,
+  "k": "s",
+  "s": "Um modelo de crédito em produção estava equilibrado entre grupos de clientes, mas a equipe de governança quer ser avisada se as previsões começarem a favorecer algum grupo ao longo do tempo.\n\nQual solução atende a esse requisito?",
+  "o": [
+   "Usar o monitoramento de deriva de viés (bias drift) do SageMaker Model Monitor integrado ao SageMaker Clarify",
+   "Calcular o viés apenas uma vez antes do treinamento",
+   "Usar o Amazon CloudWatch para monitorar a CPU do endpoint",
+   "Usar o AWS Trusted Advisor"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O Model Monitor, integrado ao Clarify, acompanha métricas de viés nas previsões em produção e alerta quando elas se desviam do baseline.",
+  "w": [
+   "",
+   "Não detecta mudanças depois da implantação.",
+   "A CPU não indica viés nas previsões.",
+   "O Trusted Advisor dá recomendações sobre a conta, não sobre viés de modelos."
+  ]
+ },
+ {
+  "id": "m60",
+  "lv": "mla",
+  "t": 37,
+  "k": "s",
+  "s": "Um job de treinamento do SageMaker precisa ler dados de um único bucket do Amazon S3 e gravar o modelo em outro. A segurança exige o privilégio mínimo.\n\nQual configuração atende a esse requisito?",
+  "o": [
+   "Uma execution role do SageMaker com permissões apenas de leitura no bucket de dados e de gravação no bucket de saída",
+   "A política gerenciada AmazonS3FullAccess na execution role",
+   "As credenciais de um usuário administrador dentro do código de treinamento",
+   "Tornar os dois buckets públicos"
+  ],
+  "c": [
+   0
+  ],
+  "e": "A execution role define o que o job pode acessar. Limitar as ações e os buckets ao necessário segue o princípio do privilégio mínimo.",
+  "w": [
+   "",
+   "Daria acesso a todos os buckets da conta.",
+   "Credenciais no código podem vazar e dão acesso excessivo.",
+   "Exporia os dados a qualquer pessoa."
+  ]
+ },
+ {
+  "id": "m61",
+  "lv": "mla",
+  "t": 37,
+  "k": "m",
+  "s": "Uma empresa de saúde treina modelos no SageMaker com dados sensíveis em várias instâncias. A segurança exige que os dados fiquem criptografados nos volumes de armazenamento e que o tráfego entre as instâncias durante o treinamento também seja criptografado.\n\nQuais configurações atendem a esses requisitos? (Escolha DUAS.)",
+  "o": [
+   "Informar uma chave do AWS KMS para criptografar os volumes de armazenamento e os artefatos de saída do job",
+   "Ativar a criptografia do tráfego entre contêineres (inter-container traffic encryption) no job de treinamento",
+   "Desativar o isolamento de rede do job",
+   "Guardar os dados de treinamento em um bucket público",
+   "Usar instâncias com mais memória"
+  ],
+  "c": [
+   0,
+   1
+  ],
+  "e": "A chave do KMS protege os volumes e os artefatos do job, e a criptografia do tráfego entre contêineres protege a comunicação entre as instâncias no treinamento distribuído.",
+  "w": [
+   "",
+   "",
+   "Reduziria a segurança.",
+   "Exporia os dados sensíveis.",
+   "Não tem relação com criptografia."
+  ]
+ },
+ {
+  "id": "m62",
+  "lv": "mla",
+  "t": 37,
+  "k": "s",
+  "s": "Uma aplicação em sub-redes privadas, sem acesso à internet, precisa chamar um endpoint de inferência do SageMaker.\n\nQual solução atende a esse requisito?",
+  "o": [
+   "Criar um VPC endpoint de interface (AWS PrivateLink) para o SageMaker Runtime",
+   "Adicionar um internet gateway às sub-redes privadas",
+   "Tornar o endpoint do SageMaker público",
+   "Copiar o modelo para a instância da aplicação"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O endpoint de interface do SageMaker Runtime permite que a aplicação invoque o endpoint de forma privada, sem passar pela internet.",
+  "w": [
+   "",
+   "As sub-redes deixariam de ser privadas.",
+   "Os endpoints do SageMaker já são acessados pela API; o problema é o caminho de rede, e a segurança exige que ele seja privado.",
+   "Perderia o gerenciamento e a escalabilidade do endpoint."
+  ]
+ },
+ {
+  "id": "m63",
+  "lv": "mla",
+  "t": 37,
+  "k": "s",
+  "s": "Uma empresa usa o SageMaker de forma constante, com treinamentos e endpoints rodando o ano todo, e quer reduzir o custo sem mudar a arquitetura.\n\nQual opção atende a esse requisito?",
+  "o": [
+   "Contratar um SageMaker Savings Plan",
+   "Usar instâncias maiores",
+   "Desativar o escalonamento automático dos endpoints",
+   "Duplicar os endpoints"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O SageMaker Savings Plan oferece desconto em troca de um compromisso de uso por hora durante 1 ou 3 anos, aplicado a vários tipos de uso do SageMaker.",
+  "w": [
+   "",
+   "Aumentaria o custo.",
+   "Manteria capacidade fixa, provavelmente maior que a necessária.",
+   "Dobraria o custo."
+  ]
+ },
+ {
+  "id": "m64",
+  "lv": "mla",
+  "t": 37,
+  "k": "s",
+  "s": "A equipe de operações quer ser avisada quando a latência de um endpoint do SageMaker passar de 500 ms ou quando os erros de invocação aumentarem.\n\nQual solução atende a esse requisito?",
+  "o": [
+   "Criar alarmes do Amazon CloudWatch sobre as métricas ModelLatency e Invocation5XXErrors do endpoint",
+   "Usar o SageMaker Clarify",
+   "Usar o SageMaker Ground Truth",
+   "Usar o AWS Artifact"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O SageMaker publica métricas dos endpoints no CloudWatch, como latência do modelo e erros de invocação, que podem disparar alarmes.",
+  "w": [
+   "",
+   "O Clarify trata de viés e explicabilidade.",
+   "O Ground Truth rotula dados.",
+   "O Artifact oferece relatórios de conformidade."
+  ]
+ },
+ {
+  "id": "m65",
+  "lv": "mla",
+  "t": 37,
+  "k": "s",
+  "s": "Uma auditoria pede para saber, para um modelo em produção, quais dados, qual job de treinamento e qual imagem de contêiner foram usados para criá-lo.\n\nQual recurso ajuda a responder a essa pergunta?",
+  "o": [
+   "O rastreamento de linhagem do SageMaker (ML Lineage Tracking)",
+   "O Amazon CloudWatch Logs",
+   "O SageMaker Ground Truth",
+   "O AWS Budgets"
+  ],
+  "c": [
+   0
+  ],
+  "e": "O ML Lineage Tracking registra as relações entre dados, jobs, modelos e endpoints, permitindo reconstruir como cada modelo foi criado.",
+  "w": [
+   "",
+   "Os logs registram eventos, mas não as relações entre os artefatos.",
+   "O Ground Truth rotula dados.",
+   "O Budgets controla gastos."
+  ]
  }
 ]
