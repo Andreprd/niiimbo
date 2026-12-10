@@ -114,3 +114,7 @@ Quer entender ou recriar o projeto? Siga o [guia de estudo](docs/GUIA-DE-ESTUDO.
 Código e questões sob [PolyForm Noncommercial 1.0.0](LICENSE): pode ler, estudar e usar sem fins comerciais. Vender, revender ou publicar as questões em produto pago não é permitido.
 
 Projeto independente, sem vínculo com a Amazon Web Services. AWS e os nomes das certificações são marcas da Amazon.com, Inc. ou de suas afiliadas. As questões são originais e não reproduzem questões das provas oficiais.
+
+## Contribuindo
+
+Encontrou um erro em alguma questão? Veja o [guia de contribuição](CONTRIBUTING.md) e abra uma issue.
